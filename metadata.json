@@ -1,0 +1,6 @@
+{
+  "name": "TinySteps",
+  "description": "ADHD micro-task breaker that turns overwhelming chores into calm 2-minute steps with a gentle focus timer, brown noise, and a zero-dead-end offline fallback engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

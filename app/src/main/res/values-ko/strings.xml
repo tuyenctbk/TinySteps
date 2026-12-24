@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TinySteps</string>
+
+    <!-- Common Actions -->
+    <string name="action_new">새로</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_next">다음</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+
+    <!-- Navigation -->
+    <string name="nav_unfreeze">시작</string>
+    <string name="nav_packs">루틴</string>
+    <string name="nav_wins">성과</string>
+
+    <!-- Home -->
+    <string name="home_greeting_subtitle">한 번에 2분짜리 작은 한 걸음씩.</string>
+    <string name="home_hero_eyebrow">서두르지 마세요</string>
+    <string name="home_hero_title">작은 한 걸음으로 시작해요</string>
+    <string name="home_prompt_label">어떤 일이 시작하기 막막한가요?</string>
+    <string name="home_prompt_placeholder">예: 책상 정리, 빨래, 이메일 보내기…</string>
+    <string name="home_energy_title">현재 에너지</string>
+    <string name="energy_low_label">낮음</string>
+    <string name="energy_low_desc">30초 시작</string>
+    <string name="energy_steady_label">보통</string>
+    <string name="energy_steady_desc">2분 단계</string>
+    <string name="energy_ready_label">좋음</string>
+    <string name="energy_ready_desc">안정된 속도</string>
+    <string name="home_cta_break_down">단계로 나누기</string>
+    <string name="home_cta_breaking">나누는 중…</string>
+    <string name="home_quick_starters">빠른 시작</string>
+    <string name="home_manual_chop">직접 작성</string>
+    <string name="home_today_glance_title">오늘</string>
+    <string name="home_today_pebbles_format">오늘 성과 %1$d개</string>
+    <string name="home_today_quiet_start">준비되면 시작하세요</string>
+    <string name="home_today_parked_format">메모 %1$d개</string>
+    <string name="home_sort_dump_title">핵심 1개만 고르기</string>
+    <string name="home_sort_dump_subtitle">하나만 시작하고 나머지는 나중에 하세요.</string>
+
+    <!-- Comeback -->
+    <string name="comeback_title">다시 오셨네요</string>
+    <string name="comeback_body">밀린 목록은 없어요. 이어서 하거나 새로 시작하세요.</string>
+    <string name="comeback_resume">이어하기</string>
+    <string name="comeback_clean_slate">새로 시작</string>
+
+    <!-- Focus Shield -->
+    <string name="focus_just_one_step">이 단계만</string>
+    <string name="focus_start_timer">2:00 시작</string>
+    <string name="focus_pause_timer">일시정지</string>
+    <string name="focus_resume_timer">계속</string>
+    <string name="focus_add_minute">+1분</string>
+    <string name="focus_shrink_button">더 작게</string>
+    <string name="focus_shrunk_badge">약 30초</string>
+    <string name="focus_split_two_button">둘로 나누기</string>
+    <string name="focus_done_next">완료, 다음</string>
+    <string name="focus_done_finish">완료</string>
+    <string name="focus_bank_win">성과 저장 후 멈추기</string>
+    <string name="focus_brown_noise">편안한 소리</string>
+    <string name="focus_up_next_format">남은 단계: %1$d개</string>
+    <string name="focus_last_step_hint">마지막 단계</string>
+    <string name="focus_step_progress_format">%1$d / %2$d</string>
+    <string name="focus_edit_steps">편집</string>
+    <string name="focus_done_editing">완료</string>
+    <string name="focus_voice_active">음성 읽기 켜짐</string>
+    <string name="focus_mute_voice">음소거</string>
+    <string name="focus_park_thought">메모 저장</string>
+    <string name="focus_skip_later">나중에</string>
+    <string name="focus_refocus_drift">10초 휴식</string>
+
+    <!-- Quota & Fallback -->
+    <string name="quota_options_title">계속하는 방법</string>
+    <string name="quota_options_button">옵션</string>
+    <string name="quota_use_eco_lite">라이트 모드</string>
+    <string name="quota_notice_limit">오늘 온라인 분할을 다 썼어요. 기기 내 분할을 사용합니다.</string>
+    <string name="quota_notice_busy">온라인 도우미가 바쁩니다. 기기 내 분할로 전환했어요.</string>
+    <string name="quota_notice_offline">오프라인입니다. 기기 내 분할, 타이머, 성과는 계속 작동합니다.</string>
+    <string name="quota_notice_offline_first">로컬 모드 켜짐. 온라인 분할을 아끼는 중입니다.</string>
+
+    <!-- Library -->
+    <string name="library_title">루틴</string>
+    <string name="library_subtitle">바로 쓰는 단계 목록. 오프라인 지원.</string>
+    <string name="library_search_hint">설거지, 이메일, 빨래 검색…</string>
+    <string name="library_curated_header">기본 루틴</string>
+    <string name="library_empty_saved_title">저장한 루틴이 없어요</string>
+    <string name="library_empty_saved_body">자주 쓰는 할 일을 저장해 오프라인에서 다시 쓰세요.</string>
+    <string name="library_empty_search_title">검색 결과가 없어요</string>
+    <string name="library_empty_search_body">시작 화면에 입력해 단계로 나눠 보세요.</string>
+
+    <!-- Wins Jar -->
+    <string name="wins_title">성과 병</string>
+    <string name="wins_subtitle">작은 한 걸음도 모두 소중합니다.</string>
+    <string name="wins_empty_title">아직 성과가 없어요</string>
+    <string name="wins_empty_body">작은 한 단계를 끝내면 첫 조약돌이 담깁니다.</string>
+    <string name="wins_rhythm_title">나의 리듬</string>
+    <string name="wins_search_hint">성과 검색…</string>
+    <string name="wins_filter_all">전체</string>
+    <string name="wins_mood_glow_title">완료 후 기분</string>
+
+    <!-- Celebration -->
+    <string name="celebration_full_title">모두 완료!</string>
+    <string name="celebration_partial_title">성과 저장됨!</string>
+    <string name="celebration_back_home">홈</string>
+    <string name="celebration_view_jar">성과 보기</string>
+    <string name="celebration_mood_prompt">지금 기분이 어떤가요?</string>
+
+    <!-- Park Thought & Refocus -->
+    <string name="park_thought_title">메모 저장</string>
+    <string name="park_thought_subtitle">떠오르는 생각을 적어 두고 지금 단계에 집중하세요.</string>
+    <string name="park_thought_placeholder">예: 우유 사기, 답장하기…</string>
+    <string name="park_thought_cta">저장</string>
+    <string name="home_parked_thoughts_title">저장된 메모</string>
+    <string name="home_pinned_favorites_title">즐겨찾기</string>
+    <string name="refocus_title">천천히 숨 쉬기</string>
+    <string name="refocus_subtitle">10초간 진정하고 이 한 단계로 돌아오세요.</string>
+    <string name="refocus_back_cta">단계로 돌아가기</string>
+    <string name="refocus_stay_paused">계속 일시정지</string>
+
+    <!-- Voice, Photos & Packs -->
+    <string name="voice_prompt_hint">할 일을 말하세요…</string>
+    <string name="voice_listening_status">듣는 중… 끝나면 정지를 누르세요</string>
+    <string name="voice_stop_button">정지</string>
+    <string name="save_pack_label">저장</string>
+    <string name="saved_pack_label">저장됨</string>
+    <string name="soundscape_picker_title">소리</string>
+    <string name="palettes_section_title">색상 테마</string>
+    <string name="palettes_section_subtitle">성과를 모으면 차분한 색상이 더 열립니다.</string>
+    <string name="home_photo_camera">사진 찍기</string>
+    <string name="home_photo_gallery">사진 선택</string>
+    <string name="home_cta_unfreeze_photo">사진으로 나누기</string>
+    <string name="share_win_card">카드 공유</string>
+
+    <!-- Rescue & Setup -->
+    <string name="home_paralysis_rescue_title">시작하기가 어렵나요?</string>
+    <string name="home_paralysis_rescue_cta">1분 리셋</string>
+    <string name="rescue_skip_breath">리셋으로 건너뛰기</string>
+    <string name="rescue_bank_pebble">완료, 저장</string>
+    <string name="rescue_shuffle_reset">다른 방법</string>
+    <string name="rescue_roll_starter">간단한 일 해보기</string>
+    <string name="sensory_setup_title">간편 편안 설정</string>
+    <string name="sensory_setup_skip">건너뛰기</string>
+    <string name="sensory_setup_finish">시작하기</string>
+    <string name="body_double_title">조용한 동반자</string>
+    <string name="body_double_subtitle">집중하는 동안 곁에 있어 주는 작은 친구.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">설정</string>
+    <string name="settings_subtitle">자주 쓰는 설정은 위, 추가 설정은 아래에 있어요.</string>
+    <string name="settings_everyday_comfort">기본 편안 설정</string>
+    <string name="settings_appearance">화면 테마</string>
+    <string name="settings_theme_auto">자동</string>
+    <string name="settings_theme_light">라이트</string>
+    <string name="settings_theme_dark">다크</string>
+    <string name="settings_bg_sound">배경 소리</string>
+    <string name="settings_bg_sound_subtitle">집중 단계 동안 차분한 소리를 재생합니다.</string>
+    <string name="settings_more_options">추가 옵션</string>
+    <string name="settings_more_options_subtitle">알림음, 음성, 움직임, 백업 및 정리</string>
+    <string name="settings_default_timer_title">기본 타이머</string>
+    <string name="settings_default_timer_subtitle">각 단계의 기본 시작 시간.</string>
+    <string name="settings_auto_start_title">타이머 자동 시작</string>
+    <string name="settings_auto_start_subtitle">다음 단계로 넘어가면 자동으로 시작합니다.</string>
+    <string name="settings_coach_tone_title">메시지 스타일</string>
+    <string name="settings_coach_tone_subtitle">응원 문구의 분위기를 고릅니다.</string>
+    <string name="settings_calm_large_text_title">큰 글씨</string>
+    <string name="settings_calm_large_text_subtitle">앱 전체 글씨를 더 크고 읽기 쉽게 표시합니다.</string>
+    <string name="settings_reduced_motion_title">움직임 줄이기</string>
+    <string name="settings_reduced_motion_subtitle">반짝임과 애니메이션 효과를 끕니다.</string>
+    <string name="settings_gentle_haptics_title">부드러운 진동</string>
+    <string name="settings_gentle_haptics_subtitle">단계나 타이머가 끝날 때 가볍게 진동합니다.</string>
+    <string name="settings_timer_cues_title">절반 및 1분 전 알림</string>
+    <string name="settings_timer_cues_subtitle">절반과 1분 남았을 때 부드럽게 알립니다.</string>
+    <string name="settings_daily_reminder_title">매일 체크인</string>
+    <string name="settings_daily_reminder_subtitle">하루 한 번 조용한 알림. 언제든 일시정지.</string>
+    <string name="settings_replay_sensory_setup">설정 다시 진행</string>
+    <string name="settings_backup_title">백업 및 복원</string>
+    <string name="settings_backup_subtitle">기기에 개인 파일로 저장하거나 불러옵니다.</string>
+    <string name="settings_save_backup">백업 저장</string>
+    <string name="settings_restore">복원</string>
+    <string name="settings_clear_splits">저장 내역 지우기</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel_name">매일 체크인</string>
+    <string name="reminder_channel_desc">하루 한 번 선택 가능한 부드러운 알림.</string>
+    <string name="reminder_notification_title">부드러운 체크인</string>
+
+    <!-- Widget -->
+    <string name="widget_label">TinySteps</string>
+    <string name="widget_description">빠른 시작, 1분 리셋, 오늘의 성과.</string>
+    <string name="widget_default_prompt">탭해서 2분짜리 작은 단계를 시작하세요.</string>
+    <string name="widget_action_unfreeze">시작</string>
+    <string name="widget_action_resume">계속</string>
+    <string name="widget_pebbles_zero">성과 0</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">뒤로 가기</string>
+    <string name="cd_settings">설정 열기</string>
+    <string name="cd_clear_input">텍스트 지우기</string>
+    <string name="cd_calm_banner">차분한 자연 일러스트</string>
+    <string name="cd_wins_jar_art">알록달록 조약돌이 담긴 병</string>
+    <string name="cd_brown_noise_toggle">배경 소리 켜기/끄기</string>
+    <string name="cd_voice_brain_dump">음성으로 할 일 말하기</string>
+    <string name="cd_stop_voice_brain_dump">듣기 중지</string>
+    <string name="cd_save_chore_pack">루틴으로 저장</string>
+    <string name="cd_remove_photo">사진 삭제</string>
+    <string name="cd_read_aloud_toggle">단계 소리 내어 읽기</string>
+    <string name="cd_edit_step">단계 편집</string>
+    <string name="cd_delete_step">단계 삭제</string>
+    <string name="cd_move_step_up">위로 이동</string>
+    <string name="cd_move_step_down">아래로 이동</string>
+    <string name="cd_edit_saved_pack">루틴 편집</string>
+    <string name="cd_clone_curated_pack">루틴 복사</string>
+    <string name="cd_pin_pack">홈에 고정</string>
+    <string name="cd_dismiss_parked_thought">메모 삭제</string>
+    <string name="cd_split_step_two">두 단계로 나누기</string>
+    <string name="cd_share_win_card">성과 카드 공유</string>
+
+    <!-- Gentle Suggestions -->
+    <string name="suggestion_update_title">업데이트 가능</string>
+    <string name="suggestion_update_body">수정 및 개선 사항이 담긴 새 버전의 TinySteps가 준비되었습니다.</string>
+    <string name="suggestion_update_cta">업데이트</string>
+    <string name="suggestion_rate_title">TinySteps가 도움이 되나요?</string>
+    <string name="suggestion_rate_body">짧은 평가는 다른 사람들이 차분하게 시작하는 데 큰 도움이 됩니다.</string>
+    <string name="suggestion_rate_cta">평가하기</string>
+    <string name="suggestion_share_title">TinySteps를 공유할까요?</string>
+    <string name="suggestion_share_body">시작하기 막막해하는 지인이 있다면 이 차분한 도구를 공유해 보세요.</string>
+    <string name="suggestion_share_cta">공유</string>
+    <string name="suggestion_share_message">TinySteps는 부담스러운 일을 차분한 2분 단계로 나눠 줍니다.</string>
+    <string name="suggestion_later">나중에</string>
+    <string name="suggestion_dont_ask">다시 묻지 않기</string>
+</resources>

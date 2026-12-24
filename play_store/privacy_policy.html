@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TinySteps</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #24302b;
+      --muted: #5c6b64;
+      --accent: #3f6f62;
+      --border: #e5dfd3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121715;
+        --card: #1a211e;
+        --ink: #edf1ee;
+        --muted: #a6b4ad;
+        --accent: #8ec1b1;
+        --border: #2c3632;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+    p, li {
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for TinySteps</h1>
+    <p class="meta"><strong>Effective Date:</strong> December 23, 2026 &nbsp;|&nbsp; <strong>App Package:</strong> com.soloprono.tinysteps</p>
+
+    <div>
+      <span class="pill">No account required</span>
+      <span class="pill">No ads or ad SDKs</span>
+      <span class="pill">Local-first storage</span>
+      <span class="pill">No third-party analytics</span>
+    </div>
+
+    <p>
+      TinySteps is designed to help you break overwhelming tasks into calm, small steps while respecting your privacy.
+      You do not need to create an account or sign in to use TinySteps. We do not sell, rent, or trade your personal information,
+      and we do not show advertisements.
+    </p>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>
+      The following data is created by you and stored solely on your device using Android local storage (Room database, DataStore,
+      and SharedPreferences):
+    </p>
+    <ul>
+      <li><strong>Tasks, steps, and routines:</strong> Active focus sessions, custom saved routines, pinned favorites, and parked notes.</li>
+      <li><strong>Wins Jar history:</strong> Completed task records, mood tags, and local win counts.</li>
+      <li><strong>Preferences:</strong> Theme, color palette, timer length, soundscape, text size, motion, haptic, voice, and daily reminder settings.</li>
+      <li><strong>Local engagement counters:</strong> A small, bounded on-device log of non-personal usage events (such as app opens, sessions started, steps completed, wins banked, and suggestion cooldown timestamps) used exclusively on your device to avoid showing Update, Share, or Rate prompts too often. These counters never leave your device.</li>
+    </ul>
+
+    <h2>2. Optional Online Task Splitting (Firebase AI Logic)</h2>
+    <p>
+      TinySteps works fully offline using built-in local step templates. When you are online and tap to break down a task or an attached photo,
+      TinySteps may optionally send that text prompt or a downscaled copy of the selected image through <strong>Firebase AI Logic</strong>
+      (protected by Firebase App Check) solely to generate small, actionable steps for you.
+    </p>
+    <ul>
+      <li>Requests are initiated only by your action. You can enable Local/Offline-first mode anytime in Settings to keep all task splitting on your device.</li>
+      <li>We do not maintain a cloud user database or store your tasks, routines, or Wins Jar on our servers.</li>
+      <li>Processing by Google Firebase services is governed by Google’s Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>.</li>
+    </ul>
+
+    <h2>3. Optional Permissions</h2>
+    <p>TinySteps requests permissions only when you choose to use the matching feature:</p>
+    <ul>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used only when you tap voice input to transcribe a task via your device’s speech recognizer. Audio is not stored by TinySteps.</li>
+      <li><strong>Camera (<code>CAMERA</code>):</strong> Used only when you choose to snap a photo of a messy area to break it into steps.</li>
+      <li><strong>Photo selection:</strong> Uses the system Android Photo Picker, which requires no broad gallery or storage permission.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used only if you opt in to the optional daily gentle check-in reminder. You can pause or turn it off anytime in Settings.</li>
+    </ul>
+
+    <h2>4. Ads, Tracking, and Third-Party SDKs</h2>
+    <ul>
+      <li>TinySteps contains <strong>no advertising SDKs</strong> and <strong>no cross-app tracking</strong>.</li>
+      <li>TinySteps does <strong>not</strong> use third-party analytics or crash-profiling SDKs to send your task titles or behavior to us.</li>
+      <li>If you choose to tap “Rate App”, “Update”, or “Share”, Android opens Google Play or the system share sheet under their respective terms.</li>
+    </ul>
+
+    <h2>5. Backups, Data Control, and Deletion</h2>
+    <ul>
+      <li><strong>Backup &amp; Restore:</strong> You can export or restore your local data using a private file saved to a location you choose via Android’s system file picker.</li>
+      <li><strong>Delete data:</strong> You can clear saved history inside Settings, delete individual routines/wins/notes in the app, or remove all local app data at any time by clearing app storage in Android Settings or uninstalling TinySteps.</li>
+    </ul>
+
+    <h2>6. Children’s Privacy</h2>
+    <p>
+      TinySteps does not knowingly collect personal information from children under 13 (or the applicable age in your jurisdiction).
+      Because no account is required and core features run locally, children’s data is not collected by us.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy as TinySteps evolves. Any updates will be reflected with a new Effective Date at the top of this page.
+    </p>
+
+    <h2>8. Contact Us</h2>
+    <p>
+      If you have questions, feedback, or privacy requests regarding TinySteps, please contact us at:
+      <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.
+    </p>
+
+    <footer>
+      TinySteps &mdash; Calm 2-minute micro-steps for everyday focus.
+    </footer>
+  </main>
+</body>
+</html>

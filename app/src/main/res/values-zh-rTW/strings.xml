@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TinySteps</string>
+
+    <!-- Common Actions -->
+    <string name="action_new">新增</string>
+    <string name="action_back">返回</string>
+    <string name="action_next">下一步</string>
+    <string name="action_save">儲存</string>
+    <string name="action_cancel">取消</string>
+
+    <!-- Navigation -->
+    <string name="nav_unfreeze">開始</string>
+    <string name="nav_packs">例行</string>
+    <string name="nav_wins">收穫</string>
+
+    <!-- Home -->
+    <string name="home_greeting_subtitle">一次只需一個2分鐘小步驟。</string>
+    <string name="home_hero_eyebrow">慢慢來</string>
+    <string name="home_hero_title">跨出一小步，打破卡關</string>
+    <string name="home_prompt_label">哪件事讓你難以開始？</string>
+    <string name="home_prompt_placeholder">例如：整理桌面、洗衣服、寄信…</string>
+    <string name="home_energy_title">精力狀態</string>
+    <string name="energy_low_label">偏低</string>
+    <string name="energy_low_desc">30秒起步</string>
+    <string name="energy_steady_label">普通</string>
+    <string name="energy_steady_desc">2分鐘步驟</string>
+    <string name="energy_ready_label">充足</string>
+    <string name="energy_ready_desc">穩定節奏</string>
+    <string name="home_cta_break_down">拆成小步驟</string>
+    <string name="home_cta_breaking">正在拆分…</string>
+    <string name="home_quick_starters">快速開始</string>
+    <string name="home_manual_chop">手動寫步驟</string>
+    <string name="home_today_glance_title">今天</string>
+    <string name="home_today_pebbles_format">今日收穫 %1$d</string>
+    <string name="home_today_quiet_start">隨時準備開始</string>
+    <string name="home_today_parked_format">%1$d 則備忘</string>
+    <string name="home_sort_dump_title">只選 1 件主任務</string>
+    <string name="home_sort_dump_subtitle">先做一件，其餘留到稍後。</string>
+
+    <!-- Comeback -->
+    <string name="comeback_title">歡迎回來</string>
+    <string name="comeback_body">沒有逾期清單。繼續上一步或重新開始。</string>
+    <string name="comeback_resume">繼續</string>
+    <string name="comeback_clean_slate">重新開始</string>
+
+    <!-- Focus Shield -->
+    <string name="focus_just_one_step">只看這一步</string>
+    <string name="focus_start_timer">開始 2:00</string>
+    <string name="focus_pause_timer">暫停</string>
+    <string name="focus_resume_timer">繼續</string>
+    <string name="focus_add_minute">+1分</string>
+    <string name="focus_shrink_button">再小一點</string>
+    <string name="focus_shrunk_badge">約30秒</string>
+    <string name="focus_split_two_button">拆成兩步</string>
+    <string name="focus_done_next">完成，下一步</string>
+    <string name="focus_done_finish">完成</string>
+    <string name="focus_bank_win">存下收穫並停止</string>
+    <string name="focus_brown_noise">舒緩聲音</string>
+    <string name="focus_up_next_format">接下來還有 %1$d 步</string>
+    <string name="focus_last_step_hint">最後一步</string>
+    <string name="focus_step_progress_format">%1$d / %2$d</string>
+    <string name="focus_edit_steps">編輯</string>
+    <string name="focus_done_editing">完成</string>
+    <string name="focus_voice_active">語音朗讀已開</string>
+    <string name="focus_mute_voice">靜音</string>
+    <string name="focus_park_thought">記個備忘</string>
+    <string name="focus_skip_later">稍後</string>
+    <string name="focus_refocus_drift">10秒重設</string>
+
+    <!-- Quota & Fallback -->
+    <string name="quota_options_title">繼續方式</string>
+    <string name="quota_options_button">選項</string>
+    <string name="quota_use_eco_lite">輕量模式</string>
+    <string name="quota_notice_limit">今日線上拆分已用完，改用本機即時拆分。</string>
+    <string name="quota_notice_busy">線上助手忙碌，已切換至本機即時拆分。</string>
+    <string name="quota_notice_offline">目前離線，本機步驟、計時器與收穫仍可使用。</string>
+    <string name="quota_notice_offline_first">已開啟本機模式，節省線上次數。</string>
+
+    <!-- Library -->
+    <string name="library_title">例行</string>
+    <string name="library_subtitle">即用型步驟清單，支援離線。</string>
+    <string name="library_search_hint">搜尋洗碗、郵件、洗衣…</string>
+    <string name="library_curated_header">內建例行</string>
+    <string name="library_empty_saved_title">尚無儲存的例行</string>
+    <string name="library_empty_saved_body">收藏任何任務，隨時離線重複使用。</string>
+    <string name="library_empty_search_title">找不到相符項目</string>
+    <string name="library_empty_search_body">回到「開始」頁輸入任務進行拆分。</string>
+
+    <!-- Wins Jar -->
+    <string name="wins_title">收穫瓶</string>
+    <string name="wins_subtitle">每一個小步驟都算數。</string>
+    <string name="wins_empty_title">還沒有收穫</string>
+    <string name="wins_empty_body">完成一小步，放進你的第一顆鵝卵石。</string>
+    <string name="wins_rhythm_title">你的節奏</string>
+    <string name="wins_search_hint">搜尋收穫…</string>
+    <string name="wins_filter_all">全部</string>
+    <string name="wins_mood_glow_title">完成後感受</string>
+
+    <!-- Celebration -->
+    <string name="celebration_full_title">全部完成！</string>
+    <string name="celebration_partial_title">收穫已儲存！</string>
+    <string name="celebration_back_home">首頁</string>
+    <string name="celebration_view_jar">查看收穫</string>
+    <string name="celebration_mood_prompt">現在感覺如何？</string>
+
+    <!-- Park Thought & Refocus -->
+    <string name="park_thought_title">記個備忘</string>
+    <string name="park_thought_subtitle">寫下分散注意力的念頭，專注目前步驟。</string>
+    <string name="park_thought_placeholder">例如：買牛奶、回覆訊息…</string>
+    <string name="park_thought_cta">儲存</string>
+    <string name="home_parked_thoughts_title">已存備忘</string>
+    <string name="home_pinned_favorites_title">常用收藏</string>
+    <string name="refocus_title">輕輕深呼吸</string>
+    <string name="refocus_subtitle">放鬆10秒，再回到這一個小步驟。</string>
+    <string name="refocus_back_cta">回到步驟</string>
+    <string name="refocus_stay_paused">保持暫停</string>
+
+    <!-- Voice, Photos & Packs -->
+    <string name="voice_prompt_hint">說出你的任務…</string>
+    <string name="voice_listening_status">聆聽中… 說完點選停止</string>
+    <string name="voice_stop_button">停止</string>
+    <string name="save_pack_label">儲存</string>
+    <string name="saved_pack_label">已儲存</string>
+    <string name="soundscape_picker_title">聲音</string>
+    <string name="palettes_section_title">配色主題</string>
+    <string name="palettes_section_subtitle">累積收穫可解鎖更多舒緩配色。</string>
+    <string name="home_photo_camera">拍照</string>
+    <string name="home_photo_gallery">選擇照片</string>
+    <string name="home_cta_unfreeze_photo">拆分照片任務</string>
+    <string name="share_win_card">分享卡片</string>
+
+    <!-- Rescue & Setup -->
+    <string name="home_paralysis_rescue_title">很難開始嗎？</string>
+    <string name="home_paralysis_rescue_cta">1分鐘重設</string>
+    <string name="rescue_skip_breath">直接重設</string>
+    <string name="rescue_bank_pebble">完成並儲存</string>
+    <string name="rescue_shuffle_reset">換一個</string>
+    <string name="rescue_roll_starter">試個輕鬆小任務</string>
+    <string name="sensory_setup_title">舒適快捷設定</string>
+    <string name="sensory_setup_skip">略過</string>
+    <string name="sensory_setup_finish">開始使用</string>
+    <string name="body_double_title">安靜夥伴</string>
+    <string name="body_double_subtitle">專注時默默陪在你身邊的小夥伴。</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_subtitle">常用舒適選項在上方，進階選項在下方。</string>
+    <string name="settings_everyday_comfort">日常舒適</string>
+    <string name="settings_appearance">外觀</string>
+    <string name="settings_theme_auto">自動</string>
+    <string name="settings_theme_light">淺色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_bg_sound">背景聲音</string>
+    <string name="settings_bg_sound_subtitle">專注步驟時播放舒緩聲音。</string>
+    <string name="settings_more_options">更多選項</string>
+    <string name="settings_more_options_subtitle">提示音、語音、動效、備份與清理</string>
+    <string name="settings_default_timer_title">預設計時器</string>
+    <string name="settings_default_timer_subtitle">每一步的預設起始時長。</string>
+    <string name="settings_auto_start_title">自動開始計時</string>
+    <string name="settings_auto_start_subtitle">進入下一步時自動倒數。</string>
+    <string name="settings_coach_tone_title">提示語氣</string>
+    <string name="settings_coach_tone_subtitle">選擇鼓勵文案的風格。</string>
+    <string name="settings_calm_large_text_title">更大字體</string>
+    <string name="settings_calm_large_text_subtitle">全應用程式文字更清晰易讀。</string>
+    <string name="settings_reduced_motion_title">減弱動態效果</string>
+    <string name="settings_reduced_motion_subtitle">關閉閃爍與脈衝動畫。</string>
+    <string name="settings_gentle_haptics_title">輕柔震動</string>
+    <string name="settings_gentle_haptics_subtitle">步驟與計時結束時輕柔回饋。</string>
+    <string name="settings_timer_cues_title">半程與1分鐘提醒</string>
+    <string name="settings_timer_cues_subtitle">時間過半與剩餘1分鐘時輕聲提醒。</string>
+    <string name="settings_daily_reminder_title">每日簽到提醒</string>
+    <string name="settings_daily_reminder_subtitle">每天一次輕柔提醒，隨時可暫停。</string>
+    <string name="settings_replay_sensory_setup">重新執行引導</string>
+    <string name="settings_backup_title">備份與還原</string>
+    <string name="settings_backup_subtitle">在本機儲存或讀取私人備份檔。</string>
+    <string name="settings_save_backup">儲存備份</string>
+    <string name="settings_restore">還原</string>
+    <string name="settings_clear_splits">清空紀錄</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel_name">每日簽到提醒</string>
+    <string name="reminder_channel_desc">每天一次可選的輕柔提醒。</string>
+    <string name="reminder_notification_title">輕柔問候</string>
+
+    <!-- Widget -->
+    <string name="widget_label">TinySteps</string>
+    <string name="widget_description">快速開始、1分鐘重設與今日收穫。</string>
+    <string name="widget_default_prompt">輕點開始一個2分鐘小步驟。</string>
+    <string name="widget_action_unfreeze">開始</string>
+    <string name="widget_action_resume">繼續</string>
+    <string name="widget_pebbles_zero">0 收穫</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">返回</string>
+    <string name="cd_settings">開啟設定</string>
+    <string name="cd_clear_input">清除文字</string>
+    <string name="cd_calm_banner">舒緩自然插畫</string>
+    <string name="cd_wins_jar_art">裝滿彩色鵝卵石的瓶子</string>
+    <string name="cd_brown_noise_toggle">切換背景聲音</string>
+    <string name="cd_voice_brain_dump">語音輸入任務</string>
+    <string name="cd_stop_voice_brain_dump">停止聆聽</string>
+    <string name="cd_save_chore_pack">儲存為例行</string>
+    <string name="cd_remove_photo">移除照片</string>
+    <string name="cd_read_aloud_toggle">朗讀步驟</string>
+    <string name="cd_edit_step">編輯步驟</string>
+    <string name="cd_delete_step">刪除步驟</string>
+    <string name="cd_move_step_up">上移</string>
+    <string name="cd_move_step_down">下移</string>
+    <string name="cd_edit_saved_pack">編輯例行</string>
+    <string name="cd_clone_curated_pack">複製例行</string>
+    <string name="cd_pin_pack">固定到首頁</string>
+    <string name="cd_dismiss_parked_thought">刪除備忘</string>
+    <string name="cd_split_step_two">拆分為兩步</string>
+    <string name="cd_share_win_card">分享收穫卡片</string>
+
+    <!-- Gentle Suggestions -->
+    <string name="suggestion_update_title">有可用更新</string>
+    <string name="suggestion_update_body">TinySteps 新版本已就緒，包含修正與體驗最佳化。</string>
+    <string name="suggestion_update_cta">更新</string>
+    <string name="suggestion_rate_title">喜歡 TinySteps 嗎？</string>
+    <string name="suggestion_rate_body">簡短評分能幫助更多人找到輕鬆起步的方法。</string>
+    <string name="suggestion_rate_cta">去評分</string>
+    <string name="suggestion_share_title">分享 TinySteps？</string>
+    <string name="suggestion_share_body">身邊有人難以開始任務嗎？把這個舒緩小工具分享給他。</string>
+    <string name="suggestion_share_cta">分享</string>
+    <string name="suggestion_share_message">TinySteps 幫你將繁重任務拆成輕鬆的2分鐘小步驟。</string>
+    <string name="suggestion_later">稍後</string>
+    <string name="suggestion_dont_ask">不再提示</string>
+</resources>
