@@ -1,264 +1,762 @@
 locale,app_name,short_description,full_description
-en,TinySteps: Calm Micro Tasks,Break overwhelming tasks into calm 2-minute steps and focus without stress.,"TinySteps turns overwhelming chores and work into calm, manageable 2-minute micro-steps.
+en,TinySteps: Task & Focus Timer,"Break big tasks into 2-min steps. Calm focus timer, routines & brown noise.","When a task feels too big, long to-do lists only make starting harder. TinySteps is a calm task breaker and micro-step focus timer designed to help you beat procrastination and move forward one small, manageable 2-minute step at a time.
 
-When starting feels hard, long to-do lists only add pressure. TinySteps keeps your screen quiet so you can focus on just one small action at a time.
+Keep your screen quiet, skip the overdue guilt, and turn everyday chores, study sessions, and work projects into steady progress.
 
-Key features:
-- One-step focus view: See only the current micro-step with a gentle 2-minute timer, halfway cue, and one-minute reminder.
-- Shrink or split anytime: Stuck mid-step? Make it smaller (~30s start) or split it in two with one tap.
-- Energy check: Choose Low, Okay, or Good energy so steps match how you feel today.
-- Offline-ready routines: Start built-in chore and reset routines anytime, or save your own favorites.
-- Calm sounds and comfort settings: Background brown noise, gentle vibration, voice read-aloud, larger text, and reduced motion.
-- 1-minute reset: Quick breathing warm-up to get gently unstuck without guilt.
-- Wins Jar: Drop a colorful pebble for every completed step and unlock calm color themes.
-- Optional daily check-in: Pick one quiet reminder time or pause anytime.
-- Private and ad-free: No account required. Your tasks, routines, and wins stay on your device with optional local backup.
+One-Step Focus & Gentle Timer
+- Single-step view: See only the action in front of you, never an overwhelming backlog.
+- Flexible 2-minute timer: Start with a calm default countdown, add +1m anytime, enable auto-start, and get soft halfway and 1-minute cues.
+- Shrink or split in one tap: Stuck mid-task? Make the step smaller (~30s anchor start) or split it into two easier steps.
+- Energy check: Pick Low, Okay, or Good so step pacing matches how you feel today.
 
-Optional online smart splitting helps break down typed tasks or photos when you are connected, and instant local templates always work offline."
-es,TinySteps: Pasos tranquilos,Divide tareas difíciles en pasos de 2 minutos y concéntrate sin estrés.,"TinySteps convierte las tareas abrumadoras en micro-pasos tranquilos de 2 minutos.
+Break Down Tasks Your Way
+- Text, voice, or photo input: Type a task, speak it aloud, or snap/choose a photo of a messy area to turn it into clear micro-steps.
+- Offline-ready fallback: Instant local templates always work without internet, and you can switch to Local mode anytime. Optional online smart splitting works when you are connected.
 
-Cuando cuesta empezar, las listas largas solo generan presión. TinySteps mantiene la pantalla despejada para que te centres en una sola acción pequeña.
+Calm Momentum & Distraction Relief
+- 1-Minute Reset & 10-Second Reset: Brief breathing warm-ups and gentle refocus pauses when getting started feels hard.
+- Saved Notes: Park distracting thoughts out of sight so you can return to your current step without losing them.
+- Quiet Companion: Optional side-by-side focus buddy (Milo, Sage, or Pip) with Warm, Calm, or Playful encouragement styles.
 
-Funciones principales:
-- Vista de un solo paso: Muestra únicamente el paso actual con temporizador suave de 2 minutos, aviso a mitad de tiempo y recordatorio de un minuto.
-- Hazlo más pequeño o divídelo: ¿Te atascas? Redúcelo a unos 30 segundos o divídelo en dos con un toque.
-- Nivel de energía: Elige Baja, Normal o Buena para adaptar el tamaño de cada paso.
-- Rutinas sin conexión: Usa rutinas integradas para casa y trabajo o guarda tus favoritas.
-- Sonidos calmados y confort: Sonido ambiental suave, vibración discreta, lectura en voz alta, texto grande y movimiento reducido.
-- Reinicio de 1 minuto: Respiración breve para desbloquearte sin culpa.
-- Tarro de logros: Guarda una piedra por cada paso terminado y desbloquea temas de color.
-- Privado y sin anuncios: Sin cuenta obligatoria. Tus datos permanecen en tu dispositivo con copia local opcional."
-fr,TinySteps: Petits pas calmes,Découpez vos tâches en étapes calmes de 2 minutes et avancez sans stress.,"TinySteps transforme les tâches accablantes en petits pas apaisants de 2 minutes.
+Built-In & Custom Offline Routines
+- Ready-to-use step lists for Home, Work & Admin, Self-Care, Study & Focus, and Errands.
+- Copy, edit, save your own routines, and pin favorites right to your Home screen.
 
-Lorsque démarrer semble difficile, les longues listes ajoutent de la pression. TinySteps garde votre écran calme pour vous concentrer sur une seule action.
+Soundscapes & Sensory Comfort
+- Built-in offline soundscapes: Brown Noise, Pink Noise, and Gentle Rain synthesized directly on your device.
+- Accessibility-friendly comfort: Voice read-aloud, gentle vibration, larger text, reduced motion, and Auto/Light/Dark appearance.
 
-Points forts :
-- Vue étape unique : Affiche uniquement le pas en cours avec minuteur doux de 2 minutes, repère à mi-parcours et rappel d'une minute.
-- Réduire ou diviser : Bloqué ? Passez à un démarrage de 30 secondes ou coupez l'étape en deux.
-- Niveau d'énergie : Choisissez Bas, Moyen ou Bon pour adapter vos étapes.
-- Routines hors ligne : Lancez des routines prêtes à l'emploi ou enregistrez vos favoris.
-- Confort sensoriel : Son apaisant, vibration douce, lecture vocale, texte agrandi et animations réduites.
-- Pause de 1 minute : Respiration guidée pour repartir en douceur.
-- Bocal de victoires : Cumulez des galets à chaque étape et débloquez des thèmes.
-- Privé et sans pub : Aucun compte requis. Vos données restent sur votre appareil avec sauvegarde locale."
-de,TinySteps: Ruhige Schritte,Zerlege Aufgaben in ruhige 2-Minuten-Schritte und starte ohne Druck.,"TinySteps macht überwältigende Aufgaben zu ruhigen, machbaren 2-Minuten-Schritten.
+Wins Jar, Themes & Home Widget
+- Track every pebble: Drop a colorful pebble into your Wins Jar for each finished step—partial wins count too.
+- Mood check-in & shareable win cards: Notice how completing small actions feels and share a calm card if you choose.
+- Unlockable color themes: Earn wins to unlock extra calm palettes.
+- Home screen widget & optional daily check-in: Start quickly from your home screen, with one quiet daily reminder you can pause anytime.
 
-Wenn der Anfang schwerfällt, erhöhen lange Listen den Druck. TinySteps zeigt nur einen kleinen Schritt gleichzeitig.
+Private & Local-First
+- No account or sign-in required.
+- No advertisements and no cross-app tracking.
+- Your tasks, routines, notes, and wins stay on your device, with private local Backup & Restore whenever you want.
 
-Funktionen:
-- Ein-Schritt-Fokus: Zeigt nur den aktuellen Schritt mit sanftem 2-Minuten-Timer, Halbzeit- und 1-Minuten-Hinweis.
-- Verkleinern oder teilen: Festgefahren? Starte mit 30 Sekunden oder teile den Schritt in zwei.
-- Energie-Check: Niedrig, Okay oder Gut passt das Tempo an deinen Tag an.
-- Offline-Routinen: Fertige Routinen sofort starten oder eigene Favoriten speichern.
-- Komfort & Ruhe: Hintergrundklang, sanfte Vibration, Vorlesefunktion, größerer Text und weniger Bewegung.
-- 1-Minuten-Reset: Kurze Atemübung für einen ruhigen Neustart ohne Schuldgefühle.
-- Erfolgsglas: Sammle Kiesel für jeden Schritt und schalte Farbthemen frei.
-- Privat und werbefrei: Kein Konto nötig. Alle Daten bleiben lokal mit optionalem Backup."
-pt-BR,TinySteps: Passos calmos,Divida tarefas difíceis em passos de 2 minutos e foque sem estresse.,"O TinySteps transforma tarefas pesadas em pequenos passos calmos de 2 minutos.
+Start small today—pick one task, set a calm 2-minute step, and build steady momentum at your own pace."
+es,TinySteps: Tareas y Enfoque,"Divide tareas en pasos de 2 min. Temporizador calmo, rutinas y ruido marrón.","Cuando una tarea parece demasiado grande, las listas largas solo hacen más difícil empezar. TinySteps es un divisor de tareas y temporizador de enfoque tranquilo diseñado para vencer la procrastinación avanzando con un pequeño paso de 2 minutos a la vez.
 
-Quando começar parece difícil, listas longas aumentam a ansiedade. O TinySteps mostra apenas uma pequena ação por vez.
+Mantén tu pantalla serena, olvida la culpa por tareas atrasadas y transforma el orden del hogar, el estudio o el trabajo en progreso constante.
 
-Recursos:
-- Foco em um passo: Timer suave de 2 minutos, aviso na metade e lembrete de 1 minuto.
-- Diminuir ou dividir: Travou? Reduza para 30 segundos ou divida em dois passos.
-- Nível de energia: Escolha Baixa, Normal ou Boa para ajustar o ritmo.
-- Rotinas offline: Use listas prontas ou salve suas rotinas favoritas.
-- Som calmo e conforto: Áudio ambiente, vibração suave, leitura em voz alta, texto maior e menos movimento.
-- Reset de 1 minuto: Respiração breve para recomeçar sem culpa.
-- Pote de vitórias: Guarde pedrinhas a cada passo e libere novas cores.
-- Privado e sem anúncios: Sem login. Seus dados ficam no aparelho com backup local opcional."
-it,TinySteps: Piccoli passi calmi,Dividi i compiti in passi calmi da 2 minuti e inizia senza stress.,"TinySteps trasforma le attività impegnative in piccoli passi calmi da 2 minuti.
+Enfoque en un solo paso y temporizador suave
+- Vista de paso único: Mira únicamente la acción actual, nunca una lista abrumadora.
+- Temporizador flexible de 2 minutos: Cuenta regresiva suave con botón +1m, inicio automático opcional y avisos discretos a mitad de camino y al faltar 1 minuto.
+- Reduce o divide con un toque: Si te atascas, haz el paso más pequeño (inicio de unos 30 segundos) o divídelo en dos.
+- Control de energía: Elige Baja, Bien o Alta para adaptar el ritmo a cómo te sientes hoy.
 
-Quando iniziare è difficile, le liste lunghe creano pressione. TinySteps ti mostra una sola azione alla volta.
+Divide tareas a tu manera
+- Texto, voz o foto: Escribe una tarea, díctala en voz alta o toma/elige una foto de un espacio desordenado para crear micro-pasos claros.
+- Funciona sin conexión: Las plantillas locales instantáneas siempre están disponibles y puedes activar el modo local cuando quieras. La división inteligente en línea es opcional cuando hay conexión.
 
-Funzioni principali:
-- Vista passo singolo: Timer dolce da 2 minuti, avviso a metà tempo e promemoria a 1 minuto.
-- Riduci o dividi: Ti sei bloccato? Passa a 30 secondi o dividi il passo in due.
-- Controllo energia: Scegli Bassa, Normale o Buona per adattare il ritmo.
-- Routine offline: Avvia routine pronte o salva le tue preferite.
-- Suoni e comfort: Suono di sottofondo, vibrazione leggera, lettura vocale, testo più grande e meno animazioni.
-- Reset di 1 minuto: Breve respiro guidato per ripartire serenamente.
-- Barattolo dei successi: Raccogli ciottoli e sblocca temi colore.
-- Privato e senza pubblicità: Nessun account richiesto. Dati salvati sul dispositivo con backup locale."
-nl,TinySteps: Rustige stapjes,Verdeel taken in rustige stapjes van 2 minuten en focus zonder stress.,"TinySteps verandert overweldigende taken in rustige stapjes van 2 minuten.
+Calma y alivio ante distracciones
+- Pausa 1 min y Pausa 10s: Ejercicios breves de respiración para desbloquearte y volver a tu paso con suavidad.
+- Notas guardadas: Anota pensamientos que distraen para retomarlos después sin perder el hilo.
+- Compañero tranquilo: Elige un acompañante opcional (Milo, Sage o Pip) con mensajes en tono Cálido, Calmado o Juguetón.
 
-Als beginnen moeilijk is, geven lange lijsten alleen extra druk. TinySteps houdt je scherm rustig met één stap tegelijk.
+Rutinas integradas y personalizadas sin conexión
+- Rutinas listas para usar en Hogar, Trabajo y gestión, Autocuidado, Estudio y enfoque, y Recados.
+- Copia, edita y guarda tus propias rutinas o fíjalas en la pantalla de inicio.
 
-Belangrijkste functies:
-- Focus op één stap: Rustige timer van 2 minuten, seintje halverwege en melding bij 1 minuut.
-- Kleiner maken of splitsen: Even vast? Verkort naar 30 seconden of splits in twee.
-- Energiecheck: Kies Laag, Oké of Goed om je tempo aan te passen.
-- Offline routines: Gebruik ingebouwde routines of bewaar je favorieten.
-- Comfort en geluid: Achtergrondgeluid, zachte trilling, voorlezen, grotere tekst en minder beweging.
-- Reset van 1 minuut: Korte ademhalingsoefening om rustig te starten.
-- Overwinningspot: Verzamel steentjes voor elke stap en ontgrendel kleurenthema's.
-- Privé en zonder advertenties: Geen account nodig. Gegevens blijven lokaal met back-upoptie."
-pl,TinySteps: Spokojne kroki,Dziel trudne zadania na kroki po 2 minuty i działaj bez stresu.,"TinySteps zamienia przytłaczające zadania w spokojne kroki po 2 minuty.
+Sonidos ambientales y confort sensorial
+- Sonidos generados sin conexión: Ruido marrón, ruido rosa y lluvia suave directamente en tu dispositivo.
+- Ajustes cómodos: Lectura en voz alta, vibración suave, texto más grande, movimiento reducido y modo Automático, Claro u Oscuro.
 
-Gdy trudno zacząć, długie listy tylko zwiększają napięcie. TinySteps pokazuje tylko jedno małe zadanie naraz.
+Frasco de logros, temas y widget
+- Cada paso cuenta: Añade una piedra de color por cada logro; también valen los avances parciales.
+- Registro de cómo te sientes y tarjetas para compartir: Celebra tus pequeños avances y desbloquea paletas de color tranquilas.
+- Widget de inicio y recordatorio diario opcional: Empieza rápido desde la pantalla de inicio con un aviso discreto que puedes pausar cuando desees.
 
-Funkcje:
-- Widok jednego kroku: Delikatny minutnik 2 min, sygnał w połowie i przypomnienie na minutę przed końcem.
-- Zmniejsz lub podziel: Utknąłeś? Skróć start do 30 sekund lub podziel krok na dwa.
-- Poziom energii: Wybierz Niski, Średni lub Dobry, aby dopasować tempo.
-- Rutyny offline: Gotowe listy zadań oraz własne zapisane rutyny.
-- Komfort i dźwięk: Spokojne tło dźwiękowe, delikatne wibracje, czytanie na głos, większy tekst i mniej ruchu.
-- Reset 1-minutowy: Krótki oddech, aby wrócić do działania bez poczucia winy.
-- Słoik sukcesów: Zbieraj kamyki za każdy krok i odblokowuj spokojne motywy.
-- Prywatnie i bez reklam: Bez konta. Dane zostają na urządzeniu z lokalną kopią zapasową."
-ru,TinySteps: Спокойные шаги,Делите сложные дела на шаги по 2 минуты и фокусируйтесь без стресса.,"TinySteps превращает сложные задачи в спокойные шаги по 2 минуты.
+Privado y local
+- Sin cuenta ni inicio de sesión.
+- Sin anuncios ni seguimiento entre aplicaciones.
+- Tus tareas, rutinas, notas y logros se guardan en tu dispositivo con copia de seguridad y restauración local.
 
-Когда трудно начать, длинные списки только усиливают давление. TinySteps показывает лишь одно небольшое действие за раз.
+Empieza hoy con algo pequeño: elige una tarea, da un paso tranquilo de 2 minutos y avanza a tu ritmo."
+fr,TinySteps: Tâches et Focus,"Découpez vos tâches en pas de 2 min. Minuteur calme, routines et bruit brun.","Quand une tâche semble trop lourde, les longues listes rendent le départ encore plus difficile. TinySteps est un découpeur de tâches et un minuteur de concentration apaisant pour surmonter la procrastination, un petit pas de 2 minutes à la fois.
 
-Основные возможности:
-- Фокус на одном шаге: Мягкий таймер на 2 минуты, сигнал на середине и напоминание за минуту.
-- Уменьшить или разделить: Застряли? Упростите старт до 30 секунд или разделите шаг на два.
-- Уровень энергии: Низкий, Нормальный или Хороший — темп под ваш день.
-- Офлайн-рутины: Готовые сценарии и собственные сохранённые списки.
-- Спокойный комфорт: Фоновый звук, мягкая вибрация, озвучивание, крупный шрифт и меньше анимации.
-- Перезагрузка за 1 минуту: Короткое дыхание, чтобы мягко вернуться к делу.
-- Банка побед: Собирайте камешки за каждый шаг и открывайте спокойные темы.
-- Приватно и без рекламы: Аккаунт не нужен. Данные хранятся локально с резервной копией."
-uk,TinySteps: Спокійні кроки,Діліть складні справи на кроки по 2 хвилини та починайте без стресу.,"TinySteps перетворює складні справи на спокійні кроки по 2 хвилини.
+Gardez un écran épuré, laissez de côté la culpabilité des retards et transformez vos corvées, études ou projets en progrès réguliers.
 
-Коли важко почати, довгі списки лише додають тиску. TinySteps показує тільки одну маленьку дію за раз.
+Concentration sur une étape et minuteur doux
+- Vue étape unique : Affiche uniquement l'action en cours, sans liste envahissante.
+- Minuteur flexible de 2 minutes : Ajoutez +1m à tout moment, activez le démarrage automatique et recevez des repères discrets à mi-parcours et à 1 minute restante.
+- Réduire ou diviser en un geste : Bloqué ? Passez à un démarrage de ~30 secondes ou coupez l'étape en deux.
+- Bilan d'énergie : Choisissez Basse, Moyenne ou Bonne pour adapter le rythme à votre journée.
 
-Можливості:
-- Фокус на одному кроці: М'який таймер на 2 хвилини, сигнал посередині та нагадування за хвилину.
-- Зменшити або розділити: Застрягли? Зменште старт до 30 секунд або поділіть крок на два.
-- Рівень енергії: Низький, Нормальний або Добрий — темп під ваш настрій.
-- Офлайн-рутини: Готові списки та власні улюблені рутини.
-- Комфорт і звук: Спокійний фон, легка вібрація, озвучування, більший текст і менше анімацій.
-- Перезавантаження за 1 хвилину: Коротке дихання для спокійного старту без провини.
-- Банка перемог: Збирайте камінці за кожен крок і відкривайте кольорові теми.
-- Приватно й без реклами: Без акаунта. Усі дані зберігаються на пристрої."
-tr,TinySteps: Sakin Adımlar,Zor görevleri 2 dakikalık sakin adımlara böl ve stressiz odaklan.,"TinySteps bunaltıcı görevleri sakin ve yönetilebilir 2 dakikalık adımlara böler.
+Découpez vos tâches à votre façon
+- Texte, voix ou photo : Saisissez une tâche, dictez-la à voix haute ou importez/prenez une photo d'un espace à ranger pour obtenir des micro-étapes claires.
+- Prêt hors ligne : Les modèles locaux instantanés fonctionnent toujours sans internet, avec un mode local activable à tout moment. Le découpage intelligent en ligne est optionnel lorsque vous êtes connecté.
 
-Başlamak zor geldiğinde uzun listeler baskıyı artırır. TinySteps ekranı sade tutarak tek bir küçük adıma odaklanmanı sağlar.
+Calme et gestion des distractions
+- Pause de 1 minute et recentrage de 10 secondes : Courtes respirations guidées pour repartir sereinement.
+- Notes mises de côté : Notez les pensées distrayantes afin de rester sur votre étape sans rien oublier.
+- Compagnon calme : Activez un allié de focus optionnel (Milo, Sage ou Pip) au ton Chaleureux, Calme ou Ludique.
 
-Öne çıkan özellikler:
-- Tek adım görünümü: 2 dakikalık yumuşak zamanlayıcı, yarı süre ve son bir dakika uyarısı.
-- Küçült veya böl: Takıldın mı? 30 saniyelik başlangıca indir ya da adımı ikiye böl.
-- Enerji kontrolü: Düşük, Normal veya İyi seçeneğiyle tempoyu kendine göre ayarla.
-- Çevrimdışı rutinler: Hazır rutinleri başlat veya favorilerini kaydet.
-- Konfor ayarları: Arka plan sesi, hafif titreşim, sesli okuma, büyük yazı ve azaltılmış hareket.
-- 1 dakikalık sıfırlama: Suçluluk duymadan yeniden başlamak için kısa nefes molası.
-- Başarı kavanozu: Her adımda çakıl taşı biriktir ve yeni renk temaları aç.
-- Gizli ve reklamsız: Hesap gerekmez. Verilerin yerel yedekleme ile cihazında kalır."
-ar,TinySteps: خطوات هادئة,قسّم المهام الصعبة إلى خطوات هادئة مدتها دقيقتان وركز دون توتر.,"يحوّل TinySteps المهام المرهقة إلى خطوات صغيرة هادئة مدتها دقيقتان.
+Routines hors ligne intégrées et personnalisées
+- Listes prêtes à l'emploi pour Maison, Travail et administratif, Bien-être, Études et focus, et Courses.
+- Dupliquez, modifiez, enregistrez vos propres routines et épinglez vos favoris à l'accueil.
 
-عندما يصعب البدء، تزيد القوائم الطويلة من الضغط. يحافظ TinySteps على هدوء الشاشة لتركز على خطوة واحدة فقط.
+Ambiances sonores et confort sensoriel
+- Sons 100 % hors ligne : Bruit brun, bruit rose et pluie douce générés directement sur votre appareil.
+- Confort adapté : Lecture vocale, vibration légère, texte agrandi, animations réduites et thème Auto, Clair ou Sombre.
 
-المزايا الرئيسية:
-- عرض خطوة واحدة: مؤقت هادئ لمدة دقيقتين مع تنبيه منتصف الوقت وآخر قبل النهاية بدقيقة.
-- تصغير أو تقسيم: إذا تعثرت، صغّر الخطوة إلى 30 ثانية أو قسّمها إلى اثنتين.
-- فحص الطاقة: اختر منخفضة أو متوسطة أو جيدة لملاءمة يومك.
-- روتين بدون إنترنت: ابدأ قوائم جاهزة أو احفظ مفضلاتك.
-- أصوات وراحة: صوت خلفية مريح، اهتزاز لطيف، قراءة صوتية، خط أكبر وتقليل الحركة.
-- إعادة ضبط لمدة دقيقة: تنفس قصير للبدء بلطف دون شعور بالذنب.
-- جرة الإنجازات: أضف حصاة لكل خطوة وافتح سمات ألوان هادئة.
-- خاص وبدون إعلانات: لا حاجة لحساب. تبقى بياناتك على جهازك مع نسخ احتياطي محلي."
-hi,TinySteps: शांत छोटे कदम,मुश्किल कामों को 2 मिनट के शांत कदमों में बाँटें और बिना तनाव शुरू करें।,"TinySteps भारी कामों को शांत और आसान 2-मिनट के कदमों में बाँटता है।
+Bocal de réussites, thèmes et widget
+- Chaque petit pas compte : Déposez un galet coloré à chaque étape terminée, même partiellement.
+- Humeur après l'effort et cartes à partager : Conservez la trace de vos progrès et débloquez des thèmes apaisants.
+- Widget d'écran d'accueil et rappel quotidien optionnel : Lancez une session en un geste, avec un rappel discret désactivable à tout moment.
 
-जब शुरुआत कठिन लगे, तो लंबी सूचियाँ तनाव बढ़ाती हैं। TinySteps स्क्रीन को शांत रखकर एक समय में केवल एक छोटा कदम दिखाता है।
+Privé et local
+- Aucun compte ni connexion requis.
+- Aucune publicité ni suivi inter-applications.
+- Vos tâches, routines, notes et victoires restent sur votre appareil avec sauvegarde et restauration locales.
 
-मुख्य विशेषताएँ:
-- एक कदम फ़ोकस: 2-मिनट का हल्का टाइमर, आधे समय का संकेत और 1 मिनट बाकी होने की याद।
-- छोटा करें या बाँटें: अटक गए हों तो 30 सेकंड की शुरुआत चुनें या कदम को दो में बाँट दें।
-- ऊर्जा स्तर: कम, ठीक या अच्छा चुनकर अपनी गति तय करें।
-- ऑफ़लाइन रूटीन: तैयार रूटीन तुरंत शुरू करें या अपने पसंदीदा सहेजें।
-- शांत ध्वनि और सुविधा: बैकग्राउंड साउंड, हल्का कंपन, बोलकर पढ़ना, बड़ा टेक्स्ट और कम एनीमेशन।
-- 1-मिनट रीसेट: बिना अपराधबोध के शांत शुरुआत के लिए छोटा साँस ब्रेक।
-- जीत का जार: हर कदम पर एक पत्थर जमा करें और शांत रंग थीम खोलें।
-- निजी और बिना विज्ञापन: किसी खाते की ज़रूरत नहीं। आपका डेटा आपके फ़ोन में ही रहता है।"
-id,TinySteps: Langkah Tenang,Bagi tugas berat jadi langkah tenang 2 menit dan mulai tanpa stres.,"TinySteps mengubah tugas yang terasa berat menjadi langkah kecil tenang berdurasi 2 menit.
+Commencez doucement aujourd'hui : choisissez une tâche, lancez une étape de 2 minutes et avancez à votre rythme."
+de,TinySteps: Aufgaben & Fokus,"Aufgaben in 2-Min-Schritten. Ruhiger Timer, Routinen & Brown Noise.","Wenn eine Aufgabe zu groß wirkt, machen lange To-do-Listen den Anfang nur schwerer. TinySteps ist ein ruhiger Aufgaben-Zerleger und Fokus-Timer, der dir hilft, Aufschieben zu überwinden – mit einem überschaubaren 2-Minuten-Schritt nach dem anderen.
 
-Saat memulai terasa sulit, daftar panjang hanya menambah tekanan. TinySteps menjaga layar tetap tenang agar kamu fokus pada satu langkah saja.
+Halte deinen Bildschirm ruhig, lass Druck durch überfällige Listen los und verwandle Haushalt, Studium oder Arbeit in stetigen Fortschritt.
 
-Fitur utama:
-- Fokus satu langkah: Timer lembut 2 menit dengan pengingat paruh waktu dan sisa 1 menit.
-- Perkecil atau bagi: Mentok? Kecilkan jadi 30 detik atau bagi dua dengan satu ketukan.
-- Cek energi: Pilih Rendah, Cukup, atau Baik agar tempo sesuai kondisimu.
-- Rutinitas offline: Gunakan daftar siap pakai atau simpan favoritmu.
-- Suara & kenyamanan: Suara latar tenang, getaran lembut, baca suara, teks lebih besar, dan kurangi gerak.
-- Reset 1 menit: Latihan napas singkat untuk mulai lagi tanpa rasa bersalah.
-- Toples pencapaian: Kumpulkan kerikil untuk tiap langkah dan buka tema warna.
-- Privat dan tanpa iklan: Tanpa akun. Data tetap di perangkat dengan cadangan lokal opsional."
-vi,TinySteps: Bước nhỏ nhẹ nhàng,Chia việc khó thành các bước 2 phút và bắt đầu tập trung không áp lực.,"TinySteps biến những công việc nặng nề thành các bước nhỏ 2 phút dễ bắt đầu.
+Ein-Schritt-Fokus und sanfter Timer
+- Einzelansicht: Du siehst nur den aktuellen Schritt statt einer überfüllten Liste.
+- Flexibler 2-Minuten-Timer: Jederzeit +1m hinzufügen, optionaler Autostart sowie dezente Hinweise zur Halbzeit und bei 1 Minute Restzeit.
+- Verkleinern oder teilen: Festgefahren? Reduziere den Schritt auf einen ~30-Sekunden-Start oder teile ihn mit einem Tipp in zwei.
+- Energie-Check: Wähle Wenig, Okay oder Gut, damit das Tempo zu deinem Tag passt.
 
-Khi khó khởi động, danh sách dài chỉ khiến bạn thêm căng thẳng. TinySteps giữ màn hình gọn gàng để bạn chỉ tập trung vào một bước duy nhất.
+Aufgaben flexibel aufteilen
+- Text, Sprache oder Foto: Tippe eine Aufgabe ein, sprich sie ein oder nutze ein Foto einer unordentlichen Ecke für klare Mikroschritte.
+- Immer offline nutzbar: Lokale Vorlagen funktionieren sofort ohne Internet; der lokale Modus lässt sich jederzeit einschalten. Optionales Online-Aufteilen steht bei Verbindung bereit.
 
-Tính năng chính:
-- Tập trung một bước: Hẹn giờ 2 phút nhẹ nhàng, báo giữa giờ và nhắc còn 1 phút.
-- Thu nhỏ hoặc chia đôi: Đang khựng lại? Giảm còn 30 giây hoặc tách thành hai bước.
-- Kiểm tra năng lượng: Chọn Thấp, Vừa hoặc Tốt để phù hợp với nhịp hôm nay.
-- Thói quen ngoại tuyến: Dùng sẵn danh sách hoặc lưu mẫu yêu thích của bạn.
-- Âm thanh và tiện nghi: Âm nền dịu nhẹ, rung nhẹ, đọc thành tiếng, chữ lớn và giảm chuyển động.
-- Nghỉ 1 phút: Hít thở ngắn để bắt đầu lại nhẹ nhàng.
-- Lọ thành tựu: Lưu viên sỏi cho mỗi bước hoàn thành và mở thêm chủ đề màu.
-- Riêng tư và không quảng cáo: Không cần tài khoản. Dữ liệu lưu trên thiết bị có sao lưu cục bộ."
-th,TinySteps: ก้าวเล็กอย่างสงบ,แบ่งงานหนักเป็นก้าวเล็ก 2 นาที โฟกัสได้สบายโดยไม่เครียด,"TinySteps เปลี่ยนงานที่ดูหนักให้กลายเป็นก้าวเล็กๆ 2 นาทีที่เริ่มได้ง่าย
+Ruhig bleiben bei Ablenkung
+- 1-Minuten-Reset & 10-Sekunden-Pause: Kurze Atemübungen helfen dir, ohne Schuldgefühle anzufangen oder dich neu zu sammeln.
+- Gespeicherte Notizen: Parke abschweifende Gedanken sicher, um beim aktuellen Schritt zu bleiben.
+- Stiller Begleiter: Optionaler Fokus-Buddy (Milo, Sage oder Pip) im Tonfall Warm, Ruhig oder Spielerisch.
 
-เมื่อเริ่มต้นได้ยาก รายการยาวๆ จะยิ่งเพิ่มความกดดัน TinySteps จึงให้คุณโฟกัสทีละก้าวเดียว
+Fertige und eigene Offline-Routinen
+- Vorlagen für Haushalt, Arbeit & Orga, Selbstfürsorge, Lernen & Fokus sowie Erledigungen.
+- Kopiere, bearbeite und speichere eigene Routinen und pinne Favoriten auf den Startbildschirm.
 
-ฟีเจอร์เด่น:
-- โฟกัสทีละก้าว: ตัวจับเวลา 2 นาทีแบบนุ่มนวล พร้อมแจ้งเตือนครึ่งทางและเหลือ 1 นาที
-- ย่อหรือแบ่งครึ่ง: หากติดขัด ย่อให้เริ่มใน 30 วินาที หรือแบ่งเป็นสองขั้นตอน
-- เช็กพลัง: เลือกระดับต่ำ ปกติ หรือดี ให้เข้ากับจังหวะของคุณ
-- กิจวัตรออฟไลน์: เริ่มใช้รายการสำเร็จรูปหรือบันทึกสิ่งที่ทำบ่อยได้ทันที
-- เสียงและความสบาย: เสียงพื้นหลังผ่อนคลาย สั่นเบาๆ อ่านออกเสียง ตัวอักษรใหญ่ และลดภาพเคลื่อนไหว
-- รีเซ็ต 1 นาที: พักหายใจสั้นๆ เพื่อกลับมาเริ่มต้นได้แบบไม่รู้สึกผิด
-- โหลความสำเร็จ: สะสมก้อนกรวดทุกก้าวและปลดล็อกธีมสี
-- เป็นส่วนตัวและไม่มีโฆษณา: ไม่ต้องสมัครบัญชี ข้อมูลอยู่ในเครื่องพร้อมสำรองข้อมูลได้"
-ja,TinySteps: 穏やかな2分ステップ,大変なタスクを2分の小さな一歩に分けて、無理なく集中できます。,"TinyStepsは負担の大きいタスクを、落ち着いて始められる2分の小ステップに分けます。
+Klangwelten und sensorischer Komfort
+- Offline erzeugte Klänge: Brown Noise, Pink Noise und sanfter Regen direkt auf deinem Gerät.
+- Angenehme Bedienung: Vorlesefunktion, sanfte Vibration, größerer Text, weniger Bewegung sowie Auto-, Hell- und Dunkelmodus.
 
-なかなか動き出せないとき、長いリストはプレッシャーになりがちです。TinyStepsは画面を静かに保ち、今やる一歩だけを表示します。
+Erfolgsglas, Farbthemen und Widget
+- Jeder Schritt zählt: Lege für jeden erledigten Schritt einen bunten Kiesel ab – auch Teilfortschritte zählen.
+- Stimmungs-Check & teilbare Karten: Halte fest, wie sich Fortschritt anfühlt, und schalte ruhige Farbpaletten frei.
+- Startbildschirm-Widget & optionaler Tagesimpuls: Schneller Einstieg mit einer dezenten Erinnerung, die jederzeit pausierbar ist.
 
-主な機能:
-- 1ステップ集中: 2分のやさしいタイマー、折り返しと残り1分の穏やかな通知付き。
-- 小さくする・分ける: 止まってしまったら30秒の行動に縮めたり、2つに分けたりできます。
-- 元気度チェック: 低め・普通・良好から今日のペースに合わせて調整。
-- オフライン対応ルーティン: 定番リストをすぐ使えるほか、お気に入りを保存できます。
-- 快適設定: 落ち着く背景音、やさしい振動、音声読み上げ、大きめ文字、動きの軽減に対応。
-- 1分リセット: 罪悪感なく気持ちを切り替える短い呼吸ウォームアップ。
-- 達成ジャー: 1ステップ完了ごとに小石を貯め、カラーテーマを解放できます。
-- プライバシー重視・広告なし: アカウント不要。データは端末内に保存され、ローカルバックアップにも対応。"
-ko,TinySteps: 차분한 2분 단계,막막한 할 일을 차분한 2분 단계로 나눠 부담 없이 시작하세요.,"TinySteps는 부담스러운 일을 시작하기 쉬운 2분짜리 작은 단계로 나눠 줍니다.
+Privat und lokal
+- Kein Konto und keine Anmeldung erforderlich.
+- Keine Werbung und kein App-übergreifendes Tracking.
+- Deine Aufgaben, Routinen, Notizen und Erfolge bleiben auf deinem Gerät – inklusive lokalem Backup und Wiederherstellung.
 
-시작하기 힘들 때 긴 목록은 오히려 압박이 됩니다. TinySteps는 화면을 조용하게 유지해 지금 할 한 단계만 보여줍니다.
+Starte heute klein: Wähle eine Aufgabe, nimm dir einen ruhigen 2-Minuten-Schritt vor und finde in deinem eigenen Tempo in den Fluss."
+pt-BR,TinySteps: Tarefas e Foco,"Divida tarefas em passos de 2 min. Timer calmo, rotinas e ruído marrom.","Quando uma tarefa parece grande demais, listas longas só dificultam o começo. O TinySteps é um divisor de tarefas e timer de foco tranquilo para ajudar você a vencer a procrastinação, dando um pequeno passo de 2 minutos por vez.
 
-주요 기능:
-- 한 단계 집중: 부드러운 2분 타이머, 절반 및 1분 전 알림 지원.
-- 작게 줄이기·나누기: 막히면 30초 시작으로 줄이거나 두 단계로 나눌 수 있어요.
-- 에너지 체크: 낮음, 보통, 좋음 중에서 오늘 컨디션에 맞게 조절하세요.
-- 오프라인 루틴: 기본 루틴을 바로 쓰고 자주 쓰는 목록을 저장할 수 있어요.
-- 편안한 설정: 배경 소리, 부드러운 진동, 음성 읽기, 큰 글씨, 움직임 줄이기.
-- 1분 리셋: 부담 없이 다시 시작하도록 돕는 짧은 호흡 정리.
-- 성과 병: 단계를 끝낼 때마다 조약돌을 담고 차분한 색 테마를 열어 보세요.
-- 개인정보 보호·광고 없음: 계정 없이 사용 가능하며 데이터는 기기에 안전하게 저장됩니다."
-zh-CN,TinySteps：舒缓2分钟小步,把繁重任务拆成轻松的2分钟小步骤，无压力开启专注。,"TinySteps 将令人压力大的任务拆分成易于开始的2分钟小步骤。
+Mantenha a tela limpa, deixe a culpa de tarefas atrasadas de lado e transforme afazeres, estudos ou trabalho em progresso constante.
 
-难以起步时，长长的清单只会增加焦虑。TinySteps 保持界面安静，一次只呈现眼前的一小步。
+Foco em um passo e timer suave
+- Visão de passo único: Veja apenas a ação atual, sem listas esmagadoras.
+- Timer flexível de 2 minutos: Adicione +1m quando quiser, ative início automático opcional e receba avisos leves na metade e no minuto final.
+- Diminua ou divida com um toque: Travou? Reduza para um início de ~30 segundos ou divida o passo em dois.
+- Nível de energia: Escolha Baixa, Ok ou Boa para ajustar o ritmo ao seu dia.
 
-核心功能：
-- 单步专注视图：温和的2分钟计时器，配备半程与剩余1分钟轻柔提醒。
-- 随时缩小或拆分：卡住了？可缩短至约30秒起步，或一键拆成两步。
-- 精力检查：选择较低、一般或充足，匹配今天的状态。
-- 离线例程：内置常用流程，也可收藏自定义例程随时离线使用。
-- 舒适与声音：舒缓背景音、轻柔震动、语音朗读、更大字体与减弱动效。
-- 1分钟重启：简短呼吸练习，轻松找回节奏。
-- 收获瓶：每完成一步放进一颗鹅卵石，解锁更多舒缓配色主题。
-- 隐私与无广告：无需登录，数据保存在本机并支持本地备份与恢复。"
-zh-TW,TinySteps：舒緩2分鐘小步,將繁重任務拆成輕鬆的2分鐘小步驟，無壓力開啟專注。,"TinySteps 將令人壓力大的任務拆分成容易開始的2分鐘小步驟。
+Divida tarefas do seu jeito
+- Texto, voz ou foto: Digite uma tarefa, fale em voz alta ou tire/escolha uma foto de um espaço bagunçado para gerar micropassos claros.
+- Funciona offline: Modelos locais instantâneos funcionam sem internet, com modo local ativável quando quiser. A divisão inteligente online é opcional quando conectado.
 
-難以起步時，長長的清單只會增加焦慮。TinySteps 保持畫面安靜，一次只呈現眼前的一小步。
+Calma diante das distrações
+- Pausa 1 min e Pausa 10s: Respirações curtas para destravar e voltar ao foco com leveza.
+- Notas salvas: Guarde pensamentos que distraem para continuar seu passo atual sem perder nenhuma ideia.
+- Companhia calma: Escolha um parceiro de foco opcional (Milo, Sage ou Pip) nos estilos Acolhedor, Calmo ou Leve.
 
-核心功能：
-- 單步專注視圖：溫和的2分鐘計時器，支援半程與剩餘1分鐘輕柔提醒。
-- 隨時縮小或拆分：卡關了？可縮短至約30秒起步，或一鍵拆成兩步。
-- 精力檢查：選擇偏低、普通或充足，搭配今天的狀態。
-- 離線例行：內建常用流程，也可收藏自訂例行隨時離線使用。
-- 舒適與聲音：舒緩背景音、輕柔震動、語音朗讀、更大字體與減弱動態。
-- 1分鐘重設：簡短呼吸練習，輕鬆找回節奏。
-- 收穫瓶：每完成一步放進一顆鵝卵石，解鎖更多舒緩配色主題。
-- 隱私與無廣告：無需登入，資料儲存在本機並支援本機備份與還原。"
+Rotinas offline prontas e personalizadas
+- Listas práticas para Casa, Trabalho e admin, Autocuidado, Estudos e foco, e Tarefas externas.
+- Copie, edite, salve suas rotinas e fixe favoritas na tela inicial.
+
+Sons relaxantes e conforto sensorial
+- Sons gerados offline: Ruído marrom, ruído rosa e chuva suave direto no aparelho.
+- Conforto visual e tátil: Leitura em voz alta, vibração suave, texto maior, menos movimento e tema Automático, Claro ou Escuro.
+
+Pote de conquistas, temas e widget
+- Todo passo conta: Coloque uma pedrinha colorida a cada etapa concluída, inclusive vitórias parciais.
+- Registro de humor e cartões compartilháveis: Acompanhe como você se sente e desbloqueie paletas calmas.
+- Widget inicial e lembrete diário opcional: Comece rápido pela tela inicial com um aviso discreto que pode ser pausado a qualquer hora.
+
+Privado e local
+- Sem conta ou login obrigatório.
+- Sem anúncios e sem rastreamento entre apps.
+- Suas tarefas, rotinas, notas e vitórias ficam no dispositivo com backup e restauração locais.
+
+Comece pequeno hoje: escolha uma tarefa, faça um passo calmo de 2 minutos e avance no seu ritmo."
+it,TinySteps: Compiti e Focus,"Dividi i compiti in passi di 2 min. Timer calmo, routine e rumore marrone.","Quando un'attività sembra troppo grande, le liste lunghe rendono ancora più difficile iniziare. TinySteps è un'app per dividere i compiti con un timer di concentrazione calmo, pensata per superare la procrastinazione facendo un piccolo passo da 2 minuti alla volta.
+
+Tieni lo schermo ordinato, dimentica i sensi di colpa per i ritardi e trasforma faccende, studio o lavoro in progressi costanti.
+
+Focus su un passo e timer dolce
+- Vista passo singolo: Vedi solo l'azione da fare adesso, mai un elenco pesante.
+- Timer flessibile da 2 minuti: Aggiungi +1m quando serve, attiva l'avvio automatico opzionale e ricevi segnali leggeri a metà tempo e a 1 minuto dalla fine.
+- Riduci o dividi con un tocco: Ti sei bloccato? Passa a un avvio di ~30 secondi o dividi il passo in due.
+- Controllo energia: Scegli Bassa, Ok o Buona per adattare il ritmo alla tua giornata.
+
+Scomponi i compiti come preferisci
+- Testo, voce o foto: Scrivi un'attività, dettala a voce o scatta/scegli una foto di una zona da riordinare per ottenere micropassi chiari.
+- Pronto anche offline: I modelli locali istantanei funzionano senza internet, con modalità locale attivabile sempre. La scomposizione online intelligente è opzionale quando sei connesso.
+
+Calma e meno distrazioni
+- Pausa 1 min e Pausa 10s: Brevi esercizi di respiro per ripartire senza pressione.
+- Note salvate: Parcheggia i pensieri che ti distraggono per restare concentrato sul passo attuale.
+- Compagno calmo: Un alleato di focus opzionale (Milo, Sage o Pip) con tono Caloroso, Calmo o Giocoso.
+
+Routine offline pronte e personalizzate
+- Percorsi pronti per Casa, Lavoro e pratiche, Cura di sé, Studio e focus, e Commissioni.
+- Copia, modifica e salva le tue routine, poi fissale nella schermata Home.
+
+Suoni rilassanti e comfort sensoriale
+- Paesaggi sonori offline: Rumore marrone, rumore rosa e pioggia leggera sintetizzati sul dispositivo.
+- Confortevole da usare: Lettura vocale, vibrazione delicata, testo più grande, meno animazioni e tema Auto, Chiaro o Scuro.
+
+Vasetto dei traguardi, temi e widget
+- Ogni passo conta: Aggiungi un ciottolo colorato per ogni traguardo, inclusi i progressi parziali.
+- Stato d'animo e card condivisibili: Osserva come ti senti dopo ogni passo e sblocca temi colore rilassanti.
+- Widget Home e promemoria giornaliero opzionale: Inizia al volo dalla schermata principale con un avviso discreto sospendibile in qualsiasi momento.
+
+Privato e locale
+- Nessun account o accesso richiesto.
+- Nessuna pubblicità né tracciamento tra app.
+- Attività, routine, note e successi restano sul dispositivo con backup e ripristino locali.
+
+Inizia in piccolo oggi: scegli un compito, dedica 2 minuti calmi a un solo passo e avanza con il tuo ritmo."
+nl,TinySteps: Taken & Focus,"Verdeel taken in stappen van 2 min. Rustige timer, routines en brown noise.","Als een taak te groot voelt, maken lange to-do-lijsten beginnen alleen maar moeilijker. TinySteps is een rustige takenverdeler en focustimer die je helpt uitstelgedrag te doorbreken door steeds één kleine stap van 2 minuten te zetten.
+
+Houd je scherm overzichtelijk, laat schuldgevoel over achterstanden los en verander klusjes, studie of werk in rustige vooruitgang.
+
+Focus op één stap en zachte timer
+- Eén-stapweergave: Zie alleen wat je nu doet, nooit een overweldigende lijst.
+- Flexibele timer van 2 minuten: Voeg +1m toe wanneer je wilt, kies optioneel automatisch starten en krijg rustige seintjes halverwege en bij 1 minuut.
+- Kleiner maken of splitsen: Loop je vast? Verkort naar een start van ~30 seconden of splits de stap in tweeën.
+- Energiecheck: Kies Laag, Oké of Goed om het tempo op je dag af te stemmen.
+
+Splits taken op jouw manier
+- Tekst, spraak of foto: Typ een taak, spreek hem in of maak/kies een foto van een rommelige plek voor duidelijke microstappen.
+- Altijd offline bruikbaar: Lokale sjablonen werken direct zonder internet en de lokale modus staat altijd tot je beschikking. Optioneel slim online splitsen werkt zodra je verbonden bent.
+
+Rust bij afleiding
+- Reset van 1 minuut & pauze van 10 seconden: Korte ademhalingspauzes om zonder druk opnieuw te beginnen.
+- Opgeslagen notities: Parkeer afleidende gedachten zodat je ze later terugvindt en nu bij je stap blijft.
+- Rustig maatje: Optioneel focusmaatje (Milo, Sage of Pip) met toon Warm, Kalm of Speels.
+
+Ingebouwde en eigen offline routines
+- Kant-en-klare lijsten voor Huis, Werk & admin, Zelfzorg, Studie & focus en Boodschappen.
+- Kopieer, bewerk, bewaar eigen routines en zet favorieten vast op het startscherm.
+
+Geluiden en zintuiglijk comfort
+- Offline geluiden: Brown noise, pink noise en zachte regen direct op je toestel gegenereerd.
+- Fijne bediening: Voorleesfunctie, zachte trilling, grotere tekst, minder beweging en Auto-, Licht- of Donkermodus.
+
+Mijlpalenpot, thema's en widget
+- Elke stap telt: Voeg een gekleurd steentje toe voor elke afgeronde stap, ook voor gedeeltelijke winst.
+- Stemmingscheck & deelbare kaarten: Zie hoe afronden voelt en ontgrendel rustige kleurenthema's.
+- Startschermwidget & optionele dagelijkse herinnering: Start snel vanaf je homescreen met één rustig seintje dat je altijd kunt pauzeren.
+
+Privé en lokaal
+- Geen account of inloggen nodig.
+- Geen advertenties en geen tracking tussen apps.
+- Je taken, routines, notities en overwinningen blijven op je toestel met lokale back-up en herstel.
+
+Begin vandaag klein: kies één taak, zet een rustige stap van 2 minuten en bouw in jouw eigen tempo momentum op."
+pl,TinySteps: Kroki i Skupienie,"Dziel zadania na kroki po 2 min. Spokojny minutnik, rutyny i szum brązowy.","Gdy zadanie wydaje się zbyt duże, długie listy tylko utrudniają start. TinySteps to spokojny planer mikrokroków i minutnik skupienia, który pomaga pokonać odkładanie na później dzięki małym krokom po 2 minuty.
+
+Zachowaj przejrzysty ekran, zapomnij o poczuciu winy za zaległości i zamieniaj obowiązki, naukę lub pracę w regularny postęp.
+
+Skupienie na jednym kroku i łagodny minutnik
+- Widok jednego kroku: Widzisz tylko bieżące działanie, a nie przytłaczającą listę.
+- Elastyczny minutnik 2 minuty: Dodaj +1m w dowolnym momencie, włącz opcjonalny autostart i otrzymuj delikatne sygnały w połowie oraz minutę przed końcem.
+- Zmniejsz lub podziel jednym kliknięciem: Utknąłeś? Skróć start do ~30 sekund albo podziel krok na dwa mniejsze.
+- Poziom energii: Wybierz Niska, Ok lub Dobra, aby dopasować tempo do swojego dnia.
+
+Rozbijaj zadania po swojemu
+- Tekst, głos lub zdjęcie: Wpisz zadanie, podyktuj je lub zrób/wybierz zdjęcie bałaganu, aby utworzyć proste mikrokroki.
+- Gotowe do pracy offline: Lokalne szablony działają bez internetu, a tryb lokalny możesz włączyć w każdej chwili. Opcjonalne inteligentne dzielenie online działa po połączeniu z siecią.
+
+Spokój i mniej rozproszeń
+- Reset 1-minutowy i pauza 10 sekund: Krótkie oddechy pomagają łagodnie zacząć i wrócić do zadania.
+- Zapisane notatki: Odkładaj na bok rozpraszające myśli, aby nie przerywać bieżącego kroku.
+- Spokojny towarzysz: Opcjonalny kompan skupienia (Milo, Sage lub Pip) w stylu Ciepłym, Spokojnym lub Lekkim.
+
+Gotowe i własne rutyny offline
+- Zestawy kroków dla kategorii Dom, Praca i sprawy, Dbanie o siebie, Nauka i skupienie oraz Sprawunki.
+- Kopiuj, edytuj, zapisuj własne rutyny i przypinaj ulubione na ekran główny.
+
+Dźwięki tła i komfort zmysłowy
+- Dźwięki generowane offline: Szum brązowy, szum różowy i delikatny deszcz tworzone bezpośrednio na urządzeniu.
+- Wygoda użytkowania: Czytanie na głos, subtelne wibracje, większy tekst, mniej ruchu oraz motyw Automatyczny, Jasny lub Ciemny.
+
+Słoik sukcesów, motywy i widżet
+- Każdy krok się liczy: Wrzucaj kolorowy kamyk za każdy ukończony krok — częściowe postępy też mają znaczenie.
+- Nastrój i karty do udostępnienia: Zapisuj, jak się czujesz, i odblokowuj spokojne palety kolorów.
+- Widżet na ekranie głównym i opcjonalne przypomnienie: Szybki start z jednym dyskretnym powiadomieniem dziennie, które możesz wstrzymać.
+
+Prywatnie i lokalnie
+- Bez konta i logowania.
+- Bez reklam i bez śledzenia między aplikacjami.
+- Twoje zadania, rutyny, notatki i sukcesy zostają na urządzeniu z lokalną kopią zapasową i przywracaniem.
+
+Zacznij dziś od małego kroku: wybierz jedno zadanie, ustaw spokojne 2 minuty i działaj we własnym tempie."
+ru,TinySteps: Задачи и фокус,"Делите дела на шаги по 2 мин. Мягкий таймер, рутины и коричневый шум.","Когда задача кажется слишком большой, длинные списки только мешают начать. TinySteps — это спокойный помощник для разбивки дел и таймер фокуса, который помогает справляться с прокрастинацией с помощью маленьких шагов по 2 минуты.
+
+Экран остаётся чистым, без чувства вины за просроченные дела, а бытовые задачи, учёба и работа превращаются в понятное движение вперёд.
+
+Фокус на одном шаге и мягкий таймер
+- Один шаг за раз: На экране только текущее действие, без перегруженных списков.
+- Гибкий таймер на 2 минуты: Добавляйте +1м в любой момент, включайте автостарт и получайте деликатные сигналы на середине и за минуту до конца.
+- Уменьшить или разделить одним нажатием: Застряли? Сократите старт примерно до 30 секунд или разделите шаг на два.
+- Проверка энергии: Выберите Низкий, Норм или Высокий уровень под ваш сегодняшний ритм.
+
+Разбивайте задачи удобным способом
+- Текст, голос или фото: Напишите задачу, продиктуйте её или сделайте/выберите фото беспорядка, чтобы получить понятные микрошаги.
+- Работает офлайн: Встроенные локальные шаблоны доступны без интернета, а локальный режим можно включить всегда. Онлайн-разбивка доступна опционально при подключении.
+
+Спокойствие при отвлечениях
+- Перезагрузка за 1 минуту и пауза на 10 секунд: Короткие дыхательные упражнения помогают мягко включиться в дело.
+- Сохранённые заметки: Записывайте отвлекающие мысли, чтобы вернуться к ним позже и не терять фокус.
+- Тихий компаньон: Необязательный напарник (Milo, Sage или Pip) в стиле Тёплый, Спокойный или Игривый.
+
+Готовые и собственные офлайн-рутины
+- Подборки для разделов Дом, Работа и дела, Забота о себе, Учёба и фокус, Поручения.
+- Копируйте, редактируйте, сохраняйте свои рутины и закрепляйте избранное на главном экране.
+
+Фоновые звуки и сенсорный комфорт
+- Звуки без интернета: Коричневый шум, розовый шум и мягкий дождь синтезируются прямо на устройстве.
+- Удобные настройки: Озвучивание, мягкая вибрация, крупный текст, меньше анимации и Авто, Светлая или Тёмная тема.
+
+Банка успехов, темы и виджет
+- Важен каждый шаг: Кладите цветной камешек за каждый завершённый шаг — частичный прогресс тоже засчитывается.
+- Отметка настроения и карточки: Следите за ощущениями после дел и открывайте спокойные цветовые темы.
+- Виджет и необязательное ежедневное напоминание: Быстрый старт с главного экрана и одно тихое напоминание, которое можно поставить на паузу.
+
+Приватно и локально
+- Аккаунт и вход не требуются.
+- Нет рекламы и межприложенческого отслеживания.
+- Задачи, рутины, заметки и победы хранятся на устройстве с локальным резервным копированием и восстановлением.
+
+Начните с малого уже сегодня: выберите одну задачу, сделайте спокойный шаг на 2 минуты и двигайтесь в своём темпе."
+uk,TinySteps: Справи та фокус,"Діліть справи на кроки по 2 хв. М'який таймер, рутини й коричневий шум.","Коли справа здається надто великою, довгі списки лише заважають почати. TinySteps — це спокійний помічник для поділу завдань і таймер фокусу, що допомагає долати прокрастинацію маленькими кроками по 2 хвилини.
+
+Екран залишається тихим і зрозумілим, без провини за прострочені списки, перетворюючи побут, навчання й роботу на сталий поступ.
+
+Фокус на одному кроці та м'який таймер
+- Лише одна дія: На екрані тільки поточний крок, без перевантажених переліків.
+- Гнучкий таймер на 2 хвилини: Додавайте +1хв у будь-який момент, вмикайте автостарт і отримуйте делікатні підказки посередині та за хвилину до завершення.
+- Зменшити або поділити одним дотиком: Зупинилися? Скоротіть старт до ~30 секунд або розділіть крок на два.
+- Рівень енергії: Оберіть Низький, Норм чи Високий, щоб підібрати комфортний темп.
+
+Діліть завдання зручно
+- Текст, голос або фото: Введіть справу, надиктуйте її чи зробіть/виберіть фото безладу, щоб отримати чіткі мікрокроки.
+- Працює офлайн: Локальні шаблони завжди доступні без інтернету, а локальний режим можна увімкнути будь-коли. Розумний онлайн-поділ доступний за бажанням при підключенні.
+
+Спокій і захист від відволікань
+- Перезавантаження за 1 хвилину та пауза на 10 секунд: Коротке дихання допомагає легко стартувати й повернути увагу.
+- Збережені нотатки: Записуйте сторонні думки, щоб не втратити їх і залишатися на поточному кроці.
+- Тихий компаньйон: Необов'язковий компаньйон (Milo, Sage або Pip) у стилі Теплий, Спокійний чи Грайливий.
+
+Готові та власні офлайн-рутини
+- Добірки для категорій Дім, Робота й справи, Турбота про себе, Навчання й фокус, Доручення.
+- Копіюйте, редагуйте, зберігайте власні рутини та закріплюйте улюблені на головному екрані.
+
+Фонові звуки та сенсорний комфорт
+- Звуки без інтернету: Коричневий шум, рожевий шум і м'який дощ створюються прямо на пристрої.
+- Комфортні опції: Озвучування, легка вібрація, більший шрифт, менше анімацій і Авто, Світла або Темна тема.
+
+Банка успіхів, теми та віджет
+- Цінний кожен крок: Додавайте кольоровий камінець за кожен виконаний крок — часткові перемоги також враховуються.
+- Відмітка настрою й картки: Помічайте, як ви почуваєтеся, і відкривайте спокійні кольорові теми.
+- Віджет і щоденне нагадування за бажанням: Швидкий старт із головного екрана та одне тихе нагадування, яке легко поставити на паузу.
+
+Приватно й локально
+- Без акаунта та входу.
+- Без реклами й відстеження між застосунками.
+- Усі справи, рутини, нотатки та перемоги зберігаються локально з резервною копією та відновленням.
+
+Почніть із малого вже сьогодні: оберіть одну справу, зробіть спокійний крок на 2 хвилини та рухайтесь у власному темпі."
+tr,TinySteps: Görev ve Odak,"Görevleri 2 dk adımlara böl. Sakin zamanlayıcı, rutinler ve kahverengi ses.","Bir görev gözünde büyüdüğünde uzun yapılacaklar listeleri başlamayı daha da zorlaştırır. TinySteps, erteleme alışkanlığını kırmana yardımcı olmak için işleri 2 dakikalık küçük ve sakin adımlara bölen bir görev parçalayıcı ve odak zamanlayıcıdır.
+
+Ekranını sade tut, gecikmiş liste baskısını geride bırak ve ev işlerini, ders çalışmayı ya da günlük işleri düzenli ilerlemeye dönüştür.
+
+Tek adım odağı ve yumuşak zamanlayıcı
+- Tek adım görünümü: Karşında yalnızca şu anki küçük adım durur, kalabalık listeler yok.
+- Esnek 2 dakikalık zamanlayıcı: İstediğin an +1 dk ekle, isteğe bağlı otomatik başlatmayı aç ve yarı süre ile son 1 dakika uyarılarını al.
+- Tek dokunuşla küçült veya böl: Takıldın mı? Adımı ~30 saniyelik kolay bir başlangıca indir ya da ikiye böl.
+- Enerji kontrolü: Bugünkü temponu ayarlamak için Düşük, İyi veya Yüksek seçeneğini belirle.
+
+Görevleri kendi tarzında böl
+- Yazı, ses veya fotoğraf: Bir görev yaz, sesli söyle ya da dağınık bir alanın fotoğrafını çek/seç ve net mikro adımlar oluştur.
+- Çevrimdışı kullanıma hazır: Yerel şablonlar internet olmadan anında çalışır; yerel modu istediğin zaman açabilirsin. Bağlantı olduğunda isteğe bağlı çevrimiçi akıllı bölme de sunulur.
+
+Dikkat dağınıklığına karşı sakinlik
+- 1 dk Mola ve 10 sn Mola: Kısa nefes egzersizleri ile suçluluk duymadan yeniden odaklan.
+- Kaydedilen notlar: Aklına gelen dikkat dağıtıcı düşünceleri kenara park et, mevcut adımını bozma.
+- Sakin eşlikçi: Sıcak, Sakin veya Eğlenceli mesaj tarzlarıyla isteğe bağlı odak dostu (Milo, Sage veya Pip).
+
+Hazır ve özel çevrimdışı rutinler
+- Ev, İş ve idari işler, Öz bakım, Ders ve odak ile Günlük işler için hazır listeler.
+- Kendi rutinlerini kopyala, düzenle, kaydet ve favorilerini ana ekrana sabitle.
+
+Sakin sesler ve konfor ayarları
+- Çevrimdışı ses ortamları: Cihazında üretilen kahverengi gürültü, pembe gürültü ve yumuşak yağmur.
+- Rahat kullanım: Sesli okuma, hafif titreşim, daha büyük yazı, azaltılmış hareket ve Otomatik, Açık veya Koyu görünüm.
+
+Kazanım Kavanozu, temalar ve widget
+- Her küçük adım değerlidir: Tamamlanan her adımda renkli bir taş ekle; kısmi kazanımlar da sayılır.
+- Ruh hali kaydı ve paylaşılabilir kartlar: Küçük adımların nasıl hissettirdiğini gör ve sakin renk temalarının kilidini aç.
+- Ana ekran widget'ı ve isteğe bağlı günlük hatırlatıcı: İstediğin an duraklatabileceğin tek bir nazik bildirimle kolayca başla.
+
+Gizli ve yerel öncelikli
+- Hesap veya giriş gerekmez.
+- Reklam ve uygulamalar arası takip yoktur.
+- Görevlerin, rutinlerin, notların ve kazanımların yerel yedekleme ve geri yükleme ile cihazında kalır.
+
+Bugün küçük başla: bir görev seç, 2 dakikalık sakin bir adım at ve kendi ritminde ilerle."
+ar,TinySteps: المهام والتركيز,قسّم المهام إلى خطوات دقيقتين. مؤقت هادئ وروتين وأصوات مريحة دون إنترنت.,"عندما تبدو المهمة كبيرة جدًا، تجعل القوائم الطويلة البدء أصعب. TinySteps أداة هادئة لتقسيم المهام ومؤقت تركيز يساعدك على تجاوز التسويف عبر خطوات صغيرة مدتها دقيقتان فقط في كل مرة.
+
+أبقِ شاشتك هادئة، وتخلص من ضغط المهام المتأخرة، وحوّل أعمال المنزل أو الدراسة أو العمل إلى تقدم ثابت ومريح.
+
+تركيز على خطوة واحدة ومؤقت لطيف
+- عرض خطوة واحدة: ترى فقط الخطوة الحالية دون قوائم مزدحمة.
+- مؤقت مرن لمدة دقيقتين: أضف +1د في أي وقت، وفعّل التشغيل التلقائي الاختياري مع تنبيهات خفيفة عند المنتصف وقبل النهاية بدقيقة.
+- تصغير أو تقسيم بلمسة واحدة: إذا تعثرت، صغّر الخطوة لبداية تقارب 30 ثانية أو قسّمها إلى خطوتين أبسط.
+- فحص الطاقة: اختر منخفض أو جيد أو عالٍ لملاءمة إيقاع يومك.
+
+قسّم مهامك بالطريقة التي تريحك
+- نص أو صوت أو صورة: اكتب المهمة أو انطقها صوتيًا أو التقط/اختر صورة لمكان مبعثر لتحويلها إلى خطوات واضحة.
+- جاهز دون إنترنت: القوالب المحلية الفورية تعمل دائمًا بلا اتصال مع إمكانية تفعيل الوضع المحلي في أي وقت. التقسيم الذكي عبر الإنترنت اختياري عند توفر الاتصال.
+
+هدوء أمام المشتتات
+- تهدئة دقيقة وراحة 10ث: تمارين تنفس قصيرة تساعدك على الانطلاق والعودة إلى تركيزك بلطف.
+- الملاحظات المحفوظة: دوّن الأفكار المشتتة جانبًا حتى لا تفقدها وتبقى مركزًا على خطوتك.
+- رفيق هادئ: رفيق تركيز اختياري (Milo أو Sage أو Pip) بأسلوب رسائل دافئ أو هادئ أو مرح.
+
+روتين جاهز ومخصص دون إنترنت
+- قوائم جاهزة للمنزل والعمل والإدارة والعناية بالنفس والدراسة والتركيز والمشاوير.
+- انسخ وعدّل واحفظ روتينك الخاص وثبّت المفضلات على الشاشة الرئيسية.
+
+أصوات هادئة وراحة حسية
+- أصوات تعمل بالكامل دون إنترنت: الضوضاء البنية والضوضاء الوردية والمطر الهادئ تُولّد مباشرة على جهازك.
+- خيارات مريحة: قراءة صوتية واهتزاز لطيف وخط أكبر وتقليل الحركة ووضع تلقائي أو فاتح أو داكن.
+
+جرة الإنجازات والسمات والويدجت
+- كل خطوة مهمة: أضف حصاة ملونة لكل خطوة مكتملة، بما في ذلك التقدم الجزئي.
+- تسجيل الشعور وبطاقات المشاركة: لاحظ أثر الإنجازات الصغيرة وافتح سمات ألوان هادئة.
+- ويدجت الشاشة الرئيسية وتذكير يومي اختياري: ابدأ بسرعة من شاشتك مع تذكير واحد لطيف يمكنك إيقافه مؤقتًا في أي وقت.
+
+خاص ومحلي أولًا
+- لا يتطلب حسابًا أو تسجيل دخول.
+- لا يحتوي على إعلانات أو تتبع عبر التطبيقات.
+- تبقى مهامك وروتينك وملاحظاتك وإنجازاتك على جهازك مع نسخ احتياطي واستعادة محليين.
+
+ابدأ اليوم بخطوة صغيرة: اختر مهمة واحدة، وجرّب خطوة هادئة لمدة دقيقتين، وتقدم بإيقاعك الخاص."
+hi,TinySteps: कार्य और फ़ोकस,"बड़े कामों को 2 मिनट के कदमों में बाँटें। शांत टाइमर, रूटीन और ब्राउन नॉइज़।","जब कोई काम बहुत बड़ा लगता है, तो लंबी टू-डू सूचियाँ शुरुआत को और कठिन बना देती हैं। TinySteps एक शांत टास्क ब्रेकर और फ़ोकस टाइमर है जो टालमटोल कम करने और एक बार में केवल 2 मिनट के छोटे कदम के साथ आगे बढ़ने में मदद करता है।
+
+अपनी स्क्रीन को शांत रखें, अधूरे कामों का दबाव छोड़ें, और घर के काम, पढ़ाई या ऑफ़िस के कार्यों को आसान प्रगति में बदलें।
+
+एक कदम फ़ोकस और सौम्य टाइमर
+- केवल एक कदम देखें: सामने केवल अभी का छोटा काम दिखता है, कोई भारी सूची नहीं।
+- लचीला 2-मिनट टाइमर: कभी भी +1 मि जोड़ें, वैकल्पिक ऑटो-स्टार्ट चुनें, और आधे समय व 1 मिनट शेष रहने पर हल्के संकेत पाएँ।
+- एक टैप में छोटा करें या बाँटें: अटक गए हों तो कदम को लगभग 30 सेकंड की आसान शुरुआत में बदलें या दो हिस्सों में बाँट दें।
+- ऊर्जा जाँच: अपने दिन की गति के अनुसार कम, ठीक या अच्छी चुनें।
+
+अपने तरीके से काम बाँटें
+- टेक्स्ट, आवाज़ या फ़ोटो: काम लिखें, बोलकर बताएँ, या बिखरी जगह की फ़ोटो लेकर या चुनकर उसे साफ़ छोटे कदमों में बदलें।
+- ऑफ़लाइन तैयार: स्थानीय टेम्पलेट बिना इंटरनेट के तुरंत चलते हैं और आप कभी भी लोकल मोड चुन सकते हैं। इंटरनेट होने पर वैकल्पिक स्मार्ट स्प्लिटिंग उपलब्ध रहती है।
+
+ध्यान भटकने से शांत राहत
+- 1-मिनट रीसेट और 10-सेकंड विराम: बिना दबाव दोबारा शुरू करने और ध्यान लौटाने के लिए छोटे श्वास अभ्यास।
+- सहेजे गए नोट्स: ध्यान भटकाने वाले विचारों को किनारे लिखकर रखें ताकि वर्तमान कदम पर बने रहें।
+- शांत साथी: वैकल्पिक फ़ोकस बडी (Milo, Sage या Pip) जो गर्मजोशी, शांत या हल्के-फुल्के अंदाज़ में साथ देता है।
+
+तैयार और कस्टम ऑफ़लाइन रूटीन
+- घर, काम व प्रशासन, स्व-देखभाल, पढ़ाई व फ़ोकस, और बाहरी कामों के लिए तैयार सूचियाँ।
+- अपनी रूटीन कॉपी करें, संपादित करें, सहेजें और पसंदीदा को होम स्क्रीन पर पिन करें।
+
+शांत ध्वनियाँ और आरामदायक सेटिंग्स
+- 100% ऑफ़लाइन ध्वनियाँ: आपके फ़ोन पर ही चलने वाले ब्राउन नॉइज़, पिंक नॉइज़ और हल्की बारिश।
+- सुगम अनुभव: बोलकर पढ़ना, हल्का कंपन, बड़ा टेक्स्ट, कम मूवमेंट और ऑटो, लाइट या डार्क थीम।
+
+जीत का जार, थीम और विजेट
+- हर छोटा कदम मायने रखता है: हर पूरे कदम पर रंगीन पत्थर जोड़ें—आंशिक प्रगति भी गिनी जाती है।
+- मनोदशा और साझा करने योग्य कार्ड: महसूस करें कि छोटे कदम कितने अच्छे लगते हैं और शांत रंग थीम अनलॉक करें।
+- होम स्क्रीन विजेट और वैकल्पिक दैनिक रिमाइंडर: होम स्क्रीन से तुरंत शुरू करें और एक हल्का रिमाइंडर जब चाहें रोकें।
+
+निजी और लोकल-फ़र्स्ट
+- किसी खाते या लॉग-इन की ज़रूरत नहीं।
+- कोई विज्ञापन या क्रॉस-ऐप ट्रैकिंग नहीं।
+- आपके कार्य, रूटीन, नोट्स और जीतें लोकल बैकअप व रीस्टोर के साथ आपके डिवाइस पर ही रहती हैं।
+
+आज छोटी शुरुआत करें: एक काम चुनें, शांत 2-मिनट का कदम बढ़ाएँ और अपनी गति से आगे बढ़ें।"
+id,TinySteps: Tugas & Fokus,"Bagi tugas jadi langkah 2 menit. Timer tenang, rutinitas, dan brown noise.","Saat tugas terasa terlalu besar, daftar panjang justru membuat mulai terasa makin berat. TinySteps adalah pemecah tugas dan timer fokus tenang yang membantumu mengatasi kebiasaan menunda lewat satu langkah kecil 2 menit setiap kali.
+
+Jaga layar tetap rapi, lepaskan rasa bersalah karena tugas tertunda, dan ubah pekerjaan rumah, belajar, atau kerja menjadi kemajuan yang konsisten.
+
+Fokus satu langkah dan timer lembut
+- Tampilan satu langkah: Hanya aksi saat ini yang muncul, tanpa daftar menumpuk.
+- Timer fleksibel 2 menit: Tambahkan +1m kapan saja, aktifkan mulai otomatis opsional, serta pengingat lembut di paruh waktu dan sisa 1 menit.
+- Perkecil atau bagi sekali ketuk: Mentok di tengah jalan? Ubah ke awal ~30 detik atau bagi menjadi dua langkah lebih mudah.
+- Cek energi: Pilih Rendah, Oke, atau Baik agar ritme sesuai kondisimu hari ini.
+
+Pecah tugas sesuai caramu
+- Teks, suara, atau foto: Ketik tugas, ucapkan dengan suara, atau ambil/pilih foto area berantakan untuk dijadikan langkah kecil yang jelas.
+- Siap offline: Template lokal instan selalu berjalan tanpa internet dan mode lokal bisa diaktifkan kapan saja. Pemecahan cerdas online tersedia opsional saat terhubung.
+
+Tenang menghadapi distraksi
+- Reset 1 menit & jeda 10 detik: Latihan napas singkat untuk mulai lagi dan kembali fokus dengan lembut.
+- Catatan tersimpan: Parkir pikiran yang mengganggu agar tidak hilang sementara kamu menyelesaikan langkah ini.
+- Teman tenang: Pendamping fokus opsional (Milo, Sage, atau Pip) dengan gaya pesan Hangat, Tenang, atau Ceria.
+
+Rutinitas offline bawaan dan kustom
+- Daftar siap pakai untuk Rumah, Kerja & admin, Perawatan diri, Belajar & fokus, serta Urusan harian.
+- Salin, ubah, simpan rutinitasmu sendiri, lalu sematkan favorit ke layar utama.
+
+Suara tenang dan kenyamanan sensori
+- Suara 100% offline: Brown noise, pink noise, dan hujan lembut yang dihasilkan langsung di perangkatmu.
+- Nyaman digunakan: Baca suara, getaran lembut, teks lebih besar, kurangi gerakan, serta tampilan Otomatis, Terang, atau Gelap.
+
+Toples Capaian, tema, dan widget
+- Setiap langkah berarti: Tambahkan kerikil warna untuk setiap langkah selesai—kemajuan sebagian juga dihitung.
+- Cek suasana hati & kartu berbagi: Rasakan dampak langkah kecil dan buka tema warna tenang.
+- Widget layar utama & pengingat harian opsional: Mulai cepat dari layar utama dengan satu pengingat lembut yang bisa dijeda kapan saja.
+
+Privat dan lokal
+- Tanpa akun atau login.
+- Tanpa iklan dan tanpa pelacakan lintas aplikasi.
+- Tugas, rutinitas, catatan, dan pencapaianmu tetap di perangkat dengan cadangan serta pemulihan lokal.
+
+Mulai kecil hari ini: pilih satu tugas, jalani langkah tenang 2 menit, dan melaju sesuai ritmemu."
+vi,TinySteps: Việc & Tập trung,"Chia việc thành bước 2 phút. Hẹn giờ nhẹ, thói quen và tiếng ồn nâu.","Khi một công việc quá lớn, danh sách dài chỉ khiến bạn khó bắt đầu hơn. TinySteps là công cụ chia nhỏ nhiệm vụ và hẹn giờ tập trung dịu nhẹ, giúp bạn vượt qua sự trì hoãn bằng từng bước nhỏ 2 phút dễ dàng.
+
+Giữ màn hình gọn gàng, gác lại cảm giác áy náy vì việc tồn đọng, và biến việc nhà, học tập hay công việc thành tiến bộ đều đặn.
+
+Tập trung một bước và hẹn giờ nhẹ nhàng
+- Chỉ hiện một bước: Bạn chỉ thấy hành động ngay trước mắt, không còn danh sách gây áp lực.
+- Hẹn giờ 2 phút linh hoạt: Cộng thêm +1p bất cứ lúc nào, bật tự động bắt đầu nếu muốn, cùng tín hiệu nhẹ ở giữa giờ và khi còn 1 phút.
+- Thu nhỏ hoặc chia đôi một chạm: Đang chững lại? Giảm còn bước khởi động khoảng 30 giây hoặc tách thành hai bước nhỏ hơn.
+- Kiểm tra năng lượng: Chọn Thấp, Ổn hoặc Tốt để điều chỉnh nhịp độ theo ngày của bạn.
+
+Chia việc theo cách của bạn
+- Văn bản, giọng nói hoặc ảnh: Nhập nhiệm vụ, đọc bằng giọng nói, hoặc chụp/chọn ảnh góc bừa bộn để tạo các bước nhỏ rõ ràng.
+- Luôn sẵn sàng ngoại tuyến: Mẫu cục bộ tức thì hoạt động khi không có mạng và bạn có thể bật chế độ cục bộ bất kỳ lúc nào. Tính năng chia thông minh trực tuyến là tùy chọn khi có kết nối.
+
+Bình tĩnh trước xao nhãng
+- Thư giãn 1p và Nghỉ 10s: Nhịp thở ngắn giúp bạn bắt đầu lại và lấy lại tập trung nhẹ nhàng.
+- Ghi chú đã lưu: Cất tạm những suy nghĩ gây xao nhãng để quay lại sau mà không đứt mạch việc đang làm.
+- Bạn đồng hành yên tĩnh: Chọn nhân vật tập trung tùy chọn (Milo, Sage hoặc Pip) với giọng điệu Ấm áp, Bình tĩnh hoặc Vui vẻ.
+
+Thói quen ngoại tuyến có sẵn và tùy chỉnh
+- Danh sách mẫu cho Nhà cửa, Công việc & hành chính, Chăm sóc bản thân, Học tập & tập trung, và Việc vặt.
+- Sao chép, chỉnh sửa, lưu thói quen riêng và ghim mục yêu thích lên màn hình chính.
+
+Âm thanh dịu và tiện nghi giác quan
+- Âm thanh ngoại tuyến hoàn toàn: Tiếng ồn nâu, tiếng ồn hồng và mưa nhẹ được tổng hợp trực tiếp trên thiết bị.
+- Dễ chịu khi dùng: Đọc thành tiếng, rung nhẹ, chữ lớn hơn, giảm chuyển động và giao diện Tự động, Sáng hoặc Tối.
+
+Hũ Thành Quả, chủ đề màu và widget
+- Mỗi bước nhỏ đều đáng giá: Thả một viên sỏi màu cho mỗi bước hoàn thành — tiến bộ một phần cũng được tính.
+- Ghi lại cảm xúc & thẻ chia sẻ: Cảm nhận niềm vui từ những bước nhỏ và mở khóa bảng màu dịu mắt.
+- Widget màn hình chính & nhắc nhở hằng ngày tùy chọn: Bắt đầu nhanh từ màn hình chính với một lời nhắc nhẹ có thể tạm dừng bất cứ lúc nào.
+
+Riêng tư và lưu cục bộ
+- Không cần tài khoản hay đăng nhập.
+- Không quảng cáo và không theo dõi giữa các ứng dụng.
+- Công việc, thói quen, ghi chú và thành tựu luôn ở trên thiết bị cùng sao lưu và khôi phục cục bộ.
+
+Hãy bắt đầu nhỏ hôm nay: chọn một việc, làm một bước nhẹ nhàng 2 phút và tiến lên theo nhịp của riêng bạn."
+th,TinySteps: แบ่งงานและโฟกัส,แบ่งงานเป็นก้าว 2 นาที ตัวจับเวลาสงบ กิจวัตรออฟไลน์ และเสียงบราวน์นอยส์,"เมื่องานดูใหญ่เกินไป รายการสิ่งที่ต้องทำยาวๆ จะยิ่งทำให้เริ่มยากขึ้น TinySteps คือแอปช่วยแบ่งงานและตัวจับเวลาโฟกัสแบบอ่อนโยน ที่ช่วยให้คุณก้าวข้ามการผัดวันประกันพรุ่งด้วยการทำทีละก้าวเล็กๆ 2 นาที
+
+ให้หน้าจอของคุณเรียบง่าย ปล่อยวางความกดดันจากงานค้าง และเปลี่ยนงานบ้าน การเรียน หรือการทำงานให้เป็นความก้าวหน้าที่สม่ำเสมอ
+
+โฟกัสทีละก้าวและตัวจับเวลานุ่มนวล
+- มุมมองก้าวเดียว: แสดงเฉพาะขั้นตอนที่อยู่ตรงหน้า ไม่มีรายการยาวให้หนักใจ
+- ตัวจับเวลา 2 นาทีแบบยืดหยุ่น: เพิ่ม +1 น. ได้ทุกเมื่อ เปิดเริ่มอัตโนมัติได้ และมีสัญญาณเบาๆ ตอนครึ่งทางกับเหลือ 1 นาที
+- ย่อหรือแบ่งได้ในแตะเดียว: หากติดขัด ย่อให้เป็นจุดเริ่มสั้นๆ ราว 30 วินาที หรือแบ่งเป็นสองขั้นตอนที่ง่ายขึ้น
+- เช็กระดับพลัง: เลือกน้อย โอเค หรือดี เพื่อให้จังหวะเข้ากับวันของคุณ
+
+แบ่งงานในแบบที่ถนัด
+- พิมพ์ เสียง หรือรูปภาพ: พิมพ์งาน พูดด้วยเสียง หรือถ่าย/เลือกรูปมุมที่รกเพื่อแปลงเป็นขั้นตอนย่อยที่ชัดเจน
+- พร้อมใช้ออฟไลน์: เทมเพลตในเครื่องทำงานได้ทันทีแม้ไม่มีอินเทอร์เน็ต และเลือกโหมดในเครื่องได้ตลอดเวลา การแบ่งงานอัจฉริยะออนไลน์เป็นตัวเลือกเสริมเมื่อเชื่อมต่อ
+
+สงบใจเมื่อเสียสมาธิ
+- พัก 1 นาทีและพัก 10 วิ: การหายใจสั้นๆ ช่วยให้เริ่มต้นใหม่และดึงสมาธิกลับได้อย่างนุ่มนวล
+- โน้ตที่บันทึกไว้: พักความคิดที่รบกวนใจไว้ก่อน เพื่อไม่ให้ลืมและยังอยู่กับขั้นตอนปัจจุบัน
+- เพื่อนข้างกาย: เลือกเพื่อนโฟกัสเสริมได้ (Milo, Sage หรือ Pip) พร้อมสไตล์ข้อความ อบอุ่น สงบ หรือขี้เล่น
+
+กิจวัตรออฟไลน์สำเร็จรูปและปรับแต่งเอง
+- ชุดขั้นตอนพร้อมใช้สำหรับ บ้าน งานและเอกสาร ดูแลตัวเอง เรียนและโฟกัส และธุระประจำวัน
+- คัดลอก แก้ไข บันทึกกิจวัตรของคุณเอง และปักหมุดรายการโปรดไว้ที่หน้าแรก
+
+เสียงผ่อนคลายและความสบายตา
+- เสียงออฟไลน์ 100%: เสียงบราวน์นอยส์ พิงก์นอยส์ และฝนตกเบาๆ ที่สร้างขึ้นโดยตรงบนเครื่อง
+- ปรับให้สบายที่สุด: อ่านออกเสียง สั่นเบาๆ ตัวอักษรใหญ่ขึ้น ลดการเคลื่อนไหว และธีมอัตโนมัติ สว่าง หรือมืด
+
+ขวดความสำเร็จ ธีมสี และวิดเจ็ต
+- ทุกก้าวมีความหมาย: หย่อนก้อนกรวดสีสันสดใสในโหลความสำเร็จทุกครั้งที่จบขั้นตอน แม้จะทำได้เพียงบางส่วน
+- บันทึกความรู้สึกและการ์ดแชร์: สังเกตความรู้สึกหลังลงมือทำและปลดล็อกชุดสีสบายตา
+- วิดเจ็ตหน้าโฮมและการแจ้งเตือนรายวันแบบเลือกได้: เริ่มได้ไวจากหน้าโฮม พร้อมการเตือนเบาๆ วันละครั้งที่พักไว้ได้เสมอ
+
+เป็นส่วนตัวและเก็บในเครื่อง
+- ไม่ต้องสร้างบัญชีหรือเข้าสู่ระบบ
+- ไม่มีโฆษณาและไม่ติดตามข้ามแอป
+- งาน กิจวัตร โน้ต และความสำเร็จเก็บอยู่บนเครื่อง พร้อมสำรองและกู้คืนข้อมูลในเครื่องได้
+
+เริ่มเล็กๆ วันนี้: เลือกหนึ่งงาน ทำก้าวเล็กๆ 2 นาทีอย่างสงบ แล้วก้าวไปตามจังหวะของคุณ"
+ja,TinySteps: 小さな一歩と集中タイマー,大変なタスクを2分の手順に分解。穏やかな集中タイマー・ルーティン・ブラウンノイズ。,"やることが大きすぎて動き出せないとき、長いタスクリストはかえってプレッシャーになります。TinyStepsは、先延ばしをやわらげ、2分間の小さな一歩ずつ前に進むためのタスク分解＆集中タイマーアプリです。
+
+画面をシンプルに保ち、期限切れの罪悪感から離れて、家事・勉強・仕事を無理のない前進に変えましょう。
+
+1ステップ集中とやさしいタイマー
+- 単一ステップ表示：目の前の1つの行動だけが見え、積み上がったリストに圧倒されません。
+- 柔軟な2分タイマー：いつでも+1分の延長、自動開始の切り替え、折り返しと残り1分の穏やかな合図に対応。
+- ワンタップで縮小・分割：手が止まったら約30秒の小さな開始に変えたり、2つの手順に分けたりできます。
+- 元気度チェック：低め・普通・良好から今日のペースに合わせて調整できます。
+
+自分に合った方法でタスク分解
+- テキスト・音声・写真入力：タスクを入力したり話しかけたり、片づけたい場所の写真を撮影・選択して手順に分解できます。
+- オフライン対応：内蔵テンプレートは通信なしですぐ使え、ローカルモードもいつでもオンにできます。オンライン接続時はスマート分解も任意で利用可能です。
+
+気が散ったときも穏やかにリセット
+- 1分リセット＆10秒リセット：短い呼吸で気持ちを切り替え、やさしく作業へ戻れます。
+- メモの退避：浮かんだ気晴らしの考えを保存して、今のステップから離れずに済みます。
+- 静かな相棒：お好みでMilo・Sage・Pipの3タイプから選べる集中パートナーと、温かい・穏やか・遊び心のあるメッセージスタイル。
+
+すぐ使える・作れるオフラインルーティン
+- 家事、仕事・事務、セルフケア、勉強・集中、用事の定番リストを収録。
+- 複製・編集・保存ができ、お気に入りをホーム画面にピン留めできます。
+
+サウンドと快適な使い心地
+- 完全オフラインの環境音：ブラウンノイズ、ピンクノイズ、やさしい雨音を端末内で合成。
+- 配慮された設定：音声読み上げ、やさしい振動、大きめ文字、動きの軽減、自動／ライト／ダークテーマ。
+
+達成ジャー・カラーテーマ・ウィジェット
+- すべての小さな一歩を記録：完了するたびにカラフルな小石を追加。途中まででも成果として残せます。
+- 気分の振り返りと共有カード：小さな達成後の気持ちを残し、落ち着いた配色テーマを解放できます。
+- ホームウィジェット＆任意の毎日リマインダー：いつでも一時停止できる静かな通知付き。
+
+プライバシー重視・ローカル保存
+- アカウント登録やログインは不要。
+- 広告やアプリ横断トラッキングは一切なし。
+- タスク・ルーティン・メモ・記録は端末内に保存され、ローカルのバックアップと復元に対応しています。
+
+まずは今日、小さな一歩から。1つのタスクを選んで、穏やかな2分タイマーで自分のペースを始めましょう。"
+ko,TinySteps: 작은 단계 집중 타이머,"막막한 할 일을 2분 단계로 나눠 보세요. 차분한 타이머, 루틴, 브라운 노이즈.","할 일이 너무 커 보일 때 긴 목록은 시작을 더 어렵게 만듭니다. TinySteps는 미루는 습관을 줄이고 한 번에 2분짜리 작은 단계씩 차분하게 나아가도록 돕는 작업 분할 및 집중 타이머 앱입니다.
+
+화면을 조용하게 유지하고 밀린 일에 대한 부담을 내려놓으며, 집안일·공부·업무를 꾸준한 진전으로 바꿔 보세요.
+
+한 단계 집중과 부드러운 타이머
+- 한 단계만 보기: 눈앞의 행동 하나만 표시되어 많은 목록에 짓눌리지 않습니다.
+- 유연한 2분 타이머: 언제든 +1분 추가, 선택형 자동 시작, 절반 및 1분 전 부드러운 알림을 지원합니다.
+- 한 번의 탭으로 줄이기·나누기: 막혔다면 약 30초 시작으로 축소하거나 두 단계로 나눌 수 있습니다.
+- 에너지 체크: 낮음, 보통, 좋음 중에서 오늘 컨디션에 맞는 속도를 선택하세요.
+
+나에게 맞는 방식으로 작업 나누기
+- 텍스트·음성·사진 입력: 할 일을 입력하거나 말로 녹음하고, 어질러진 공간의 사진을 찍거나 골라 명확한 단계로 나눌 수 있습니다.
+- 오프라인 준비 완료: 기본 템플릿은 인터넷 없이 바로 작동하며 언제든 로컬 모드로 전환할 수 있습니다. 연결 시에는 선택형 온라인 스마트 분할도 사용할 수 있습니다.
+
+산만할 때도 차분하게 돌아오기
+- 1분 리셋과 10초 리셋: 짧은 호흡으로 부담 없이 시작하고 다시 집중하도록 도와줍니다.
+- 메모 보관: 떠오르는 딴생각을 잠시 적어 두어 지금 단계의 흐름을 잃지 않습니다.
+- 조용한 동반자: 따뜻함, 차분함, 가벼운 재미 스타일을 갖춘 선택형 집중 파트너(Milo, Sage, Pip).
+
+기본 제공 및 나만의 오프라인 루틴
+- 집안일, 업무·행정, 자기돌봄, 공부·집중, 심부름 루틴을 바로 실행할 수 있습니다.
+- 루틴을 복사·수정·저장하고 즐겨찾기를 홈 화면에 고정하세요.
+
+배경 소리와 편안한 감각 설정
+- 100% 오프라인 사운드: 기기에서 직접 생성되는 브라운 노이즈, 핑크 노이즈, 잔잔한 빗소리.
+- 세심한 편의 옵션: 음성 읽기, 부드러운 진동, 큰 글씨, 움직임 줄이기, 자동/라이트/다크 모드.
+
+성과 병, 테마, 위젯
+- 모든 작은 발걸음을 기록: 단계를 마칠 때마다 알록달록한 조약돌을 담으세요. 부분 완료도 소중한 성과입니다.
+- 기분 기록과 공유 카드: 작은 성취 후의 느낌을 남기고 차분한 색 테마를 열어 보세요.
+- 홈 위젯과 선택형 일일 알림: 홈 화면에서 빠르게 시작하고 언제든 잠시 멈출 수 있는 조용한 알림을 받으세요.
+
+개인정보 보호·로컬 저장
+- 계정이나 로그인이 필요하지 않습니다.
+- 광고와 앱 간 추적이 없습니다.
+- 할 일, 루틴, 메모, 기록은 기기에 저장되며 로컬 백업 및 복원을 지원합니다.
+
+오늘 작은 단계로 시작해 보세요. 한 가지를 골라 차분한 2분 타이머와 함께 나만의 속도로 움직여 보세요."
+zh-CN,TinySteps：微步骤与专注计时,把大任务拆成2分钟小步，搭配舒缓计时器、离线例程与棕噪音，轻松开启专注。,"当任务看起来过于庞大时，长长的待办清单只会让开始变得更难。TinySteps 是一款安静的任务拆分与专注计时应用，帮助你克服拖延，一次只推进一个轻松的2分钟小步骤。
+
+保持界面简洁，放下对逾期任务的愧疚，把家务、学习与工作转化为稳定的小进步。
+
+单步专注与温和计时
+- 单步视图：屏幕上只呈现当前这一小步，不再面对压迫感满满的清单。
+- 灵活2分钟计时器：随时点按 +1分 加时，可选自动开始下一步，并提供半程与剩余1分钟轻柔提示。
+- 一键缩小或拆分：卡住了？立刻缩短为约30秒的起步动作，或拆成更简单的两步。
+- 精力检查：选择较低、一般或充足，让节奏贴合今天的状态。
+
+多种方式拆分任务
+- 文字、语音或照片：输入任务、口述任务，或拍摄/选择杂乱角落的照片，生成清晰的微步骤。
+- 离线可用：内置本地模板无需联网即可立即使用，也可随时开启纯本地模式；联网时可选用智能在线拆分。
+
+温和应对分心
+- 1分钟重启与10秒重置：通过简短呼吸练习平稳起步，轻松回到专注。
+- 暂存笔记：把分心时想到的杂念先记下来，不用担心忘记，也不打断当前步骤。
+- 安静伙伴：可选专注搭子（Milo、Sage 或 Pip），支持温暖、沉静或轻松风格。
+
+内置与自定义离线例程
+- 覆盖居家、工作与事务、自我关怀、学习与专注以及日常跑腿的现成流程。
+- 复制、编辑、保存自己的例程，并将常用项固定到主屏幕。
+
+舒缓声音与感官舒适
+- 完全离线环境音：在设备本地实时合成棕噪音、粉噪音与轻柔雨声。
+- 舒适体验：语音朗读、轻柔震动、更大字体、减弱动效，以及自动/浅色/深色外观。
+
+收获瓶、主题与桌面小组件
+- 记录每一小步：每完成一步放入一颗彩色鹅卵石，部分完成同样值得记录。
+- 心情打卡与分享卡片：记录完成后的感受，并解锁更多舒缓配色主题。
+- 桌面小组件与可选每日提醒：从主屏幕快速开启，每天一次轻柔提醒并可随时暂停。
+
+隐私优先与本地存储
+- 无需注册账号或登录。
+- 无广告，无跨应用追踪。
+- 任务、例程、笔记和收获记录均保存在本机，支持本地备份与恢复。
+
+今天从一小步开始：选一件事，开启舒缓的2分钟计时，按自己的节奏稳步前进。"
+zh-TW,TinySteps：微步驟與專注計時,把大任務拆成2分鐘小步，搭配舒緩計時器、離線例行與棕噪音，輕鬆開始專注。,"當任務看起來過於龐大時，長長的待辦清單只會讓開始變得更難。TinySteps 是一款安靜的任務拆分與專注計時應用程式，幫助你克服拖延，一次只推進一個輕鬆的2分鐘小步驟。
+
+保持畫面簡潔，放下對逾期任務的愧疚，把家務、學習與工作轉化為穩定的小進步。
+
+單步專注與溫和計時
+- 單步檢視：畫面上只呈現目前這一小步，不再面對令人窒息的清單。
+- 彈性2分鐘計時器：隨時點按 +1分 加時，可選自動開始下一步，並提供半程與剩餘1分鐘輕柔提示。
+- 一鍵縮小或拆分：卡關了？立刻縮短為約30秒的起步動作，或拆成更簡單的兩步。
+- 精力檢查：選擇偏低、普通或充足，讓節奏貼合今天的狀態。
+
+多種方式拆分任務
+- 文字、語音或照片：輸入任務、口述任務，或拍攝/選擇雜亂角落的照片，產生清晰的微步驟。
+- 離線可用：內建本機範本無需聯網即可立即使用，也能隨時開啟純本機模式；連線時可選用智慧線上拆分。
+
+溫和應對分心
+- 1分鐘重設與10秒重設：透過簡短呼吸練習平穩起步，輕鬆回到專注。
+- 暫存筆記：把分心時想到的雜念先記下來，不必擔心忘記，也不打斷目前步驟。
+- 安靜夥伴：可選專注夥伴（Milo、Sage 或 Pip），支援溫暖、沉靜或輕鬆風格。
+
+內建與自訂離線例行
+- 涵蓋居家、工作與行政、自我照顧、學習與專注以及日常跑腿的現成流程。
+- 複製、編輯、儲存自己的例行清單，並將常用項目釘選到主畫面。
+
+舒緩聲音與感官舒適
+- 完全離線環境音：在裝置本機即時合成棕噪音、粉噪音與輕柔雨聲。
+- 舒適體驗：語音朗讀、輕柔震動、更大字體、減弱動態，以及自動/淺色/深色外觀。
+
+收穫瓶、主題與桌面小工具
+- 記錄每一小步：每完成一步放入一顆彩色鵝卵石，部分完成同樣值得記錄。
+- 心情打卡與分享卡片：記錄完成後的感受，並解鎖更多舒緩配色主題。
+- 桌面小工具與可選每日提醒：從主畫面快速啟動，每天一次輕柔提醒並可隨時暫停。
+
+隱私優先與本機儲存
+- 無需註冊帳號或登入。
+- 無廣告，無跨應用程式追蹤。
+- 任務、例行、筆記與收穫紀錄皆儲存在本機，支援本機備份與還原。
+
+今天從一小步開始：選一件事，開啟舒緩的2分鐘計時，按自己的節奏穩步前進。"
