@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.exp
@@ -30,6 +31,8 @@ class AmbientSoundscapeEngine {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var playJob: Job? = null
+
+    @Volatile
     private var audioTrack: AudioTrack? = null
 
     @Volatile
@@ -142,6 +145,7 @@ class AmbientSoundscapeEngine {
                         val finalSample = (rawSample * fadeGain).coerceIn(-0.92, 0.92)
                         buffer[i] = (finalSample * Short.MAX_VALUE).toInt().toShort()
                     }
+                    if (!isActive || currentType != type) break
                     track.write(buffer, 0, buffer.size)
                 }
             } catch (e: Exception) {
@@ -164,5 +168,18 @@ class AmbientSoundscapeEngine {
         currentType = SoundscapeType.OFF
         playJob?.cancel()
         playJob = null
+        audioTrack?.let { track ->
+            runCatching {
+                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                    track.pause()
+                    track.flush()
+                }
+            }
+        }
+    }
+
+    fun release() {
+        stop()
+        scope.cancel()
     }
 }

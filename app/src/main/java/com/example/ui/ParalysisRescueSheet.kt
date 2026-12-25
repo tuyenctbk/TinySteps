@@ -1,11 +1,8 @@
 package com.example.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutSine
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -51,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -93,14 +91,16 @@ fun ParalysisRescueSheet(
     val haptics = LocalHapticFeedback.current
 
     // 0 = Grounding Breath (20s), 1 = Tiny Sensory Reset, 2 = Momentum Bridge
-    var phase by remember { mutableIntStateOf(0) }
-    var breathSecondsLeft by remember { mutableIntStateOf(20) }
-    var actionIndex by remember { mutableIntStateOf(SENSORY_WARMUP_ACTIONS.indices.random()) }
-    var completedAction by remember { mutableStateOf(false) }
+    var phase by rememberSaveable { mutableIntStateOf(0) }
+    var breathSecondsLeft by rememberSaveable { mutableIntStateOf(20) }
+    var actionIndex by rememberSaveable { mutableIntStateOf(SENSORY_WARMUP_ACTIONS.indices.random()) }
+    var completedAction by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(phase) {
         if (phase == 0) {
-            breathSecondsLeft = 20
+            if (breathSecondsLeft <= 0) {
+                breathSecondsLeft = 20
+            }
             while (breathSecondsLeft > 0) {
                 delay(1000L)
                 breathSecondsLeft--
@@ -154,7 +154,13 @@ fun ParalysisRescueSheet(
 
             AnimatedContent(
                 targetState = phase,
-                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                transitionSpec = {
+                    if (reducedMotionEnabled) {
+                        fadeIn(tween(1)) togetherWith fadeOut(tween(1))
+                    } else {
+                        fadeIn(tween(240)) togetherWith fadeOut(tween(180))
+                    }
+                },
                 label = "rescue_phase_anim"
             ) { currentPhase ->
                 when (currentPhase) {
@@ -202,25 +208,35 @@ private fun BreathingWarmupPhase(
     reducedMotionEnabled: Boolean,
     onSkipToSensory: () -> Unit
 ) {
-    val breathScale = if (reducedMotionEnabled) {
-        0.78f
-    } else {
-        val infiniteTransition = rememberInfiniteTransition(label = "breath_halo")
-        val animated by infiniteTransition.animateFloat(
-            initialValue = 0.56f,
-            targetValue = 1.0f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 4000, easing = EaseInOutSine),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "breath_scale"
-        )
-        animated
+    val breathAnim = remember { Animatable(if (reducedMotionEnabled) 0.78f else 0.56f) }
+    var isInhaling by remember { mutableStateOf(true) }
+
+    LaunchedEffect(reducedMotionEnabled) {
+        if (reducedMotionEnabled) {
+            breathAnim.snapTo(0.78f)
+        } else {
+            breathAnim.snapTo(0.56f)
+            while (true) {
+                isInhaling = true
+                breathAnim.animateTo(
+                    targetValue = 1.0f,
+                    animationSpec = tween(durationMillis = 4000, easing = EaseInOutSine)
+                )
+                isInhaling = false
+                breathAnim.animateTo(
+                    targetValue = 0.56f,
+                    animationSpec = tween(durationMillis = 4000, easing = EaseInOutSine)
+                )
+            }
+        }
     }
+
+    val breathScale = breathAnim.value
     val cueText = if (reducedMotionEnabled) {
-        if ((secondsLeft / 4) % 2 == 0) "Breathe in gently…" else "Breathe out slowly…"
+        val elapsed = (20 - secondsLeft).coerceAtLeast(0)
+        if ((elapsed / 4) % 2 == 0) "Breathe in gently…" else "Breathe out slowly…"
     } else {
-        if (breathScale > 0.78f) "Breathe out slowly…" else "Breathe in gently…"
+        if (isInhaling) "Breathe in gently…" else "Breathe out slowly…"
     }
     val primaryColor = MaterialTheme.colorScheme.primary
     val tertiaryColor = MaterialTheme.colorScheme.tertiary

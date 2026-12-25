@@ -53,7 +53,11 @@ class TinyStepsWidgetProvider : AppWidgetProvider() {
             val activeStep = prefs.getString(PreferencesStore.WIDGET_KEY_STEP_TEXT, "").orEmpty()
 
             val views = RemoteViews(context.packageName, R.layout.widget_tinysteps)
-            val pebbleLabel = if (pebbles == 1) "1 pebble" else "$pebbles pebbles"
+            val pebbleLabel = when (pebbles) {
+                0 -> context.getString(R.string.widget_pebbles_zero)
+                1 -> "1 pebble"
+                else -> "$pebbles pebbles"
+            }
             views.setTextViewText(R.id.widget_pebble_badge, pebbleLabel)
 
             if (hasSession && activeTask.isNotBlank()) {

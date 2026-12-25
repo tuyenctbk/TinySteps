@@ -358,7 +358,7 @@ class CloudTaskSplitter {
             if (jsonText.isBlank()) {
                 return CloudBrainDumpSortOutcome.FallbackNeeded("Empty sort response.")
             }
-            val root = JSONObject(jsonText)
+            val root = JSONObject(stripJsonFences(jsonText))
             val mainTask = root.optString("mainTask").trim()
             val reassurance = root.optString("reassurance").trim()
                 .ifBlank { "Everything else is tucked safely away — just start with this one." }
@@ -399,14 +399,17 @@ class CloudTaskSplitter {
         fallbackTitle: String,
         cascadedToLite: Boolean = false
     ): CloudSplitOutcome {
-        val root = JSONObject(jsonText)
+        val root = runCatching { JSONObject(stripJsonFences(jsonText)) }.getOrElse {
+            return CloudSplitOutcome.TransientQuotaOrBusy("Cloud AI returned malformed JSON.")
+        }
         val title = root.optString("taskTitle").takeIf { it.isNotBlank() } ?: fallbackTitle.trim()
         val encouragement = root.optString("encouragement").takeIf { it.isNotBlank() }
             ?: "Just step one is enough to break the ice."
-        val stepsJson = root.getJSONArray("steps")
+        val stepsJson = root.optJSONArray("steps")
+            ?: return CloudSplitOutcome.TransientQuotaOrBusy("Cloud AI returned no steps array.")
         val steps = buildList {
             for (i in 0 until stepsJson.length()) {
-                val obj = stepsJson.getJSONObject(i)
+                val obj = stepsJson.optJSONObject(i) ?: continue
                 val instruction = obj.optString("instruction").trim()
                 if (instruction.isNotBlank()) {
                     val secs = obj.optInt("estimatedSeconds", 120).coerceIn(30, 180)
@@ -430,5 +433,16 @@ class CloudTaskSplitter {
             steps = steps,
             cascadedToLite = cascadedToLite
         )
+    }
+
+    private fun stripJsonFences(raw: String): String {
+        val trimmed = raw.trim()
+        if (!trimmed.startsWith("```")) return trimmed
+        return trimmed
+            .removePrefix("```json")
+            .removePrefix("```JSON")
+            .removePrefix("```")
+            .removeSuffix("```")
+            .trim()
     }
 }

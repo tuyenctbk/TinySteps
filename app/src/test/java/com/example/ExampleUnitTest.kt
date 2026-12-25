@@ -334,4 +334,56 @@ class ExampleUnitTest {
         val futureTomorrow = com.example.reminder.DailyCheckInScheduler.nextTriggerMillis(9, 30, baseCal.timeInMillis)
         assertTrue(futureTomorrow > baseCal.timeInMillis + 20L * 3_600_000L)
     }
+
+    @Test
+    fun curatedLibraryUsesWholeWordBoundariesWithoutSubstringFalsePositives() {
+        assertNull(CuratedChoreLibrary.findBestMatch("Start garden trellis", EnergyLevel.STEADY))
+        assertNull(CuratedChoreLibrary.findBestMatch("Theater ticket booking", EnergyLevel.STEADY))
+        assertNull(CuratedChoreLibrary.findBestMatch("Treadmill belt repair", EnergyLevel.STEADY))
+        assertNull(CuratedChoreLibrary.findBestMatch("Apple cider vinegar recipe", EnergyLevel.STEADY))
+
+        // True matches still work cleanly
+        assertEquals("make_food", CuratedChoreLibrary.findBestMatch("Eat something quick", EnergyLevel.LOW_SPOON)?.first?.id)
+        assertEquals("scary_email", CuratedChoreLibrary.findBestMatch("Reply to DM from Sarah", EnergyLevel.STEADY)?.first?.id)
+    }
+
+    @Test
+    fun heuristicDomainClassificationAvoidsSubstringCollisions() {
+        val (_, _, careerSteps) = HeuristicTaskSplitter.split("Create career roadmap", EnergyLevel.STEADY)
+        val joined = careerSteps.joinToString(" ") { it.instruction }.lowercase()
+        assertFalse("Should not misclassify 'career' as car/clean", joined.contains("trash bag"))
+        assertFalse("Should not misclassify 'create' as eat/kitchen", joined.contains("stove"))
+
+        val (_, _, emailSteps) = HeuristicTaskSplitter.split("Reply to scary client email", EnergyLevel.STEADY)
+        assertTrue(
+            "Should classify real email tasks as communication",
+            emailSteps.any { it.instruction.contains("message", ignoreCase = true) || it.instruction.contains("reply", ignoreCase = true) }
+        )
+    }
+
+    @Test
+    fun winsInsightCalculatorProducesDistinctArabicWeekdayLabels() {
+        val prevLocale = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar"))
+            val now = System.currentTimeMillis()
+            val win = WinRecordEntity(
+                id = 10,
+                taskTitle = "تنظيف المكتب",
+                completedSteps = 3,
+                totalSteps = 3,
+                focusedSeconds = 180,
+                energyLevelName = "Okay",
+                sourceLabel = "Local",
+                timestampMillis = now
+            )
+            val insight = WinsInsightCalculator.calculate(listOf(win), nowMillis = now)
+            assertNotNull(insight)
+            val labels = insight!!.last7Days.map { it.shortLabel }
+            assertEquals(7, labels.size)
+            assertTrue("Arabic weekday labels should not collapse to identical 'ال'", labels.toSet().size >= 4)
+        } finally {
+            java.util.Locale.setDefault(prevLocale)
+        }
+    }
 }

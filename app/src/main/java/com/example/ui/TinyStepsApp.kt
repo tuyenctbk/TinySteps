@@ -1,5 +1,6 @@
 package com.example.ui
 
+import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -11,6 +12,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,17 +24,18 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.LibraryBooks
+import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.EmojiEvents
-import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -54,8 +58,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -78,11 +84,22 @@ fun TinyStepsApp(
     viewModel: TinyStepsViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
-    var showSplash by rememberSaveable { mutableStateOf(true) }
+    var showSplash by rememberSaveable { mutableStateOf(widgetAction.isNullOrBlank()) }
+    val osAnimatorDisabled = remember(context) {
+        runCatching {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f
+            ) == 0f
+        }.getOrDefault(false)
+    }
 
     LaunchedEffect(widgetAction) {
         if (!widgetAction.isNullOrBlank()) {
+            showSplash = false
             viewModel.handleWidgetAction(widgetAction)
             onConsumeWidgetAction()
         }
@@ -95,9 +112,11 @@ fun TinyStepsApp(
         }
     }
 
-    LaunchedEffect(showSplash, uiState.settings.reducedMotionEnabled) {
+    val reducedMotion = uiState.settings.reducedMotionEnabled || osAnimatorDisabled
+
+    LaunchedEffect(showSplash, reducedMotion) {
         if (showSplash) {
-            delay(if (uiState.settings.reducedMotionEnabled) 180L else 760L)
+            delay(if (reducedMotion) 180L else 760L)
             showSplash = false
         }
     }
@@ -107,11 +126,13 @@ fun TinyStepsApp(
         palette = uiState.settings.selectedPalette,
         calmLargeTextEnabled = uiState.settings.calmLargeTextEnabled
     ) {
-        val reducedMotion = uiState.settings.reducedMotionEnabled
+        val isInFocusShell = uiState.isInFocusMode && (uiState.activeSession != null || uiState.celebration != null)
 
-        Box(modifier = Modifier.fillMaxSize()) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val useNavigationRail = maxWidth >= 600.dp
+
             AnimatedContent(
-                targetState = uiState.isInFocusMode && (uiState.activeSession != null || uiState.celebration != null),
+                targetState = isInFocusShell,
                 transitionSpec = {
                     if (reducedMotion) {
                         fadeIn(tween(1)) togetherWith fadeOut(tween(1))
@@ -123,179 +144,171 @@ fun TinyStepsApp(
                 label = "focus_shell_transition"
             ) { inFocus ->
                 if (inFocus) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        FocusScreen(
-                            uiState = uiState,
-                            onBack = viewModel::exitFocusModeToHome,
-                            onToggleTimer = viewModel::toggleTimer,
-                            onAddOneMinute = viewModel::addOneMinute,
-                            onSelectSoundscape = viewModel::selectSoundscape,
-                            onToggleReadAloud = viewModel::toggleVoiceReadAloud,
-                            onSpeakStepNow = viewModel::speakCurrentStepNow,
-                            onSaveSessionAsPack = viewModel::saveCurrentSessionAsPack,
-                            onSaveCelebrationAsPack = viewModel::saveCelebrationAsPack,
-                            onShrinkStep = viewModel::shrinkCurrentStep,
-                            onSplitStepInTwo = viewModel::splitCurrentStepInTwo,
-                            onSkipStepToLater = viewModel::skipCurrentStepToLater,
-                            onParkThought = viewModel::parkDistractionThought,
-                            onCompleteStep = viewModel::completeCurrentStep,
-                            onBankWinAndStop = viewModel::bankWinAndStopHere,
-                            onJumpToStep = viewModel::jumpToStep,
-                            onAddStep = viewModel::addStepToCurrentSession,
-                            onUpdateStep = viewModel::updateSessionStep,
-                            onMoveStep = viewModel::moveSessionStep,
-                            onDeleteStep = viewModel::deleteSessionStep,
-                            onSelectBodyDoubleBuddy = viewModel::setBodyDoubleBuddy,
-                            onPauseForDriftReset = viewModel::pauseTimerForDriftReset,
-                            onResumeAfterDriftReset = viewModel::resumeAfterDriftReset,
-                            onOpenQuotaOptions = { viewModel.setShowQuotaSheet(true) },
-                            onSelectCelebrationMood = viewModel::selectCelebrationMood,
-                            onShareMessage = viewModel::showTransientMessage,
-                            onDismissCelebration = viewModel::dismissCelebration
-                        )
-                        SnackbarHost(
-                            hostState = snackbarHostState,
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .navigationBarsPadding()
-                        )
-                    }
+                    FocusScreen(
+                        uiState = uiState,
+                        reducedMotionEnabled = reducedMotion,
+                        onBack = viewModel::exitFocusModeToHome,
+                        onToggleTimer = viewModel::toggleTimer,
+                        onAddOneMinute = viewModel::addOneMinute,
+                        onSelectSoundscape = viewModel::selectSoundscape,
+                        onToggleReadAloud = viewModel::toggleVoiceReadAloud,
+                        onSpeakStepNow = viewModel::speakCurrentStepNow,
+                        onSaveSessionAsPack = viewModel::saveCurrentSessionAsPack,
+                        onSaveCelebrationAsPack = viewModel::saveCelebrationAsPack,
+                        onShrinkStep = viewModel::shrinkCurrentStep,
+                        onSplitStepInTwo = viewModel::splitCurrentStepInTwo,
+                        onSkipStepToLater = viewModel::skipCurrentStepToLater,
+                        onParkThought = viewModel::parkDistractionThought,
+                        onCompleteStep = viewModel::completeCurrentStep,
+                        onBankWinAndStop = viewModel::bankWinAndStopHere,
+                        onJumpToStep = viewModel::jumpToStep,
+                        onAddStep = viewModel::addStepToCurrentSession,
+                        onUpdateStep = viewModel::updateSessionStep,
+                        onMoveStep = viewModel::moveSessionStep,
+                        onDeleteStep = viewModel::deleteSessionStep,
+                        onSelectBodyDoubleBuddy = viewModel::setBodyDoubleBuddy,
+                        onPauseForDriftReset = viewModel::pauseTimerForDriftReset,
+                        onResumeAfterDriftReset = viewModel::resumeAfterDriftReset,
+                        onOpenQuotaOptions = { viewModel.setShowQuotaSheet(true) },
+                        onSelectCelebrationMood = viewModel::selectCelebrationMood,
+                        onShareWinCard = viewModel::recordWinCardShared,
+                        onShareMessage = viewModel::showTransientMessage,
+                        onDismissCelebration = viewModel::dismissCelebration
+                    )
                 } else {
-                    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                        val useNavigationRail = maxWidth >= 600.dp
-
-                        Scaffold(
-                            containerColor = MaterialTheme.colorScheme.background,
-                            contentWindowInsets = WindowInsets.safeDrawing,
-                            snackbarHost = { SnackbarHost(snackbarHostState) },
-                            bottomBar = {
-                                if (!useNavigationRail) {
-                                    NavigationBar(
-                                        containerColor = MaterialTheme.colorScheme.surface
-                                    ) {
-                                        MainTab.entries.forEach { tab ->
-                                            val selected = uiState.selectedTab == tab
-                                            NavigationBarItem(
-                                                selected = selected,
-                                                onClick = { viewModel.selectTab(tab) },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = tabIcon(tab, selected),
-                                                        contentDescription = null
-                                                    )
-                                                },
-                                                label = {
-                                                    Text(
-                                                        text = tabLabel(tab),
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis
-                                                    )
-                                                },
-                                                modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}")
-                                            )
-                                        }
+                    Scaffold(
+                        containerColor = MaterialTheme.colorScheme.background,
+                        contentWindowInsets = WindowInsets.safeDrawing,
+                        bottomBar = {
+                            if (!useNavigationRail) {
+                                NavigationBar(
+                                    containerColor = MaterialTheme.colorScheme.surface
+                                ) {
+                                    MainTab.entries.forEach { tab ->
+                                        val selected = uiState.selectedTab == tab
+                                        NavigationBarItem(
+                                            selected = selected,
+                                            onClick = { viewModel.selectTab(tab) },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = tabIcon(tab, selected),
+                                                    contentDescription = null
+                                                )
+                                            },
+                                            label = {
+                                                Text(
+                                                    text = tabLabel(tab),
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            },
+                                            modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}")
+                                        )
                                     }
                                 }
                             }
-                        ) { innerPadding ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(innerPadding)
-                            ) {
-                                if (useNavigationRail) {
-                                    NavigationRail(
-                                        containerColor = MaterialTheme.colorScheme.surface,
-                                        modifier = Modifier.fillMaxHeight()
-                                    ) {
-                                        Spacer(modifier = Modifier.weight(1f))
-                                        MainTab.entries.forEach { tab ->
-                                            val selected = uiState.selectedTab == tab
-                                            NavigationRailItem(
-                                                selected = selected,
-                                                onClick = { viewModel.selectTab(tab) },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = tabIcon(tab, selected),
-                                                        contentDescription = null
-                                                    )
-                                                },
-                                                label = {
-                                                    Text(
-                                                        text = tabLabel(tab),
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis
-                                                    )
-                                                },
-                                                modifier = Modifier.testTag("nav_rail_${tab.name.lowercase()}")
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.weight(1f))
+                        }
+                    ) { innerPadding ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                        ) {
+                            if (useNavigationRail) {
+                                NavigationRail(
+                                    containerColor = MaterialTheme.colorScheme.surface,
+                                    windowInsets = WindowInsets(0),
+                                    modifier = Modifier.fillMaxHeight()
+                                ) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    MainTab.entries.forEach { tab ->
+                                        val selected = uiState.selectedTab == tab
+                                        NavigationRailItem(
+                                            selected = selected,
+                                            onClick = { viewModel.selectTab(tab) },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = tabIcon(tab, selected),
+                                                    contentDescription = null
+                                                )
+                                            },
+                                            label = {
+                                                Text(
+                                                    text = tabLabel(tab),
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            },
+                                            modifier = Modifier.testTag("nav_rail_${tab.name.lowercase()}")
+                                        )
                                     }
+                                    Spacer(modifier = Modifier.weight(1f))
                                 }
+                            }
 
-                                Box(modifier = Modifier.weight(1f)) {
-                                    AnimatedContent(
-                                        targetState = uiState.selectedTab,
-                                        transitionSpec = {
-                                            if (reducedMotion) {
-                                                fadeIn(tween(1)) togetherWith fadeOut(tween(1))
-                                            } else {
-                                                fadeIn(tween(220)) togetherWith fadeOut(tween(160))
-                                            }
-                                        },
-                                        label = "main_tab_transition"
-                                    ) { activeTab ->
-                                        when (activeTab) {
-                                            MainTab.UNFREEZE -> HomeScreen(
-                                                uiState = uiState,
-                                                onTaskInputChange = viewModel::updateTaskInput,
-                                                onVoiceTranscript = viewModel::onVoiceTranscriptReceived,
-                                                onVoiceUnavailable = viewModel::showTransientMessage,
-                                                onPhotoCaptured = viewModel::onPhotoBitmapCaptured,
-                                                onPhotoPicked = viewModel::onPhotoUriPicked,
-                                                onClearPhoto = viewModel::clearAttachedPhoto,
-                                                onSelectEnergy = viewModel::selectEnergyLevel,
-                                                onBreakDownClick = { viewModel.breakDownCurrentInput() },
-                                                onSortBrainDump = viewModel::sortCurrentBrainDump,
-                                                onEnableEcoLite = { viewModel.setEcoLiteMode(true) },
-                                                onOpenManualChop = { viewModel.setShowManualChopSheet(true) },
-                                                onOpenParalysisRescue = { viewModel.setShowParalysisRescueSheet(true) },
-                                                onOpenQuotaSheet = { viewModel.setShowQuotaSheet(true) },
-                                                onOpenSettings = { viewModel.setShowSettingsSheet(true) },
-                                                onStartChorePack = viewModel::startChorePack,
-                                                onStartSavedPack = viewModel::startSavedCustomPack,
-                                                onUnfreezeParkedThought = viewModel::unfreezeParkedThought,
-                                                onDismissParkedThought = viewModel::dismissParkedThought,
-                                                onResumeSession = viewModel::resumeExistingSession,
-                                                onCleanSlate = viewModel::sweepOldSessionCleanSlate
-                                            )
-
-                                            MainTab.PACKS -> LibraryScreen(
-                                                uiState = uiState,
-                                                onQueryChange = viewModel::updateLibraryQuery,
-                                                onCategorySelected = viewModel::selectChoreCategory,
-                                                onSelectPack = viewModel::startChorePack,
-                                                onClonePack = viewModel::cloneCuratedPackToEditor,
-                                                onTogglePinPack = viewModel::togglePinCuratedPack,
-                                                onSelectSavedPack = viewModel::startSavedCustomPack,
-                                                onEditSavedPack = viewModel::openCustomPackEditor,
-                                                onTogglePinSavedPack = viewModel::togglePinCustomPack,
-                                                onCreateNewPack = viewModel::openNewCustomPackEditor,
-                                                onDeleteSavedPack = viewModel::deleteCustomPack
-                                            )
-
-                                            MainTab.WINS_JAR -> WinsJarScreen(
-                                                uiState = uiState,
-                                                onRepeatTask = viewModel::repeatWinTask,
-                                                onDeleteWin = viewModel::deleteWinRecord,
-                                                onSelectPalette = viewModel::selectPalette,
-                                                onSearchQueryChange = viewModel::updateWinsSearchQuery,
-                                                onSelectMoodFilter = viewModel::selectWinsMoodFilter,
-                                                onClearFilters = viewModel::clearWinsFilters,
-                                                onShareMessage = viewModel::showTransientMessage
-                                            )
+                            Box(modifier = Modifier.weight(1f)) {
+                                AnimatedContent(
+                                    targetState = uiState.selectedTab,
+                                    transitionSpec = {
+                                        if (reducedMotion) {
+                                            fadeIn(tween(1)) togetherWith fadeOut(tween(1))
+                                        } else {
+                                            fadeIn(tween(220)) togetherWith fadeOut(tween(160))
                                         }
+                                    },
+                                    label = "main_tab_transition"
+                                ) { activeTab ->
+                                    when (activeTab) {
+                                        MainTab.UNFREEZE -> HomeScreen(
+                                            uiState = uiState,
+                                            reducedMotionEnabled = reducedMotion,
+                                            onTaskInputChange = viewModel::updateTaskInput,
+                                            onVoiceTranscript = viewModel::onVoiceTranscriptReceived,
+                                            onVoiceUnavailable = viewModel::showTransientMessage,
+                                            onPhotoCaptured = viewModel::onPhotoBitmapCaptured,
+                                            onPhotoPicked = viewModel::onPhotoUriPicked,
+                                            onClearPhoto = viewModel::clearAttachedPhoto,
+                                            onSelectEnergy = viewModel::selectEnergyLevel,
+                                            onBreakDownClick = { viewModel.breakDownCurrentInput() },
+                                            onSortBrainDump = viewModel::sortCurrentBrainDump,
+                                            onEnableEcoLite = { viewModel.setEcoLiteMode(true) },
+                                            onOpenManualChop = { viewModel.setShowManualChopSheet(true) },
+                                            onOpenParalysisRescue = { viewModel.setShowParalysisRescueSheet(true) },
+                                            onOpenQuotaSheet = { viewModel.setShowQuotaSheet(true) },
+                                            onOpenSettings = { viewModel.setShowSettingsSheet(true) },
+                                            onStartChorePack = viewModel::startChorePack,
+                                            onStartSavedPack = viewModel::startSavedCustomPack,
+                                            onUnfreezeParkedThought = viewModel::unfreezeParkedThought,
+                                            onDismissParkedThought = viewModel::dismissParkedThought,
+                                            onResumeSession = viewModel::resumeExistingSession,
+                                            onCleanSlate = viewModel::sweepOldSessionCleanSlate
+                                        )
+
+                                        MainTab.PACKS -> LibraryScreen(
+                                            uiState = uiState,
+                                            onQueryChange = viewModel::updateLibraryQuery,
+                                            onCategorySelected = viewModel::selectChoreCategory,
+                                            onSelectPack = viewModel::startChorePack,
+                                            onClonePack = viewModel::cloneCuratedPackToEditor,
+                                            onTogglePinPack = viewModel::togglePinCuratedPack,
+                                            onSelectSavedPack = viewModel::startSavedCustomPack,
+                                            onEditSavedPack = viewModel::openCustomPackEditor,
+                                            onTogglePinSavedPack = viewModel::togglePinCustomPack,
+                                            onCreateNewPack = viewModel::openNewCustomPackEditor,
+                                            onDeleteSavedPack = viewModel::deleteCustomPack
+                                        )
+
+                                        MainTab.WINS_JAR -> WinsJarScreen(
+                                            uiState = uiState,
+                                            onRepeatTask = viewModel::repeatWinTask,
+                                            onDeleteWin = viewModel::deleteWinRecord,
+                                            onSelectPalette = viewModel::selectPalette,
+                                            onSearchQueryChange = viewModel::updateWinsSearchQuery,
+                                            onSelectMoodFilter = viewModel::selectWinsMoodFilter,
+                                            onClearFilters = viewModel::clearWinsFilters,
+                                            onShareWinCard = viewModel::recordWinCardShared,
+                                            onShareMessage = viewModel::showTransientMessage
+                                        )
                                     }
                                 }
                             }
@@ -303,6 +316,16 @@ fun TinyStepsApp(
                     }
                 }
             }
+
+            // Single SnackbarHost outside AnimatedContent so toasts never duplicate or hide behind the keyboard
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .imePadding()
+                    .padding(bottom = if (!isInFocusShell && !useNavigationRail) 84.dp else 8.dp)
+            )
 
             // Calm branded cold-launch entrance splash overlay
             AnimatedVisibility(
@@ -368,14 +391,16 @@ fun TinyStepsApp(
                 onExportBackup = viewModel::exportBackupToUri,
                 onImportBackup = viewModel::importBackupFromUri,
                 onOpenQuotaSheet = { viewModel.setShowQuotaSheet(true) },
-                onClearLocalCache = viewModel::clearLocalCache
+                onClearLocalCache = viewModel::clearLocalCache,
+                onShowMessage = viewModel::showTransientMessage
             )
         }
 
         // First-Run Calm Sensory Setup Sheet (replayable anytime from Settings)
-        if (uiState.showSensorySetupSheet) {
+        if (uiState.showSensorySetupSheet && !showSplash) {
             SensorySetupSheet(
                 settings = uiState.settings,
+                reducedMotionEnabled = reducedMotion,
                 onSelectCoachTone = viewModel::setCoachTone,
                 onSelectDefaultSoundscape = viewModel::setDefaultSoundscape,
                 onToggleCalmLargeText = viewModel::setCalmLargeTextEnabled,
@@ -390,7 +415,7 @@ fun TinyStepsApp(
         // 60-Second Paralysis Rescue & Sensory Warm-Up Sheet
         if (uiState.showParalysisRescueSheet) {
             ParalysisRescueSheet(
-                reducedMotionEnabled = uiState.settings.reducedMotionEnabled,
+                reducedMotionEnabled = reducedMotion,
                 gentleHapticsEnabled = uiState.settings.gentleHapticsEnabled,
                 onDismiss = { viewModel.setShowParalysisRescueSheet(false) },
                 onBankRescuePebble = viewModel::completeParalysisRescueAction,
@@ -423,7 +448,8 @@ fun TinyStepsApp(
 @Composable
 private fun CalmSplashOverlay(reducedMotionEnabled: Boolean) {
     val emblemScale = remember { Animatable(if (reducedMotionEnabled) 1f else 0.86f) }
-    val primaryColor = MaterialTheme.colorScheme.primary
+    val iconForestGreen = Color(0xFF2B5547)
+    val sproutGreen = Color(0xFF7CB88E)
 
     LaunchedEffect(reducedMotionEnabled) {
         if (!reducedMotionEnabled) {
@@ -437,7 +463,12 @@ private fun CalmSplashOverlay(reducedMotionEnabled: Boolean) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(MaterialTheme.colorScheme.background)
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() },
+                onClick = {}
+            ),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -454,7 +485,7 @@ private fun CalmSplashOverlay(reducedMotionEnabled: Boolean) {
                 val cx = size.width / 2f
                 val cy = size.height / 2f
                 drawRoundRect(
-                    color = primaryColor,
+                    color = iconForestGreen,
                     topLeft = Offset(0f, 0f),
                     size = size,
                     cornerRadius = CornerRadius(size.width * 0.28f, size.height * 0.28f)
@@ -475,14 +506,21 @@ private fun CalmSplashOverlay(reducedMotionEnabled: Boolean) {
                     topLeft = Offset(cx - size.width * 0.18f, cy - size.height * 0.26f),
                     size = Size(size.width * 0.36f, size.height * 0.16f)
                 )
-                // Tiny cream sprout leaf
-                val leafPath = Path().apply {
-                    moveTo(cx, cy - size.height * 0.25f)
-                    quadraticTo(cx + size.width * 0.01f, cy - size.height * 0.36f, cx + size.width * 0.12f, cy - size.height * 0.38f)
-                    quadraticTo(cx + size.width * 0.10f, cy - size.height * 0.27f, cx, cy - size.height * 0.25f)
+                // Twin sprout leaves matching our refined app icon
+                val rightLeaf = Path().apply {
+                    moveTo(cx, cy - size.height * 0.24f)
+                    quadraticTo(cx + size.width * 0.02f, cy - size.height * 0.37f, cx + size.width * 0.14f, cy - size.height * 0.38f)
+                    quadraticTo(cx + size.width * 0.11f, cy - size.height * 0.26f, cx, cy - size.height * 0.24f)
                     close()
                 }
-                drawPath(leafPath, color = PebbleCream)
+                val leftLeaf = Path().apply {
+                    moveTo(cx, cy - size.height * 0.24f)
+                    quadraticTo(cx - size.width * 0.02f, cy - size.height * 0.34f, cx - size.width * 0.12f, cy - size.height * 0.35f)
+                    quadraticTo(cx - size.width * 0.09f, cy - size.height * 0.26f, cx, cy - size.height * 0.24f)
+                    close()
+                }
+                drawPath(leftLeaf, color = sproutGreen)
+                drawPath(rightLeaf, color = PebbleCream)
             }
             Text(
                 text = stringResource(R.string.app_name),
@@ -507,6 +545,6 @@ private fun tabLabel(tab: MainTab): String = when (tab) {
 
 private fun tabIcon(tab: MainTab, selected: Boolean) = when (tab) {
     MainTab.UNFREEZE -> if (selected) Icons.Filled.AutoAwesome else Icons.Outlined.AutoAwesome
-    MainTab.PACKS -> if (selected) Icons.Filled.LibraryBooks else Icons.Outlined.LibraryBooks
+    MainTab.PACKS -> if (selected) Icons.AutoMirrored.Filled.LibraryBooks else Icons.AutoMirrored.Outlined.LibraryBooks
     MainTab.WINS_JAR -> if (selected) Icons.Filled.EmojiEvents else Icons.Outlined.EmojiEvents
 }

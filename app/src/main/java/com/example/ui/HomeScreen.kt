@@ -84,6 +84,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,16 +92,24 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.R
 import com.example.ai.CuratedChoreLibrary
 import com.example.ai.HeuristicTaskSplitter
@@ -119,6 +128,7 @@ import com.example.viewmodel.TinyStepsUiState
 @Composable
 fun HomeScreen(
     uiState: TinyStepsUiState,
+    reducedMotionEnabled: Boolean = uiState.settings.reducedMotionEnabled,
     onTaskInputChange: (String) -> Unit,
     onVoiceTranscript: (String) -> Unit,
     onVoiceUnavailable: (String) -> Unit,
@@ -153,6 +163,12 @@ fun HomeScreen(
         uiState.pinnedCuratedPacks
     }
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isDarkSurface = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val fadeEnter = fadeIn(tween(if (reducedMotionEnabled) 1 else 200))
+    val fadeExit = fadeOut(tween(if (reducedMotionEnabled) 1 else 150))
+    var showAllParkedThoughts by rememberSaveable { mutableStateOf(false) }
     val timeSuggestion = remember { TimeOfDaySuggester.suggestNow() }
     val voicePromptText = stringResource(R.string.voice_prompt_hint)
     val latestTaskInput by rememberUpdatedState(uiState.taskInput)
@@ -220,8 +236,15 @@ fun HomeScreen(
         )
     }
 
-    DisposableEffect(liveVoiceCapture) {
+    DisposableEffect(lifecycleOwner, liveVoiceCapture) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP && isVoiceListening) {
+                liveVoiceCapture.stop()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
             liveVoiceCapture.destroy()
         }
     }
@@ -365,18 +388,15 @@ fun HomeScreen(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.matchParentSize()
                         )
+                        val heroGradientColors = listOf(
+                            MaterialTheme.colorScheme.surface.copy(alpha = if (isDarkSurface) 0.96f else 0.96f),
+                            MaterialTheme.colorScheme.surface.copy(alpha = if (isDarkSurface) 0.82f else 0.84f),
+                            if (isDarkSurface) MaterialTheme.colorScheme.surface.copy(alpha = 0.42f) else Color.Transparent
+                        ).let { if (isRtl) it.reversed() else it }
                         Box(
                             modifier = Modifier
                                 .matchParentSize()
-                                .background(
-                                    Brush.horizontalGradient(
-                                        colors = listOf(
-                                            MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                                            MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
-                                            Color.Transparent
-                                        )
-                                    )
-                                )
+                                .background(Brush.horizontalGradient(colors = heroGradientColors))
                         )
                         Column(
                             modifier = Modifier
@@ -413,23 +433,23 @@ fun HomeScreen(
                 }
             }
 
-            // Calm Today at a Glance strip (zero streaks, zero overdue badges)
-            item {
-                val todayStats = remember(uiState.wins, uiState.parkedThoughts) {
-                    val cal = java.util.Calendar.getInstance().apply {
-                        set(java.util.Calendar.HOUR_OF_DAY, 0)
-                        set(java.util.Calendar.MINUTE, 0)
-                        set(java.util.Calendar.SECOND, 0)
-                        set(java.util.Calendar.MILLISECOND, 0)
-                    }
-                    val startOfDay = cal.timeInMillis
-                    val pebblesToday = uiState.wins
-                        .filter { it.timestampMillis >= startOfDay }
-                        .sumOf { it.completedSteps }
-                    pebblesToday to uiState.parkedThoughts.size
+            // Calm Today at a Glance strip (only emit item when visible so no empty LazyColumn gap appears)
+            val todayStats = run {
+                val cal = java.util.Calendar.getInstance().apply {
+                    set(java.util.Calendar.HOUR_OF_DAY, 0)
+                    set(java.util.Calendar.MINUTE, 0)
+                    set(java.util.Calendar.SECOND, 0)
+                    set(java.util.Calendar.MILLISECOND, 0)
                 }
-                val (pebblesToday, parkedCount) = todayStats
-                if (pebblesToday > 0 || parkedCount > 0) {
+                val startOfDay = cal.timeInMillis
+                val pebblesToday = uiState.wins
+                    .filter { it.timestampMillis >= startOfDay }
+                    .sumOf { it.completedSteps }
+                pebblesToday to uiState.parkedThoughts.size
+            }
+            val (pebblesToday, parkedCount) = todayStats
+            if (pebblesToday > 0 || parkedCount > 0) {
+                item(key = "home_today_glance") {
                     Surface(
                         shape = MaterialTheme.shapes.medium,
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -489,15 +509,11 @@ fun HomeScreen(
                 }
             }
 
-            // Clean Slate Comeback OR Active Paused Session Banner
-            item {
-                val showComeback = uiState.settings.showCleanSlateBanner
-                val pausedSession = uiState.activeSession
-                AnimatedVisibility(
-                    visible = showComeback || pausedSession != null,
-                    enter = fadeIn(),
-                    exit = fadeOut()
-                ) {
+            // Clean Slate Comeback OR Active Paused Session Banner (only emit item when visible)
+            val showComeback = uiState.settings.showCleanSlateBanner
+            val pausedSession = uiState.activeSession
+            if (showComeback || pausedSession != null) {
+                item(key = "home_comeback_or_resume") {
                     ComebackOrResumeCard(
                         isLongAbsence = showComeback,
                         pausedSession = pausedSession,
@@ -595,11 +611,11 @@ fun HomeScreen(
 
                         AnimatedVisibility(
                             visible = isVoiceListening,
-                            enter = fadeIn(),
-                            exit = fadeOut()
+                            enter = fadeEnter,
+                            exit = fadeExit
                         ) {
                             val pulseLevel by animateFloatAsState(
-                                targetValue = if (uiState.settings.reducedMotionEnabled) 0.3f else voiceRmsLevel,
+                                targetValue = if (reducedMotionEnabled) 0.3f else voiceRmsLevel,
                                 animationSpec = tween(durationMillis = 120),
                                 label = "voice_pulse"
                             )
@@ -662,8 +678,8 @@ fun HomeScreen(
                         }
                         AnimatedVisibility(
                             visible = looksMultiItem && uiState.attachedPhoto == null,
-                            enter = fadeIn(),
-                            exit = fadeOut()
+                            enter = fadeEnter,
+                            exit = fadeExit
                         ) {
                             Surface(
                                 onClick = onSortBrainDump,
@@ -713,8 +729,8 @@ fun HomeScreen(
                         val quotaStatus = uiState.settings.quotaStatus
                         AnimatedVisibility(
                             visible = quotaStatus.shouldShowSoftNudge && !quotaStatus.ecoLiteMode,
-                            enter = fadeIn(),
-                            exit = fadeOut()
+                            enter = fadeEnter,
+                            exit = fadeExit
                         ) {
                             Surface(
                                 shape = MaterialTheme.shapes.medium,
@@ -756,6 +772,7 @@ fun HomeScreen(
                         // Photo Overwhelm Unfreezer (Camera or Zero-Permission Photo Picker)
                         val attachedPhoto = uiState.attachedPhoto
                         if (attachedPhoto != null) {
+                            val cachedImageBitmap = remember(attachedPhoto) { attachedPhoto.asImageBitmap() }
                             Surface(
                                 shape = MaterialTheme.shapes.medium,
                                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
@@ -772,7 +789,7 @@ fun HomeScreen(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
                                     Image(
-                                        bitmap = attachedPhoto.asImageBitmap(),
+                                        bitmap = cachedImageBitmap,
                                         contentDescription = "Attached task photo preview",
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier
@@ -1146,7 +1163,12 @@ fun HomeScreen(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
-                            uiState.parkedThoughts.take(5).forEach { thought ->
+                            val visibleThoughts = if (showAllParkedThoughts) {
+                                uiState.parkedThoughts
+                            } else {
+                                uiState.parkedThoughts.take(5)
+                            }
+                            visibleThoughts.forEach { thought ->
                                 Surface(
                                     shape = MaterialTheme.shapes.medium,
                                     color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -1186,6 +1208,22 @@ fun HomeScreen(
                                             )
                                         }
                                     }
+                                }
+                            }
+                            if (uiState.parkedThoughts.size > 5) {
+                                TextButton(
+                                    onClick = { showAllParkedThoughts = !showAllParkedThoughts },
+                                    modifier = Modifier
+                                        .align(Alignment.End)
+                                        .heightIn(min = 48.dp)
+                                ) {
+                                    Text(
+                                        if (showAllParkedThoughts) {
+                                            "Show fewer"
+                                        } else {
+                                            "Show all (${uiState.parkedThoughts.size})"
+                                        }
+                                    )
                                 }
                             }
                         }
@@ -1242,7 +1280,9 @@ fun HomeScreen(
                                         Text(
                                             text = saved.title,
                                             style = MaterialTheme.typography.labelLarge,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                     }
                                 }
@@ -1269,7 +1309,9 @@ fun HomeScreen(
                                         Text(
                                             text = pack.title,
                                             style = MaterialTheme.typography.labelLarge,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                     }
                                 }
@@ -1318,7 +1360,9 @@ fun HomeScreen(
                                     Text(
                                         text = saved.title,
                                         style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
@@ -1339,7 +1383,9 @@ fun HomeScreen(
                                     Text(
                                         text = pack.title,
                                         style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.onSurface
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
@@ -1385,10 +1431,12 @@ private fun QuotaPillBadge(
         onClick = onClick,
         shape = RoundedCornerShape(100.dp),
         color = containerColor,
-        modifier = Modifier.testTag("quota_status_pill")
+        modifier = Modifier
+            .semantics { contentDescription = "Smart split options: $label" }
+            .testTag("quota_status_pill")
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
@@ -1435,6 +1483,17 @@ private fun EnergyCard(
         EnergyLevel.READY -> MaterialTheme.colorScheme.tertiary
     }
 
+    val titleRes = when (level) {
+        EnergyLevel.LOW_SPOON -> R.string.energy_low_label
+        EnergyLevel.STEADY -> R.string.energy_steady_label
+        EnergyLevel.READY -> R.string.energy_ready_label
+    }
+    val descRes = when (level) {
+        EnergyLevel.LOW_SPOON -> R.string.energy_low_desc
+        EnergyLevel.STEADY -> R.string.energy_steady_desc
+        EnergyLevel.READY -> R.string.energy_ready_desc
+    }
+
     Surface(
         onClick = onClick,
         modifier = modifier,
@@ -1465,14 +1524,14 @@ private fun EnergyCard(
                 )
             }
             Text(
-                text = level.displayName,
+                text = stringResource(titleRes),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = level.subtitle,
+                text = stringResource(descRes),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

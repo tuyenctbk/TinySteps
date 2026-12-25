@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.PI
@@ -100,6 +101,7 @@ class GentleChimePlayer {
     fun release() {
         chimeJob?.cancel()
         chimeJob = null
+        scope.cancel()
     }
 }
 

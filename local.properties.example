@@ -1,0 +1,10 @@
+# Copy the signing entries below into your gitignored local.properties file.
+# Android Studio automatically populates sdk.dir for your machine.
+#
+# Place your release keystore at the repository root (also gitignored):
+#   cp ~/Documents/common_release_key.jks .
+
+RELEASE_STORE_FILE=common_release_key.jks
+RELEASE_STORE_PASSWORD=CHANGE_ME
+RELEASE_KEY_ALIAS=dpad_hero_alias
+RELEASE_KEY_PASSWORD=CHANGE_ME

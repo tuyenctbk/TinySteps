@@ -296,5 +296,6 @@ data class CelebrationSummary(
     val sessionStepsForSave: List<MicroStep> = emptyList(),
     val encouragementForSave: String = "",
     val recordedWinId: Long? = null,
-    val selectedMood: String? = null
+    val selectedMood: String? = null,
+    val energyLabel: String = ""
 )

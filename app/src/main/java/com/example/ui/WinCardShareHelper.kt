@@ -1,5 +1,6 @@
 package com.example.ui
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -60,7 +61,7 @@ fun CelebrationSummary.toWinCardPayload(): WinCardPayload = WinCardPayload(
     totalSteps = totalSteps,
     focusedSeconds = focusedSeconds,
     moodTag = selectedMood.orEmpty(),
-    energyLabel = "",
+    energyLabel = energyLabel,
     timestampMillis = System.currentTimeMillis()
 )
 
@@ -123,10 +124,11 @@ object WinCardShareHelper {
                 Intent.EXTRA_TEXT,
                 "A quiet win today: ${payload.taskTitle} (${payload.completedSteps} tiny steps). Zero streaks, zero guilt."
             )
+            clipData = ClipData.newRawUri("TinySteps Win Card", uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         val chooser = Intent.createChooser(shareIntent, "Share calm win card").apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(chooser)
     }
@@ -155,7 +157,7 @@ object WinCardShareHelper {
         drawSoftHalo(canvas, 960f, 210f, 190f, PebbleRose.toArgb(), 26)
 
         // Main rounded sanctuary card
-        val cardRect = RectF(76f, 112f, CARD_WIDTH - 76f, CARD_HEIGHT - 112f)
+        val cardRect = RectF(72f, 92f, CARD_WIDTH - 72f, CARD_HEIGHT - 92f)
         val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.surface }
         canvas.drawRoundRect(cardRect, 56f, 56f, cardPaint)
 
@@ -167,51 +169,54 @@ object WinCardShareHelper {
         canvas.drawRoundRect(cardRect, 56f, 56f, borderPaint)
 
         // Decorative calm pebble cluster artwork
-        val clusterY = 300f
+        val clusterY = 264f
         val cx = CARD_WIDTH / 2f
-        drawSoftHalo(canvas, cx, clusterY, 132f, PebbleHoney.toArgb(), 52)
-        drawPebble(canvas, cx - 70f, clusterY + 28f, 64f, 48f, -12f, PebbleSage.toArgb())
-        drawPebble(canvas, cx + 66f, clusterY + 20f, 56f, 44f, 14f, PebbleTerracotta.toArgb())
-        drawPebble(canvas, cx + 4f, clusterY - 40f, 48f, 38f, -6f, PebbleHoney.toArgb())
-        drawPebble(canvas, cx - 18f, clusterY + 62f, 30f, 22f, 8f, PebbleOlive.toArgb())
-        drawPebble(canvas, cx + 102f, clusterY - 38f, 18f, 15f, 16f, PebbleRose.toArgb())
+        drawSoftHalo(canvas, cx, clusterY, 124f, PebbleHoney.toArgb(), 52)
+        drawPebble(canvas, cx - 66f, clusterY + 26f, 60f, 44f, -12f, PebbleSage.toArgb())
+        drawPebble(canvas, cx + 62f, clusterY + 18f, 52f, 40f, 14f, PebbleTerracotta.toArgb())
+        drawPebble(canvas, cx + 4f, clusterY - 38f, 44f, 35f, -6f, PebbleHoney.toArgb())
+        drawPebble(canvas, cx - 18f, clusterY + 58f, 28f, 20f, 8f, PebbleOlive.toArgb())
+        drawPebble(canvas, cx + 96f, clusterY - 34f, 16f, 14f, 16f, PebbleRose.toArgb())
 
         // Eyebrow label
         val eyebrowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.primary
-            textSize = 26f
+            textSize = 25f
             textAlign = Paint.Align.CENTER
             letterSpacing = 0.14f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
-        canvas.drawText("TINYSTEPS  •  A QUIET WIN", cx, 494f, eyebrowPaint)
+        canvas.drawText("TINYSTEPS  •  A QUIET WIN", cx, 444f, eyebrowPaint)
 
-        // Task title (wrapped cleanly with StaticLayout)
+        // Task title (wrapped cleanly with StaticLayout, max 2 lines so lower stats & mood never collide with footer)
+        val cleanTitle = payload.taskTitle.trim().ifBlank { "A small step forward" }
         val titleTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.onSurface
-            textSize = 58f
+            textSize = if (cleanTitle.length > 36) 48f else 56f
             typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
         }
-        val titleWidth = (cardRect.width() - 152f).toInt()
+        val titleWidth = (cardRect.width() - 140f).toInt()
         val titleLayout = StaticLayout.Builder
-            .obtain(payload.taskTitle.trim().ifBlank { "A small step forward" }, 0, payload.taskTitle.trim().ifBlank { "A small step forward" }.length, titleTextPaint, titleWidth)
+            .obtain(cleanTitle, 0, cleanTitle.length, titleTextPaint, titleWidth)
             .setAlignment(Layout.Alignment.ALIGN_CENTER)
-            .setLineSpacing(10f, 1.0f)
-            .setMaxLines(3)
+            .setLineSpacing(8f, 1.0f)
+            .setMaxLines(2)
             .setEllipsize(TextUtils.TruncateAt.END)
             .build()
-        val titleTop = 548f
+        val titleTop = 486f
         canvas.save()
         canvas.translate(cx - titleWidth / 2f, titleTop)
         titleLayout.draw(canvas)
         canvas.restore()
 
+        val maxPillWidth = cardRect.width() - 120f
+
         // Gentle completion badge (never streak-based)
         val totalSafe = payload.totalSteps.coerceAtLeast(1)
         val isFull = payload.completedSteps >= totalSafe
         val pct = ((payload.completedSteps.toFloat() / totalSafe) * 100).toInt().coerceIn(1, 100)
-        val badgeText = if (isFull) "Every tiny step counted" else "Banked $pct% — partial wins are real wins"
-        val badgeY = titleTop + titleLayout.height + 56f
+        val badgeText = if (isFull) "Every tiny step counted" else "Banked $pct% — partial wins count"
+        val badgeY = titleTop + titleLayout.height + 54f
         drawPill(
             canvas = canvas,
             centerX = cx,
@@ -219,16 +224,17 @@ object WinCardShareHelper {
             text = badgeText,
             bgColor = if (isFull) colors.primaryContainer else colors.tertiaryContainer,
             textColor = if (isFull) colors.onPrimaryContainer else colors.onTertiaryContainer,
-            textSize = 29f,
-            horizontalPadding = 38f,
-            verticalPadding = 18f,
-            bold = true
+            textSize = 27f,
+            horizontalPadding = 34f,
+            verticalPadding = 16f,
+            bold = true,
+            maxWidth = maxPillWidth
         )
 
         // Stats container row (pebbles & calm focus minutes)
-        val focusMinutes = (payload.focusedSeconds / 60).coerceAtLeast(if (payload.completedSteps > 0) 1 else 0)
-        val statsTop = badgeY + 76f
-        val statsRect = RectF(cardRect.left + 84f, statsTop, cardRect.right - 84f, statsTop + 172f)
+        val focusMinutes = (payload.focusedSeconds / 60).coerceAtLeast(if (payload.focusedSeconds > 0) 1 else 0)
+        val statsTop = badgeY + 68f
+        val statsRect = RectF(cardRect.left + 84f, statsTop, cardRect.right - 84f, statsTop + 164f)
         val statsBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = blendColor(colors.surface, colors.primaryContainer, 0.25f)
         }
@@ -238,35 +244,35 @@ object WinCardShareHelper {
             color = colors.outlineVariant
             strokeWidth = 2f
         }
-        canvas.drawLine(cx, statsRect.top + 34f, cx, statsRect.bottom - 34f, dividerPaint)
+        canvas.drawLine(cx, statsRect.top + 32f, cx, statsRect.bottom - 32f, dividerPaint)
 
         val statValuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.primary
-            textSize = 54f
+            textSize = 52f
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
         val statLabelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.onSurfaceVariant
-            textSize = 25f
+            textSize = 24f
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
 
         val leftStatX = (statsRect.left + cx) / 2f
         val rightStatX = (cx + statsRect.right) / 2f
-        canvas.drawText("+${payload.completedSteps}", leftStatX, statsRect.top + 88f, statValuePaint)
+        canvas.drawText("+${payload.completedSteps}", leftStatX, statsRect.top + 84f, statValuePaint)
         canvas.drawText(
             if (payload.completedSteps == 1) "tiny pebble" else "tiny pebbles",
             leftStatX,
-            statsRect.top + 132f,
+            statsRect.top + 126f,
             statLabelPaint
         )
-        canvas.drawText("${focusMinutes}m", rightStatX, statsRect.top + 88f, statValuePaint)
-        canvas.drawText("calm focus", rightStatX, statsRect.top + 132f, statLabelPaint)
+        canvas.drawText("${focusMinutes}m", rightStatX, statsRect.top + 84f, statValuePaint)
+        canvas.drawText("calm focus", rightStatX, statsRect.top + 126f, statLabelPaint)
 
         // Optional mood chip
-        var metaY = statsRect.bottom + 72f
+        var metaY = statsRect.bottom + 62f
         if (payload.moodTag.isNotBlank()) {
             drawPill(
                 canvas = canvas,
@@ -275,15 +281,18 @@ object WinCardShareHelper {
                 text = "Feeling: ${payload.moodTag}",
                 bgColor = colors.primaryContainer,
                 textColor = colors.onPrimaryContainer,
-                textSize = 26f,
-                horizontalPadding = 32f,
-                verticalPadding = 14f,
-                bold = false
+                textSize = 25f,
+                horizontalPadding = 30f,
+                verticalPadding = 13f,
+                bold = false,
+                maxWidth = maxPillWidth
             )
-            metaY += 72f
+            metaY += 68f
         }
 
-        // Date and optional energy label
+        // Date and optional energy label (clamped safely above footer)
+        val footerY = cardRect.bottom - 52f
+        val safeMetaY = minOf(metaY + 8f, footerY - 54f)
         val dateText = SimpleDateFormat("MMMM d, yyyy", Locale.getDefault()).format(Date(payload.timestampMillis))
         val metaLine = if (payload.energyLabel.isNotBlank()) {
             "$dateText  •  ${payload.energyLabel} energy"
@@ -292,23 +301,23 @@ object WinCardShareHelper {
         }
         val metaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.onSurfaceVariant
-            textSize = 26f
+            textSize = 25f
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
-        canvas.drawText(metaLine, cx, metaY + 10f, metaPaint)
+        canvas.drawText(metaLine, cx, safeMetaY, metaPaint)
 
         // Zero-pressure footer
         val footerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.onSurfaceVariant
-            textSize = 25f
+            textSize = 24f
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.ITALIC)
         }
         canvas.drawText(
             "Zero streaks. Zero guilt. One calm step at a time.",
             cx,
-            cardRect.bottom - 58f,
+            footerY,
             footerPaint
         )
 
@@ -348,9 +357,10 @@ object WinCardShareHelper {
         textSize: Float,
         horizontalPadding: Float,
         verticalPadding: Float,
-        bold: Boolean
+        bold: Boolean,
+        maxWidth: Float
     ) {
-        val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = textColor
             this.textSize = textSize
             textAlign = Paint.Align.CENTER
@@ -359,7 +369,9 @@ object WinCardShareHelper {
                 if (bold) Typeface.BOLD else Typeface.NORMAL
             )
         }
-        val textWidth = textPaint.measureText(text)
+        val availableTextWidth = (maxWidth - horizontalPadding * 2f).coerceAtLeast(120f)
+        val ellipsized = TextUtils.ellipsize(text, textPaint, availableTextWidth, TextUtils.TruncateAt.END).toString()
+        val textWidth = textPaint.measureText(ellipsized).coerceAtMost(availableTextWidth)
         val halfW = textWidth / 2f + horizontalPadding
         val halfH = (textSize / 2f) + verticalPadding
         val rect = RectF(centerX - halfW, centerY - halfH, centerX + halfW, centerY + halfH)
@@ -367,7 +379,7 @@ object WinCardShareHelper {
         canvas.drawRoundRect(rect, halfH, halfH, bgPaint)
         val fm = textPaint.fontMetrics
         val textBaseline = centerY - (fm.ascent + fm.descent) / 2f
-        canvas.drawText(text, centerX, textBaseline, textPaint)
+        canvas.drawText(ellipsized, centerX, textBaseline, textPaint)
     }
 
     private fun blendColor(base: Int, tint: Int, ratio: Float): Int {

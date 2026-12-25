@@ -363,19 +363,28 @@ object HeuristicTaskSplitter {
     }
 
     private fun classifyDomain(input: String): Domain {
-        val lower = input.lowercase(Locale.US)
+        val normalized = input.lowercase(Locale.US).replace(Regex("[^a-z0-9\\s]"), " ").replace(Regex("\\s+"), " ").trim()
+        val tokens = normalized.split(" ").filter { it.isNotBlank() }.toSet()
+        val padded = " $normalized "
+        fun matchesAny(keywords: List<String>): Boolean = keywords.any { kw ->
+            if (kw.contains(" ")) {
+                padded.contains(" $kw ")
+            } else {
+                kw in tokens || (kw.length >= 4 && tokens.any { it.startsWith(kw) })
+            }
+        }
         return when {
-            listOf("clean", "tidy", "wash", "sweep", "vacuum", "declutter", "trash", "kitchen", "room", "desk", "garage", "car", "floor", "mop", "laundry").any { it in lower } ->
+            matchesAny(listOf("clean", "tidy", "wash", "sweep", "vacuum", "declutter", "trash", "kitchen", "room", "desk", "garage", "car", "floor", "mop", "laundry")) ->
                 Domain.CLEANING
-            listOf("write", "essay", "report", "slides", "deck", "code", "design", "draw", "blog", "draft", "proposal", "script", "plan", "create").any { it in lower } ->
+            matchesAny(listOf("write", "essay", "report", "slides", "deck", "code", "design", "draw", "blog", "draft", "proposal", "script", "plan", "create")) ->
                 Domain.WRITING_CREATING
-            listOf("email", "reply", "call", "text", "tax", "bill", "invoice", "apply", "resume", "form", "visa", "bank", "doctor", "appointment", "dm", "message", "schedule").any { it in lower } ->
+            matchesAny(listOf("email", "reply", "call", "text", "tax", "taxes", "bill", "bills", "invoice", "apply", "resume", "form", "visa", "bank", "doctor", "appointment", "dm", "message", "schedule")) ->
                 Domain.ADMIN_COMMUNICATION
-            listOf("study", "exam", "read", "book", "chapter", "homework", "course", "lecture", "research", "learn", "practice", "review").any { it in lower } ->
+            matchesAny(listOf("study", "exam", "read", "book", "chapter", "homework", "course", "lecture", "research", "learn", "practice", "review")) ->
                 Domain.STUDY_LEARNING
-            listOf("shower", "brush", "eat", "cook", "sleep", "meds", "workout", "stretch", "walk", "gym", "water", "hygiene").any { it in lower } ->
+            matchesAny(listOf("shower", "brush", "eat", "cook", "sleep", "meds", "workout", "stretch", "walk", "gym", "water", "hygiene")) ->
                 Domain.SELF_CARE
-            listOf("buy", "shop", "grocery", "pack", "errand", "mail", "return", "drop off", "pick up", "fix", "repair").any { it in lower } ->
+            matchesAny(listOf("buy", "shop", "grocery", "groceries", "pack", "errand", "errands", "mail", "return", "drop off", "pick up", "fix", "repair")) ->
                 Domain.ERRAND_PHYSICAL
             else -> Domain.GENERAL
         }

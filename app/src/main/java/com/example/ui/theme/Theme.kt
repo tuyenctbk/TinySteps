@@ -1,5 +1,8 @@
 package com.example.ui.theme
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -8,8 +11,11 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
@@ -34,24 +40,24 @@ enum class SanctuaryPalette(
         tagline = "Driftwood cream & quiet seafoam tide",
         requiredPebbles = 3,
         swatchPrimary = Color(0xFF286675),
-        swatchSecondary = Color(0xFFC9785D),
-        swatchTertiary = Color(0xFFD6A03E)
+        swatchSecondary = Color(0xFFA65239),
+        swatchTertiary = Color(0xFF94640F)
     ),
     LAVENDER_DUSK(
         displayName = "Lavender Dusk",
         tagline = "Soft chamomile light & twilight plum",
         requiredPebbles = 8,
         swatchPrimary = Color(0xFF5E4B7A),
-        swatchSecondary = Color(0xFFB86B77),
-        swatchTertiary = Color(0xFFCFA042)
+        swatchSecondary = Color(0xFF984B59),
+        swatchTertiary = Color(0xFF8F630D)
     ),
     GOLDEN_MEADOW(
         displayName = "Golden Meadow",
         tagline = "Sunlit parchment & olive ochre warmth",
         requiredPebbles = 15,
         swatchPrimary = Color(0xFF556B2F),
-        swatchSecondary = Color(0xFFC27636),
-        swatchTertiary = Color(0xFFD89C2B)
+        swatchSecondary = Color(0xFF9D561C),
+        swatchTertiary = Color(0xFF916009)
     );
 
     fun isUnlocked(totalPebbles: Int): Boolean = totalPebbles >= requiredPebbles
@@ -95,11 +101,11 @@ private fun lightSchemeFor(palette: SanctuaryPalette): ColorScheme = when (palet
         onPrimary = Color.White,
         primaryContainer = Color(0xFFD2EAF0),
         onPrimaryContainer = Color(0xFF0E343E),
-        secondary = Color(0xFFC9785D),
+        secondary = Color(0xFFA65239),
         onSecondary = Color.White,
         secondaryContainer = Color(0xFFFCE5DC),
         onSecondaryContainer = Color(0xFF4C2214),
-        tertiary = Color(0xFFD6A03E),
+        tertiary = Color(0xFF94640F),
         onTertiary = Color.White,
         tertiaryContainer = Color(0xFFFCF2D6),
         onTertiaryContainer = Color(0xFF463106),
@@ -127,11 +133,11 @@ private fun lightSchemeFor(palette: SanctuaryPalette): ColorScheme = when (palet
         onPrimary = Color.White,
         primaryContainer = Color(0xFFE8DFF5),
         onPrimaryContainer = Color(0xFF281C3D),
-        secondary = Color(0xFFB86B77),
+        secondary = Color(0xFF984B59),
         onSecondary = Color.White,
         secondaryContainer = Color(0xFFFBE1E5),
         onSecondaryContainer = Color(0xFF481B22),
-        tertiary = Color(0xFFCFA042),
+        tertiary = Color(0xFF8F630D),
         onTertiary = Color.White,
         tertiaryContainer = Color(0xFFFBF1D6),
         onTertiaryContainer = Color(0xFF423007),
@@ -159,11 +165,11 @@ private fun lightSchemeFor(palette: SanctuaryPalette): ColorScheme = when (palet
         onPrimary = Color.White,
         primaryContainer = Color(0xFFE2ECCC),
         onPrimaryContainer = Color(0xFF212D0C),
-        secondary = Color(0xFFC27636),
+        secondary = Color(0xFF9D561C),
         onSecondary = Color.White,
         secondaryContainer = Color(0xFFFAE4CE),
         onSecondaryContainer = Color(0xFF472508),
-        tertiary = Color(0xFFD89C2B),
+        tertiary = Color(0xFF916009),
         onTertiary = Color.White,
         tertiaryContainer = Color(0xFFFDF0CE),
         onTertiaryContainer = Color(0xFF442F04),
@@ -338,10 +344,27 @@ fun TinyStepsTheme(
         ThemeMode.DARK -> true
     }
 
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = view.context.findActivity()?.window ?: return@SideEffect
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !darkTheme
+                isAppearanceLightNavigationBars = !darkTheme
+            }
+        }
+    }
+
     MaterialTheme(
         colorScheme = if (darkTheme) darkSchemeFor(palette) else lightSchemeFor(palette),
         typography = if (calmLargeTextEnabled) CalmLargeTypography else TinyStepsTypography,
         shapes = TinyStepsShapes,
         content = content
     )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

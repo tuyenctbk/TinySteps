@@ -32,6 +32,9 @@ import androidx.compose.material.icons.filled.OfflineBolt
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -44,12 +47,18 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -80,6 +89,7 @@ fun LibraryScreen(
     val filteredPacks = remember(uiState.selectedCategory, uiState.libraryQuery) {
         uiState.filteredPacks
     }
+    var pendingDeletePack by remember { mutableStateOf<SavedCustomPack?>(null) }
 
     BoxWithConstraints(
         modifier = modifier.fillMaxSize(),
@@ -231,7 +241,7 @@ fun LibraryScreen(
                                         onClick = { onSelectSavedPack(saved) },
                                         onTogglePin = { onTogglePinSavedPack(saved) },
                                         onEdit = { onEditSavedPack(saved) },
-                                        onDelete = { onDeleteSavedPack(saved.id) }
+                                        onDelete = { pendingDeletePack = saved }
                                     )
                                 }
                             }
@@ -247,7 +257,7 @@ fun LibraryScreen(
                             onClick = { onSelectSavedPack(saved) },
                             onTogglePin = { onTogglePinSavedPack(saved) },
                             onEdit = { onEditSavedPack(saved) },
-                            onDelete = { onDeleteSavedPack(saved.id) }
+                            onDelete = { pendingDeletePack = saved }
                         )
                     }
                 }
@@ -335,6 +345,35 @@ fun LibraryScreen(
             item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
+
+    pendingDeletePack?.let { packToDelete ->
+        AlertDialog(
+            onDismissRequest = { pendingDeletePack = null },
+            title = { Text("Delete saved routine?") },
+            text = {
+                Text("\"${packToDelete.title}\" will be removed from your saved routines.")
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        onDeleteSavedPack(packToDelete.id)
+                        pendingDeletePack = null
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) {
+                    Text("Delete")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeletePack = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
 }
 
 @Composable
@@ -390,19 +429,26 @@ private fun ChorePackCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.OfflineBolt,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text(
-                        text = "${pack.steps.size}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.semantics(mergeDescendants = true) {
+                            contentDescription = "${pack.steps.size} offline steps"
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.OfflineBolt,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Text(
+                            text = "${pack.steps.size}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 1
+                        )
+                    }
                     IconButton(
                         onClick = onTogglePin,
                         modifier = Modifier.testTag("pin_curated_pack_${pack.id}")

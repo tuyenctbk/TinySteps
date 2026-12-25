@@ -573,11 +573,13 @@ class TaskBreakdownRepository(
                 val ts = obj.optLong("timestampMillis", System.currentTimeMillis())
                 val key = "$ts:$title"
                 if (title.isNotBlank() && key !in existingWinKeys) {
+                    val completed = obj.optInt("completedSteps", 1).coerceAtLeast(1)
+                    val total = obj.optInt("totalSteps", completed).coerceAtLeast(completed)
                     dao.insertWin(
                         WinRecordEntity(
                             taskTitle = title,
-                            completedSteps = obj.optInt("completedSteps", 1).coerceAtLeast(1),
-                            totalSteps = obj.optInt("totalSteps", 1).coerceAtLeast(1),
+                            completedSteps = completed,
+                            totalSteps = total,
                             focusedSeconds = obj.optInt("focusedSeconds", 60).coerceAtLeast(0),
                             energyLevelName = obj.optString("energyLevelName", "Okay"),
                             sourceLabel = obj.optString("sourceLabel", "Restored Backup"),
@@ -621,14 +623,14 @@ class TaskBreakdownRepository(
         }
 
         val existingThoughts = dao.getAllParkedThoughtsOnce()
-        val existingThoughtTexts = existingThoughts.map { it.text.trim().lowercase(Locale.US) }.toMutableSet()
+        val existingThoughtTexts = existingThoughts.map { it.text.trim().lowercase(Locale.ROOT) }.toMutableSet()
         var importedThoughts = 0
         val thoughtsArr = root.optJSONArray("parkedThoughts")
         if (thoughtsArr != null) {
             for (i in 0 until thoughtsArr.length()) {
                 val obj = thoughtsArr.optJSONObject(i) ?: continue
                 val text = obj.optString("text").trim()
-                val norm = text.lowercase(Locale.US)
+                val norm = text.lowercase(Locale.ROOT)
                 if (text.isNotBlank() && norm !in existingThoughtTexts) {
                     dao.insertParkedThought(
                         ParkedThoughtEntity(
@@ -671,7 +673,10 @@ class TaskBreakdownRepository(
     }
 
     private fun normalizeTitleOnly(raw: String): String =
-        raw.lowercase(Locale.US).replace(Regex("[^a-z0-9\\s]"), "").replace(Regex("\\s+"), " ").trim()
+        raw.lowercase(Locale.ROOT)
+            .replace(Regex("[^\\p{L}\\p{N}\\s]"), "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
 
     private fun normalizeKey(raw: String, energyLevel: EnergyLevel): String =
         "${energyLevel.name}:${normalizeTitleOnly(raw)}"

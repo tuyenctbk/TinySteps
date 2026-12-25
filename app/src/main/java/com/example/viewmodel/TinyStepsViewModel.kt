@@ -3,6 +3,8 @@ package com.example.viewmodel
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -170,6 +172,8 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
 
     private var timerJob: Job? = null
     private var lastWidgetSignature: Triple<Int, String, String>? = null
+    private var initialRestoreCompleted: Boolean = false
+    private var deferredWidgetAction: String? = null
 
     init {
         eventTracker.recordEvent(AppEventType.APP_OPEN)
@@ -197,6 +201,11 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
                     syncWidgetSnapshot()
                 }
             }
+            initialRestoreCompleted = true
+            deferredWidgetAction?.let { action ->
+                deferredWidgetAction = null
+                handleWidgetAction(action)
+            }
         }
         viewModelScope.launch {
             repository.settingsFlow.collect { settings ->
@@ -222,6 +231,10 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun handleWidgetAction(action: String) {
+        if (!initialRestoreCompleted && action == TinyStepsWidgetProvider.ACTION_RESUME) {
+            deferredWidgetAction = action
+            return
+        }
         when (action) {
             TinyStepsWidgetProvider.ACTION_RESCUE -> {
                 _uiState.update {
@@ -341,6 +354,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun breakDownCurrentInput(forceCloudAi: Boolean = false) {
         val state = _uiState.value
+        if (state.isBreakingDown) return
         val photo = state.attachedPhoto
         val raw = state.taskInput.trim()
         val energy = state.energyLevel
@@ -378,8 +392,10 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun retryActiveSessionWithCloudAi() {
-        val current = _uiState.value.activeSession ?: return
-        val tone = _uiState.value.settings.coachTone
+        val state = _uiState.value
+        if (state.isBreakingDown) return
+        val current = state.activeSession ?: return
+        val tone = state.settings.coachTone
         viewModelScope.launch {
             _uiState.update { it.copy(showQuotaSheet = false, isBreakingDown = true) }
             val result = repository.breakDownTask(
@@ -404,6 +420,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun sortCurrentBrainDump() {
         val state = _uiState.value
+        if (state.isBreakingDown) return
         val raw = state.taskInput.trim()
         if (raw.isBlank()) return
         viewModelScope.launch {
@@ -501,11 +518,15 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
                 encouragement = session.encouragement,
                 steps = session.steps
             )
+            val updated = _uiState.value.activeSession?.copy(isSavedAsPack = true)
             _uiState.update { state ->
                 state.copy(
-                    activeSession = state.activeSession?.copy(isSavedAsPack = true),
-                    snackbarMessage = "Saved \"${session.taskTitle}\" to Chore Packs!"
+                    activeSession = updated,
+                    snackbarMessage = "Saved \"${session.taskTitle}\" to Routines!"
                 )
+            }
+            if (updated != null) {
+                persistActiveSession(updated, _uiState.value.timerRemainingSeconds)
             }
         }
     }
@@ -522,7 +543,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
             _uiState.update { state ->
                 state.copy(
                     celebration = state.celebration?.copy(isSavedAsPack = true),
-                    snackbarMessage = "Saved \"${summary.taskTitle}\" to Chore Packs!"
+                    snackbarMessage = "Saved \"${summary.taskTitle}\" to Routines!"
                 )
             }
         }
@@ -532,7 +553,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             repository.deleteCustomPack(id)
             preferencesStore.removePinnedPackKey(PinnedPackKeys.forCustom(id))
-            _uiState.update { it.copy(snackbarMessage = "Removed saved Chore Pack.") }
+            _uiState.update { it.copy(snackbarMessage = "Removed saved routine.") }
         }
     }
 
@@ -615,11 +636,18 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
         alreadySaved: Boolean = result.source is BreakdownSource.CustomSavedPack
     ) {
         stopTimerInternal()
-        val preferredStepSeconds = (_uiState.value.settings.defaultStepMinutes * 60).coerceIn(60, 300)
+        val defaultMinutes = _uiState.value.settings.defaultStepMinutes.coerceIn(1, 5)
+        val preferredStepSeconds = (defaultMinutes * 60).coerceIn(60, 300)
         val tunedSteps = result.steps.mapIndexed { idx, step ->
             val keepUltraShortAnchor = idx == 0 && energyLevel == EnergyLevel.LOW_SPOON && step.estimatedSeconds <= 45
             val keepCustomPackDuration = result.source is BreakdownSource.CustomSavedPack
-            if (keepUltraShortAnchor || keepCustomPackDuration) {
+            val keepTailoredDuration = defaultMinutes == 2 && (
+                energyLevel == EnergyLevel.LOW_SPOON ||
+                    result.source is BreakdownSource.CloudAi ||
+                    result.source is BreakdownSource.PhotoVisionAi ||
+                    step.estimatedSeconds <= 60
+                )
+            if (keepUltraShortAnchor || keepCustomPackDuration || keepTailoredDuration) {
                 step
             } else {
                 step.copy(estimatedSeconds = preferredStepSeconds)
@@ -663,12 +691,23 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
     fun resumeExistingSession() {
         val session = _uiState.value.activeSession ?: return
         val stepSecs = session.currentStep?.estimatedSeconds ?: 120
+        val defaultSound = _uiState.value.settings.defaultSoundscape
+        val targetSound = if (_uiState.value.activeSoundscape == SoundscapeType.OFF && defaultSound != SoundscapeType.OFF) {
+            soundscapeEngine.play(defaultSound)
+            defaultSound
+        } else {
+            _uiState.value.activeSoundscape
+        }
+        if (_uiState.value.settings.showCleanSlateBanner) {
+            viewModelScope.launch { preferencesStore.dismissCleanSlateBanner() }
+        }
         _uiState.update {
             it.copy(
                 isInFocusMode = true,
                 timerTotalSeconds = maxOf(stepSecs, it.timerRemainingSeconds),
                 timerRemainingSeconds = if (it.timerRemainingSeconds > 0) it.timerRemainingSeconds else stepSecs,
-                timerCueMessage = null
+                timerCueMessage = null,
+                activeSoundscape = targetSound
             )
         }
         if (_uiState.value.settings.voiceReadAloudEnabled) {
@@ -734,6 +773,8 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
                 timerCueMessage = null
             )
         }
+        val state = _uiState.value
+        persistActiveSession(state.activeSession, state.timerRemainingSeconds)
     }
 
     private fun startTimerInternal() {
@@ -744,6 +785,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
         }
         _uiState.update { it.copy(isTimerRunning = true, timerFinishedGentleChime = false, timerCueMessage = null) }
         timerJob = viewModelScope.launch {
+            var cueAutoClearTicks = 0
             while (true) {
                 delay(1000L)
                 val current = _uiState.value
@@ -771,27 +813,48 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
                             activeSession = updatedSession
                         )
                     }
+                    persistActiveSession(updatedSession, 0)
                     break
                 } else {
                     val total = current.timerTotalSeconds
+                    val isHalfway = nextRemaining == (total / 2) && total >= 60
                     val isOneMinuteLeft = nextRemaining == 60 && total > 90
-                    val isHalfway = nextRemaining == (total / 2) && total >= 60 && !isOneMinuteLeft
-                    val newCue = if (current.settings.timerHalfwayCuesEnabled) {
+                    val triggeredCue = if (current.settings.timerHalfwayCuesEnabled) {
                         when {
+                            isHalfway && isOneMinuteLeft -> "Halfway there — 1 minute left"
                             isOneMinuteLeft -> "1 minute left — gentle wrap-up"
                             isHalfway -> "Halfway there — steady pace"
-                            else -> current.timerCueMessage
+                            else -> null
                         }
                     } else {
                         null
                     }
-                    if (current.settings.timerHalfwayCuesEnabled && (isOneMinuteLeft || isHalfway)) {
+                    val newCue = when {
+                        !current.settings.timerHalfwayCuesEnabled -> {
+                            cueAutoClearTicks = 0
+                            null
+                        }
+                        triggeredCue != null -> {
+                            cueAutoClearTicks = 10
+                            triggeredCue
+                        }
+                        cueAutoClearTicks > 0 -> {
+                            cueAutoClearTicks--
+                            if (cueAutoClearTicks == 0) null else current.timerCueMessage
+                        }
+                        else -> null
+                    }
+                    if (triggeredCue != null) {
                         if (current.settings.gentleHapticsEnabled) {
                             hapticsPlayer.playSoftStepTick()
                         }
                         if (current.settings.voiceReadAloudEnabled) {
                             voiceCoach.speak(
-                                if (isOneMinuteLeft) "One minute left, gently wrap up." else "Halfway through, nice steady pace."
+                                when {
+                                    isHalfway && isOneMinuteLeft -> "Halfway through, one minute left."
+                                    isOneMinuteLeft -> "One minute left, gently wrap up."
+                                    else -> "Halfway through, nice steady pace."
+                                }
                             )
                         }
                     }
@@ -900,11 +963,16 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
         if (idx !in session.steps.indices) return
 
         stopTimerInternal()
-        eventTracker.recordEvent(AppEventType.STEP_COMPLETED)
+        val wasAlreadyCompleted = session.steps[idx].isCompleted
+        if (!wasAlreadyCompleted) {
+            eventTracker.recordEvent(AppEventType.STEP_COMPLETED)
+        }
         val updatedSteps = session.steps.toMutableList().apply {
             this[idx] = this[idx].copy(isCompleted = true)
         }
-        val nextIncompleteIdx = updatedSteps.indexOfFirst { !it.isCompleted }
+        val nextIncompleteIdx = ((idx + 1) until updatedSteps.size)
+            .firstOrNull { !updatedSteps[it].isCompleted }
+            ?: updatedSteps.indexOfFirst { !it.isCompleted }
 
         if (nextIncompleteIdx == -1) {
             // Completed ALL micro-steps!
@@ -1000,9 +1068,10 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
         if (index !in session.steps.indices) return
         stopTimerInternal()
         val targetStep = session.steps[index]
+        val updatedSession = session.copy(currentStepIndex = index)
         _uiState.update {
             it.copy(
-                activeSession = session.copy(currentStepIndex = index),
+                activeSession = updatedSession,
                 timerTotalSeconds = targetStep.estimatedSeconds,
                 timerRemainingSeconds = targetStep.estimatedSeconds,
                 isTimerRunning = false,
@@ -1010,6 +1079,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
                 timerCueMessage = null
             )
         }
+        persistActiveSession(updatedSession, targetStep.estimatedSeconds)
         if (_uiState.value.settings.voiceReadAloudEnabled) {
             voiceCoach.speak(targetStep.instruction)
         }
@@ -1072,27 +1142,41 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
             in ((fromIndex + 1)..toIndex) -> session.currentStepIndex - 1
             else -> session.currentStepIndex
         }.coerceIn(0, mutable.lastIndex)
+        val updatedSession = session.copy(
+            steps = mutable,
+            currentStepIndex = newCurrentIdx,
+            isSavedAsPack = false
+        )
         _uiState.update {
-            it.copy(
-                activeSession = session.copy(
-                    steps = mutable,
-                    currentStepIndex = newCurrentIdx,
-                    isSavedAsPack = false
-                )
-            )
+            it.copy(activeSession = updatedSession)
         }
+        persistActiveSession(updatedSession, _uiState.value.timerRemainingSeconds)
     }
 
     fun deleteSessionStep(index: Int) {
         val session = _uiState.value.activeSession ?: return
         if (session.steps.size <= 1 || index !in session.steps.indices) return
         val mutable = session.steps.toMutableList().apply { removeAt(index) }
-        val newIdx = when {
+        if (mutable.all { it.isCompleted }) {
+            val finishedSession = session.copy(
+                steps = mutable,
+                currentStepIndex = mutable.lastIndex,
+                isSavedAsPack = false
+            )
+            finishAndCelebrate(finishedSession, isFull = true)
+            return
+        }
+        val candidateIdx = when {
             index < session.currentStepIndex -> session.currentStepIndex - 1
             index == session.currentStepIndex -> session.currentStepIndex.coerceAtMost(mutable.lastIndex)
             else -> session.currentStepIndex
         }
-        val currentAffected = index == session.currentStepIndex
+        val newIdx = if (!mutable[candidateIdx].isCompleted) {
+            candidateIdx
+        } else {
+            mutable.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 } ?: candidateIdx
+        }
+        val currentAffected = index == session.currentStepIndex || newIdx != candidateIdx
         if (currentAffected) stopTimerInternal()
         val nextSecs = mutable[newIdx].estimatedSeconds
         val updatedSession = session.copy(
@@ -1178,7 +1262,8 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
                     canSaveAsPack = canSave,
                     isSavedAsPack = session.isSavedAsPack,
                     sessionStepsForSave = session.steps,
-                    encouragementForSave = session.encouragement
+                    encouragementForSave = session.encouragement,
+                    energyLabel = session.energyLevel.displayName
                 )
             )
         }
@@ -1523,6 +1608,10 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun recordWinCardShared() {
+        eventTracker.recordEvent(AppEventType.WIN_CARD_SHARED)
+    }
+
     fun consumeSnackbar() {
         _uiState.update { it.copy(snackbarMessage = null) }
     }
@@ -1530,6 +1619,15 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
     private fun decodeAndScaleUri(uri: Uri, maxEdge: Int): Bitmap? {
         return runCatching {
             val resolver = getApplication<Application>().contentResolver
+            val orientation = resolver.openInputStream(uri)?.use { stream ->
+                runCatching {
+                    ExifInterface(stream).getAttributeInt(
+                        ExifInterface.TAG_ORIENTATION,
+                        ExifInterface.ORIENTATION_NORMAL
+                    )
+                }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
+            } ?: ExifInterface.ORIENTATION_NORMAL
+
             val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, boundsOpts) }
             val longest = maxOf(boundsOpts.outWidth, boundsOpts.outHeight)
@@ -1541,8 +1639,35 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
             val rawBitmap = resolver.openInputStream(uri)?.use {
                 BitmapFactory.decodeStream(it, null, decodeOpts)
             } ?: return null
-            scaleBitmapSafely(rawBitmap, maxEdge)
+            val upright = applyExifOrientation(rawBitmap, orientation)
+            if (upright !== rawBitmap) rawBitmap.recycle()
+            val scaled = scaleBitmapSafely(upright, maxEdge)
+            if (scaled !== upright) upright.recycle()
+            scaled
         }.getOrNull()
+    }
+
+    private fun applyExifOrientation(bitmap: Bitmap, orientation: Int): Bitmap {
+        val matrix = Matrix()
+        when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.postRotate(90f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.postRotate(180f)
+            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.postRotate(270f)
+            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.preScale(-1f, 1f)
+            ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.preScale(1f, -1f)
+            ExifInterface.ORIENTATION_TRANSPOSE -> {
+                matrix.postRotate(90f)
+                matrix.preScale(-1f, 1f)
+            }
+            ExifInterface.ORIENTATION_TRANSVERSE -> {
+                matrix.postRotate(270f)
+                matrix.preScale(-1f, 1f)
+            }
+            else -> return bitmap
+        }
+        return runCatching {
+            Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+        }.getOrDefault(bitmap)
     }
 
     private fun scaleBitmapSafely(source: Bitmap, maxEdge: Int): Bitmap {
@@ -1559,7 +1684,7 @@ class TinyStepsViewModel(application: Application) : AndroidViewModel(applicatio
     override fun onCleared() {
         super.onCleared()
         stopTimerInternal()
-        soundscapeEngine.stop()
+        soundscapeEngine.release()
         chimePlayer.release()
         voiceCoach.shutdown()
     }

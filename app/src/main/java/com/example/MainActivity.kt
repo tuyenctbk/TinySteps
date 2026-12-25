@@ -21,7 +21,13 @@ class MainActivity : ComponentActivity() {
 
         // Configure Firebase App Check with launch intent BEFORE any Compose UI or Firebase calls.
         configureAppCheck(this, intent)
-        pendingWidgetAction = intent?.getStringExtra(TinyStepsWidgetProvider.EXTRA_WIDGET_ACTION)
+        if (savedInstanceState == null) {
+            val action = intent?.getStringExtra(TinyStepsWidgetProvider.EXTRA_WIDGET_ACTION)
+            if (!action.isNullOrBlank()) {
+                pendingWidgetAction = action
+                intent?.removeExtra(TinyStepsWidgetProvider.EXTRA_WIDGET_ACTION)
+            }
+        }
 
         enableEdgeToEdge()
         setContent {
@@ -38,6 +44,7 @@ class MainActivity : ComponentActivity() {
         val action = intent.getStringExtra(TinyStepsWidgetProvider.EXTRA_WIDGET_ACTION)
         if (!action.isNullOrBlank()) {
             pendingWidgetAction = action
+            intent.removeExtra(TinyStepsWidgetProvider.EXTRA_WIDGET_ACTION)
         }
     }
 }

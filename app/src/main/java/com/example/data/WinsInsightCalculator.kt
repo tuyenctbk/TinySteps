@@ -102,15 +102,24 @@ object WinsInsightCalculator {
             }
         }
 
-        val dayFormat = SimpleDateFormat("EEE", Locale.getDefault())
+        val locale = Locale.getDefault()
+        val dayFormat = SimpleDateFormat("EEE", locale)
+        val narrowDayFormat = SimpleDateFormat("EEEEE", locale)
         val last7Days = (6 downTo 0).map { offset ->
             val dayCal = Calendar.getInstance().apply {
                 timeInMillis = nowMillis
                 add(Calendar.DAY_OF_YEAR, -offset)
             }
             val key = "${dayCal.get(Calendar.YEAR)}-${dayCal.get(Calendar.DAY_OF_YEAR)}"
+            val date = Date(dayCal.timeInMillis)
+            val shortName = dayFormat.format(date).trim()
+            val label = if (shortName.startsWith("ال") || locale.language in setOf("ar", "zh", "ja", "ko", "th", "hi")) {
+                narrowDayFormat.format(date).trim().ifBlank { shortName.take(2) }
+            } else {
+                shortName.take(2)
+            }
             DayPebbleDot(
-                shortLabel = dayFormat.format(Date(dayCal.timeInMillis)).take(2),
+                shortLabel = label,
                 pebbles = dayKeyToPebbles[key] ?: 0
             )
         }

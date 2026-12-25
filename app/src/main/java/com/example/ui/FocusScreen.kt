@@ -3,8 +3,10 @@ package com.example.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
@@ -18,6 +20,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -36,6 +39,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -48,10 +52,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.CallSplit
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.CallSplit
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Compress
@@ -73,7 +78,6 @@ import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.VolumeOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -98,6 +102,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -142,6 +147,7 @@ import kotlin.math.sin
 @Composable
 fun FocusScreen(
     uiState: TinyStepsUiState,
+    reducedMotionEnabled: Boolean = uiState.settings.reducedMotionEnabled,
     onBack: () -> Unit,
     onToggleTimer: () -> Unit,
     onAddOneMinute: () -> Unit,
@@ -166,6 +172,7 @@ fun FocusScreen(
     onResumeAfterDriftReset: () -> Unit,
     onOpenQuotaOptions: () -> Unit,
     onSelectCelebrationMood: (String) -> Unit,
+    onShareWinCard: () -> Unit = {},
     onShareMessage: (String) -> Unit,
     onDismissCelebration: (Boolean) -> Unit
 ) {
@@ -177,7 +184,7 @@ fun FocusScreen(
         }
     }
 
-    val reducedMotion = uiState.settings.reducedMotionEnabled
+    val reducedMotion = reducedMotionEnabled
     val gentleHaptics = uiState.settings.gentleHapticsEnabled
 
     val celebration = uiState.celebration
@@ -187,6 +194,7 @@ fun FocusScreen(
             reducedMotionEnabled = reducedMotion,
             onSelectMood = onSelectCelebrationMood,
             onSaveAsPack = onSaveCelebrationAsPack,
+            onShareWinCard = onShareWinCard,
             onShareMessage = onShareMessage,
             onBackHome = { onDismissCelebration(false) },
             onViewJar = { onDismissCelebration(true) }
@@ -198,13 +206,13 @@ fun FocusScreen(
     val currentStep = session.currentStep ?: return
     val haptics = LocalHapticFeedback.current
     val view = LocalView.current
-    var showUpNextDrawer by remember { mutableStateOf(false) }
-    var isEditingSteps by remember { mutableStateOf(false) }
-    var editingStepIndex by remember { mutableStateOf<Int?>(null) }
-    var showSoundscapePicker by remember { mutableStateOf(false) }
-    var showParkThoughtDialog by remember { mutableStateOf(false) }
-    var showRefocusDialog by remember { mutableStateOf(false) }
-    var newStepDraft by remember { mutableStateOf("") }
+    var showUpNextDrawer by rememberSaveable { mutableStateOf(false) }
+    var isEditingSteps by rememberSaveable { mutableStateOf(false) }
+    var editingStepIndex by rememberSaveable { mutableStateOf<Int?>(null) }
+    var showSoundscapePicker by rememberSaveable { mutableStateOf(false) }
+    var showParkThoughtDialog by rememberSaveable { mutableStateOf(false) }
+    var showRefocusDialog by rememberSaveable { mutableStateOf(false) }
+    var newStepDraft by rememberSaveable { mutableStateOf("") }
     var pebbleBurstTrigger by remember { mutableIntStateOf(0) }
 
     // Keep the screen gently awake while the 2-minute focus timer is actively running
@@ -236,14 +244,14 @@ fun FocusScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .navigationBarsPadding(),
+                .navigationBarsPadding()
+                .imePadding(),
             contentAlignment = Alignment.TopCenter
         ) {
-            val isWide = maxWidth >= 840.dp
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .widthIn(max = if (isWide) 1040.dp else 620.dp)
+                    .widthIn(max = 680.dp)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -364,7 +372,8 @@ fun FocusScreen(
                         ) {
                             Text(
                                 text = if (currentStep.shrinkLevel > 0) {
-                                    "SHRUNK • ${currentStep.shrinkLevel}"
+                                    val base = stringResource(R.string.focus_shrunk_badge)
+                                    if (currentStep.shrinkLevel > 1) "$base • ×${currentStep.shrinkLevel}" else base
                                 } else {
                                     stringResource(R.string.focus_just_one_step)
                                 },
@@ -380,10 +389,17 @@ fun FocusScreen(
 
                         // Step instruction with smooth transition
                         AnimatedContent(
-                            targetState = currentStep.instruction,
-                            transitionSpec = { fadeIn() togetherWith fadeOut() },
+                            targetState = currentStep.id to currentStep.instruction,
+                            transitionSpec = {
+                                if (reducedMotion) {
+                                    fadeIn(tween(1)) togetherWith fadeOut(tween(1))
+                                } else {
+                                    (fadeIn(tween(240)) + slideInVertically(tween(240, easing = EaseOutCubic)) { it / 6 }) togetherWith
+                                        fadeOut(tween(150))
+                                }
+                            },
                             label = "step_instruction_anim"
-                        ) { instruction ->
+                        ) { (_, instruction) ->
                             Text(
                                 text = instruction,
                                 style = MaterialTheme.typography.headlineMedium,
@@ -415,8 +431,8 @@ fun FocusScreen(
 
                         AnimatedVisibility(
                             visible = uiState.timerCueMessage != null && uiState.isTimerRunning,
-                            enter = fadeIn() + expandVertically(),
-                            exit = fadeOut() + shrinkVertically()
+                            enter = if (reducedMotion) fadeIn(tween(1)) else fadeIn() + expandVertically(),
+                            exit = if (reducedMotion) fadeOut(tween(1)) else fadeOut() + shrinkVertically()
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(100.dp),
@@ -466,7 +482,9 @@ fun FocusScreen(
                                 Text(
                                     text = when {
                                         uiState.isTimerRunning -> stringResource(R.string.focus_pause_timer)
-                                        uiState.timerRemainingSeconds < uiState.timerTotalSeconds && uiState.timerRemainingSeconds > 0 ->
+                                        uiState.timerRemainingSeconds <= 0 ->
+                                            "Restart ${formatTimerShort(currentStep.estimatedSeconds)}"
+                                        uiState.timerRemainingSeconds < uiState.timerTotalSeconds ->
                                             stringResource(R.string.focus_resume_timer)
                                         else -> "Start ${formatTimerShort(uiState.timerRemainingSeconds)}"
                                     },
@@ -531,7 +549,8 @@ fun FocusScreen(
                                 )
                                 TextButton(
                                     onClick = onToggleReadAloud,
-                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                                    modifier = Modifier.heightIn(min = 48.dp)
                                 ) {
                                     Text(stringResource(R.string.focus_mute_voice), style = MaterialTheme.typography.labelSmall)
                                 }
@@ -553,6 +572,7 @@ fun FocusScreen(
                                 },
                                 modifier = Modifier
                                     .weight(1f)
+                                    .heightIn(min = 48.dp)
                                     .testTag("shrink_step_button"),
                                 shape = MaterialTheme.shapes.medium,
                                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
@@ -589,6 +609,7 @@ fun FocusScreen(
                                 },
                                 modifier = Modifier
                                     .weight(1f)
+                                    .heightIn(min = 48.dp)
                                     .testTag("split_step_two_button"),
                                 shape = MaterialTheme.shapes.medium,
                                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
@@ -600,8 +621,8 @@ fun FocusScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.CallSplit,
-                                        contentDescription = stringResource(R.string.cd_split_step_two),
+                                        imageVector = Icons.AutoMirrored.Filled.CallSplit,
+                                        contentDescription = null,
                                         tint = MaterialTheme.colorScheme.secondary,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -627,6 +648,7 @@ fun FocusScreen(
                                 onClick = { showParkThoughtDialog = true },
                                 modifier = Modifier
                                     .weight(1f)
+                                    .heightIn(min = 48.dp)
                                     .testTag("park_thought_button"),
                                 shape = MaterialTheme.shapes.medium,
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -668,6 +690,7 @@ fun FocusScreen(
                                     },
                                     modifier = Modifier
                                         .weight(1f)
+                                        .heightIn(min = 48.dp)
                                         .testTag("skip_step_later_button"),
                                     shape = MaterialTheme.shapes.medium,
                                     color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -706,6 +729,7 @@ fun FocusScreen(
                                 onClick = { showSoundscapePicker = !showSoundscapePicker },
                                 modifier = Modifier
                                     .weight(1f)
+                                    .heightIn(min = 48.dp)
                                     .testTag("soundscape_toggle_button"),
                                 shape = MaterialTheme.shapes.medium,
                                 color = if (isSoundPlaying) {
@@ -731,9 +755,9 @@ fun FocusScreen(
                                         imageVector = if (isSoundPlaying) {
                                             Icons.Filled.GraphicEq
                                         } else {
-                                            Icons.Outlined.VolumeOff
+                                            Icons.AutoMirrored.Outlined.VolumeOff
                                         },
-                                        contentDescription = stringResource(R.string.cd_brown_noise_toggle),
+                                        contentDescription = null,
                                         tint = if (isSoundPlaying) {
                                             MaterialTheme.colorScheme.primary
                                         } else {
@@ -769,6 +793,7 @@ fun FocusScreen(
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)),
                                 modifier = Modifier
                                     .weight(1f)
+                                    .heightIn(min = 48.dp)
                                     .testTag("refocus_drift_button")
                             ) {
                                 Row(
@@ -797,12 +822,12 @@ fun FocusScreen(
                         // Inline Soundscape Selector (Off / Brown / Pink / Rain)
                         AnimatedVisibility(
                             visible = showSoundscapePicker,
-                            enter = expandVertically() + fadeIn(),
-                            exit = shrinkVertically() + fadeOut()
+                            enter = if (reducedMotion) fadeIn(tween(1)) else expandVertically() + fadeIn(),
+                            exit = if (reducedMotion) fadeOut(tween(1)) else shrinkVertically() + fadeOut()
                         ) {
                             FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 SoundscapeType.entries.forEach { sound ->
@@ -831,7 +856,7 @@ fun FocusScreen(
                 }
 
                 // Primary Dopamine Action: Done! Next tiny step
-                val isLastStep = session.completedCount == session.totalSteps - 1
+                val isLastStep = !currentStep.isCompleted && session.incompleteCount == 1
                 Button(
                     onClick = {
                         if (gentleHaptics) {
@@ -913,7 +938,9 @@ fun FocusScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            val remainingAfterCurrent = session.steps.count { !it.isCompleted } - 1
+                            val remainingAfterCurrent = session.steps.withIndex().count { (i, s) ->
+                                !s.isCompleted && i != session.currentStepIndex
+                            }
                             Text(
                                 text = if (remainingAfterCurrent > 0) {
                                     stringResource(R.string.focus_up_next_format, remainingAfterCurrent)
@@ -933,8 +960,8 @@ fun FocusScreen(
 
                         AnimatedVisibility(
                             visible = showUpNextDrawer,
-                            enter = expandVertically() + fadeIn(),
-                            exit = shrinkVertically() + fadeOut()
+                            enter = if (reducedMotion) fadeIn(tween(1)) else expandVertically() + fadeIn(),
+                            exit = if (reducedMotion) fadeOut(tween(1)) else shrinkVertically() + fadeOut()
                         ) {
                             Column(
                                 modifier = Modifier
@@ -1187,14 +1214,15 @@ fun FocusScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EditMicroStepDialog(
     step: MicroStep,
     onDismiss: () -> Unit,
     onSave: (String, Int) -> Unit
 ) {
-    var draftText by remember(step.id) { mutableStateOf(step.instruction) }
-    var draftSeconds by remember(step.id) { mutableStateOf(step.estimatedSeconds) }
+    var draftText by rememberSaveable(step.id) { mutableStateOf(step.instruction) }
+    var draftSeconds by rememberSaveable(step.id) { mutableIntStateOf(step.estimatedSeconds) }
     val durationOptions = listOf(30, 60, 90, 120, 180, 300)
 
     AlertDialog(
@@ -1222,29 +1250,16 @@ private fun EditMicroStepDialog(
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        durationOptions.take(3).forEach { secs ->
+                        durationOptions.forEach { secs ->
                             FilterChip(
                                 selected = draftSeconds == secs,
                                 onClick = { draftSeconds = secs },
-                                label = { Text(formatTimerShort(secs)) },
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        durationOptions.drop(3).forEach { secs ->
-                            FilterChip(
-                                selected = draftSeconds == secs,
-                                onClick = { draftSeconds = secs },
-                                label = { Text(formatTimerShort(secs)) },
-                                modifier = Modifier.weight(1f)
+                                label = { Text(formatTimerShort(secs)) }
                             )
                         }
                     }
@@ -1410,12 +1425,17 @@ private fun GentleTimerRing(
     }
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val inFinalMinute = isRunning && totalSeconds > 90 && remainingSeconds in 1..60
-    val activeColor = when {
+    val targetActiveColor = when {
         isFinished -> MaterialTheme.colorScheme.tertiary
         inFinalMinute -> MaterialTheme.colorScheme.tertiary
         isRunning -> MaterialTheme.colorScheme.primary
         else -> MaterialTheme.colorScheme.secondary
     }
+    val activeColor by animateColorAsState(
+        targetValue = targetActiveColor,
+        animationSpec = if (reducedMotionEnabled) snap() else tween(durationMillis = 420),
+        label = "timer_active_color"
+    )
 
     Box(
         modifier = Modifier.size(164.dp),
@@ -1479,6 +1499,7 @@ private fun CelebrationScreen(
     reducedMotionEnabled: Boolean,
     onSelectMood: (String) -> Unit,
     onSaveAsPack: () -> Unit,
+    onShareWinCard: () -> Unit,
     onShareMessage: (String) -> Unit,
     onBackHome: () -> Unit,
     onViewJar: () -> Unit
@@ -1603,14 +1624,18 @@ private fun CelebrationScreen(
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
                                 )
                                 Text(
-                                    text = "Pebbles",
+                                    text = if (summary.completedSteps == 1) "Pebble" else "Pebbles",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
                                 )
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
-                                    text = "${(summary.focusedSeconds / 60).coerceAtLeast(1)}m",
+                                    text = if (summary.focusedSeconds >= 60) {
+                                        "${summary.focusedSeconds / 60}m"
+                                    } else {
+                                        "<1m"
+                                    },
                                     style = MaterialTheme.typography.headlineSmall,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
                                 )
@@ -1742,7 +1767,9 @@ private fun CelebrationScreen(
                                     payload = summary.toWinCardPayload(),
                                     colors = cardColors
                                 )
-                                if (res.isFailure) {
+                                if (res.isSuccess) {
+                                    onShareWinCard()
+                                } else {
                                     onShareMessage("Couldn't create the share card right now — try again in a moment.")
                                 }
                             }
@@ -1755,7 +1782,7 @@ private fun CelebrationScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Share,
-                            contentDescription = stringResource(R.string.cd_share_win_card),
+                            contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -1838,7 +1865,7 @@ private fun ParkDistractionDialog(
     onDismiss: () -> Unit,
     onPark: (String) -> Unit
 ) {
-    var draft by remember { mutableStateOf("") }
+    var draft by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

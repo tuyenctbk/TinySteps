@@ -1,5 +1,10 @@
 package com.example.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -37,12 +43,14 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -55,6 +63,7 @@ import com.example.data.UserSettings
 @Composable
 fun SensorySetupSheet(
     settings: UserSettings,
+    reducedMotionEnabled: Boolean = settings.reducedMotionEnabled,
     onSelectCoachTone: (CoachTone) -> Unit,
     onSelectDefaultSoundscape: (SoundscapeType) -> Unit,
     onToggleCalmLargeText: (Boolean) -> Unit,
@@ -65,7 +74,7 @@ fun SensorySetupSheet(
     onFinish: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var stepIndex by remember { mutableIntStateOf(0) }
+    var stepIndex by rememberSaveable { mutableIntStateOf(0) }
 
     ModalBottomSheet(
         onDismissRequest = onSkip,
@@ -131,144 +140,171 @@ fun SensorySetupSheet(
                 )
             }
 
-            when (stepIndex) {
-                0 -> {
-                    // Step 1: Coach Voice
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(
-                            text = "1. Pick how TinySteps talks to you",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                            CoachTone.entries.forEachIndexed { index, tone ->
-                                SegmentedButton(
-                                    shape = SegmentedButtonDefaults.itemShape(
-                                        index = index,
-                                        count = CoachTone.entries.size
-                                    ),
-                                    onClick = { onSelectCoachTone(tone) },
-                                    selected = settings.coachTone == tone,
-                                    label = {
-                                        Text(
-                                            text = tone.label,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    },
-                                    modifier = Modifier.testTag("setup_tone_${tone.name.lowercase()}")
-                                )
-                            }
-                        }
-                        Surface(
-                            shape = MaterialTheme.shapes.large,
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(
-                                    text = settings.coachTone.subtitle,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = "\"${settings.coachTone.celebrationCopy(isFull = false, pct = 50, completed = 2, total = 4)}\"",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
+            AnimatedContent(
+                targetState = stepIndex,
+                transitionSpec = {
+                    if (reducedMotionEnabled) {
+                        fadeIn(tween(1)) togetherWith fadeOut(tween(1))
+                    } else {
+                        fadeIn(tween(220)) togetherWith fadeOut(tween(160))
                     }
-                }
-
-                1 -> {
-                    // Step 2: Sensory Comfort (Soundscape, Calm Large Text, Reduced Motion)
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Text(
-                            text = "2. Set your sensory comfort",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                },
+                label = "sensory_setup_step_anim"
+            ) { currentStepIndex ->
+                when (currentStepIndex) {
+                    0 -> {
+                        // Step 1: Coach Voice
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(
-                                text = "Default Focus Soundscape",
-                                style = MaterialTheme.typography.titleSmall
+                                text = "1. Pick how TinySteps talks to you",
+                                style = MaterialTheme.typography.titleMedium
                             )
                             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                                SoundscapeType.entries.forEachIndexed { index, sound ->
+                                CoachTone.entries.forEachIndexed { index, tone ->
                                     SegmentedButton(
                                         shape = SegmentedButtonDefaults.itemShape(
                                             index = index,
-                                            count = SoundscapeType.entries.size
+                                            count = CoachTone.entries.size
                                         ),
-                                        onClick = { onSelectDefaultSoundscape(sound) },
-                                        selected = settings.defaultSoundscape == sound,
+                                        onClick = { onSelectCoachTone(tone) },
+                                        selected = settings.coachTone == tone,
                                         label = {
                                             Text(
-                                                text = sound.label,
+                                                text = tone.label,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis
                                             )
                                         },
-                                        modifier = Modifier.testTag("setup_sound_${sound.name.lowercase()}")
+                                        modifier = Modifier.testTag("setup_tone_${tone.name.lowercase()}")
+                                    )
+                                }
+                            }
+                            Surface(
+                                shape = MaterialTheme.shapes.large,
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(
+                                        text = settings.coachTone.subtitle,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(
+                                        text = "\"${settings.coachTone.celebrationCopy(isFull = false, pct = 50, completed = 2, total = 4)}\"",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             }
                         }
+                    }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                    1 -> {
+                        // Step 2: Sensory Comfort (Soundscape, Calm Large Text, Reduced Motion)
+                        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            Text(
+                                text = "2. Set your sensory comfort",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(
-                                    text = stringResource(R.string.settings_calm_large_text_title),
+                                    text = "Default Focus Soundscape",
                                     style = MaterialTheme.typography.titleSmall
                                 )
-                                Text(
-                                    text = "Bigger, airier text for tired or overwhelmed eyes.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                                    SoundscapeType.entries.forEachIndexed { index, sound ->
+                                        SegmentedButton(
+                                            shape = SegmentedButtonDefaults.itemShape(
+                                                index = index,
+                                                count = SoundscapeType.entries.size
+                                            ),
+                                            onClick = { onSelectDefaultSoundscape(sound) },
+                                            selected = settings.defaultSoundscape == sound,
+                                            label = {
+                                                Text(
+                                                    text = sound.label,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            },
+                                            modifier = Modifier.testTag("setup_sound_${sound.name.lowercase()}")
+                                        )
+                                    }
+                                }
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Switch(
-                                checked = settings.calmLargeTextEnabled,
-                                onCheckedChange = onToggleCalmLargeText,
-                                modifier = Modifier.testTag("setup_large_text_switch")
-                            )
-                        }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.settings_reduced_motion_title),
-                                    style = MaterialTheme.typography.titleSmall
-                                )
-                                Text(
-                                    text = "Steady surfaces without floating bursts or pulses.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(MaterialTheme.shapes.small)
+                                    .toggleable(
+                                        value = settings.calmLargeTextEnabled,
+                                        role = Role.Switch,
+                                        onValueChange = onToggleCalmLargeText
+                                    )
+                                    .padding(vertical = 4.dp)
+                                    .testTag("setup_large_text_switch"),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.settings_calm_large_text_title),
+                                        style = MaterialTheme.typography.titleSmall
+                                    )
+                                    Text(
+                                        text = "Bigger, airier text for tired or overwhelmed eyes.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Switch(
+                                    checked = settings.calmLargeTextEnabled,
+                                    onCheckedChange = null
                                 )
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Switch(
-                                checked = settings.reducedMotionEnabled,
-                                onCheckedChange = onToggleReducedMotion,
-                                modifier = Modifier.testTag("setup_reduced_motion_switch")
-                            )
+
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(MaterialTheme.shapes.small)
+                                    .toggleable(
+                                        value = settings.reducedMotionEnabled,
+                                        role = Role.Switch,
+                                        onValueChange = onToggleReducedMotion
+                                    )
+                                    .padding(vertical = 4.dp)
+                                    .testTag("setup_reduced_motion_switch"),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.settings_reduced_motion_title),
+                                        style = MaterialTheme.typography.titleSmall
+                                    )
+                                    Text(
+                                        text = "Steady surfaces without floating bursts or pulses.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Switch(
+                                    checked = settings.reducedMotionEnabled,
+                                    onCheckedChange = null
+                                )
+                            }
                         }
                     }
-                }
 
-                else -> {
+                    else -> {
                     // Step 3: Default Sprint Timer & Quiet Body Double Buddy
                     val timerOptions = listOf(1, 2, 3, 5)
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -331,6 +367,7 @@ fun SensorySetupSheet(
                         }
                     }
                 }
+            }
             }
 
             // Bottom Navigation Row

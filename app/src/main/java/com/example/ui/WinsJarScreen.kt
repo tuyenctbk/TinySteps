@@ -38,6 +38,9 @@ import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -51,8 +54,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +68,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -98,15 +105,23 @@ fun WinsJarScreen(
     onSearchQueryChange: (String) -> Unit,
     onSelectMoodFilter: (String?) -> Unit,
     onClearFilters: () -> Unit,
+    onShareWinCard: () -> Unit = {},
     onShareMessage: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val cardColors = MaterialTheme.colorScheme.toWinCardColors()
+    val isDarkSurface = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    var pendingDeleteWin by remember { mutableStateOf<WinRecordEntity?>(null) }
     val totalSteps = remember(uiState.wins) { uiState.wins.sumOf { it.completedSteps } }
-    val totalMinutes = remember(uiState.wins, totalSteps) {
-        (uiState.wins.sumOf { it.focusedSeconds } / 60).coerceAtLeast(if (totalSteps > 0) totalSteps else 0)
+    val totalFocusLabel = remember(uiState.wins, totalSteps) {
+        val totalFocusedSeconds = uiState.wins.sumOf { it.focusedSeconds }
+        when {
+            totalFocusedSeconds >= 60 -> "${totalFocusedSeconds / 60}m"
+            totalFocusedSeconds > 0 || totalSteps > 0 -> "<1m"
+            else -> "0m"
+        }
     }
     val winsInsight = remember(uiState.wins) { uiState.winsInsight }
     val shownWins = remember(uiState.wins, uiState.winsSearchQuery, uiState.selectedWinsMoodFilter) {
@@ -170,8 +185,13 @@ fun WinsJarScreen(
                                     .background(
                                         Brush.verticalGradient(
                                             listOf(
-                                                Color.Transparent,
-                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.90f)
+                                                if (isDarkSurface) {
+                                                    MaterialTheme.colorScheme.surface.copy(alpha = 0.44f)
+                                                } else {
+                                                    Color.Transparent
+                                                },
+                                                MaterialTheme.colorScheme.surface.copy(alpha = if (isDarkSurface) 0.72f else 0.56f),
+                                                MaterialTheme.colorScheme.surface.copy(alpha = if (isDarkSurface) 0.96f else 0.95f)
                                             )
                                         )
                                     )
@@ -186,7 +206,11 @@ fun WinsJarScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "$totalSteps Tiny Wins Banked",
+                                        text = if (totalSteps == 1) {
+                                            "1 Tiny Win Banked"
+                                        } else {
+                                            "$totalSteps Tiny Wins Banked"
+                                        },
                                         style = MaterialTheme.typography.headlineSmall,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -209,16 +233,16 @@ fun WinsJarScreen(
                         ) {
                             StatPill(
                                 value = "${uiState.wins.size}",
-                                label = "Sessions",
+                                label = if (uiState.wins.size == 1) "Session" else "Sessions",
                                 modifier = Modifier.weight(1f)
                             )
                             StatPill(
                                 value = "$totalSteps",
-                                label = "Pebbles",
+                                label = if (totalSteps == 1) "Pebble" else "Pebbles",
                                 modifier = Modifier.weight(1f)
                             )
                             StatPill(
-                                value = "${totalMinutes}m",
+                                value = totalFocusLabel,
                                 label = "Calm Focus",
                                 modifier = Modifier.weight(1f)
                             )
@@ -399,12 +423,14 @@ fun WinsJarScreen(
                                                     payload = win.toWinCardPayload(),
                                                     colors = cardColors
                                                 )
-                                                if (res.isFailure) {
+                                                if (res.isSuccess) {
+                                                    onShareWinCard()
+                                                } else {
                                                     onShareMessage("Couldn't create the share card right now — try again in a moment.")
                                                 }
                                             }
                                         },
-                                        onDelete = { onDeleteWin(win.id) }
+                                        onDelete = { pendingDeleteWin = win }
                                     )
                                 }
                             }
@@ -418,6 +444,35 @@ fun WinsJarScreen(
 
             item { Spacer(modifier = Modifier.height(16.dp)) }
         }
+    }
+
+    pendingDeleteWin?.let { winToDelete ->
+        AlertDialog(
+            onDismissRequest = { pendingDeleteWin = null },
+            title = { Text("Remove this banked win?") },
+            text = {
+                Text("\"${winToDelete.taskTitle}\" will be removed from your Wins Jar.")
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        onDeleteWin(winToDelete.id)
+                        pendingDeleteWin = null
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) {
+                    Text("Remove")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeleteWin = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
     }
 }
 
@@ -609,7 +664,7 @@ private fun WinsRhythmInsightCard(
                 Surface(
                     modifier = Modifier.weight(1f),
                     shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
@@ -618,19 +673,23 @@ private fun WinsRhythmInsightCard(
                         Text(
                             text = "Sweetest Flow",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                         )
                         Text(
                             text = insight.bestTimeWindow,
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "${insight.bestTimePebbles} pebbles",
+                            text = if (insight.bestTimePebbles == 1) {
+                                "1 pebble"
+                            } else {
+                                "${insight.bestTimePebbles} pebbles"
+                            },
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
                 }
@@ -638,7 +697,7 @@ private fun WinsRhythmInsightCard(
                 Surface(
                     modifier = Modifier.weight(1f),
                     shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f)
+                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f)
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
@@ -647,19 +706,23 @@ private fun WinsRhythmInsightCard(
                         Text(
                             text = "Strongest Mode",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f)
                         )
                         Text(
                             text = "${insight.strongestEnergyLabel} energy",
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "${insight.strongestEnergyPebbles} pebbles",
+                            text = if (insight.strongestEnergyPebbles == 1) {
+                                "1 pebble"
+                            } else {
+                                "${insight.strongestEnergyPebbles} pebbles"
+                            },
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.tertiary
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
                         )
                     }
                 }
@@ -778,12 +841,14 @@ private fun LivePebbleJarBadge(pebbleCount: Int) {
     Canvas(modifier = Modifier.size(60.dp)) {
         val w = size.width
         val h = size.height
+        val neckRadius = 3.dp.toPx()
+        val bodyRadius = 8.dp.toPx()
         // Jar neck
         drawRoundRect(
             color = outlineColor.copy(alpha = 0.25f),
             topLeft = Offset(w * 0.30f, h * 0.08f),
             size = Size(w * 0.40f, h * 0.14f),
-            cornerRadius = CornerRadius(6f, 6f)
+            cornerRadius = CornerRadius(neckRadius, neckRadius)
         )
         // Jar body
         val bodyTop = h * 0.22f
@@ -792,7 +857,7 @@ private fun LivePebbleJarBadge(pebbleCount: Int) {
             color = outlineColor.copy(alpha = 0.10f),
             topLeft = Offset(w * 0.14f, bodyTop),
             size = Size(w * 0.72f, bodyHeight),
-            cornerRadius = CornerRadius(18f, 18f)
+            cornerRadius = CornerRadius(bodyRadius, bodyRadius)
         )
         // Draw pebbles stacked softly inside the jar (up to 18 visible)
         val shown = pebbleCount.coerceAtMost(18)
@@ -812,7 +877,7 @@ private fun LivePebbleJarBadge(pebbleCount: Int) {
             color = outlineColor.copy(alpha = 0.55f),
             topLeft = Offset(w * 0.14f, bodyTop),
             size = Size(w * 0.72f, bodyHeight),
-            cornerRadius = CornerRadius(18f, 18f),
+            cornerRadius = CornerRadius(bodyRadius, bodyRadius),
             style = Stroke(width = 2.dp.toPx())
         )
     }

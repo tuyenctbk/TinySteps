@@ -234,6 +234,14 @@ class PreferencesStore(private val context: Context) {
             val sameDay = prefs[KEY_QUOTA_DATE] == todayKey
             val current = if (sameDay) prefs[KEY_QUOTA_CASCADE_COUNT] ?: 0 else 0
             prefs[KEY_QUOTA_DATE] = todayKey
+            if (!sameDay) {
+                prefs[KEY_QUOTA_USED] = 0
+                prefs[KEY_QUOTA_BONUS_GRACE] = 0
+                prefs[KEY_QUOTA_GRACE_CLAIMED] = false
+                prefs[KEY_QUOTA_TEXT_SPLITS] = 0
+                prefs[KEY_QUOTA_PHOTO_SPLITS] = 0
+                prefs[KEY_QUOTA_VOICE_SORTS] = 0
+            }
             prefs[KEY_QUOTA_CASCADE_COUNT] = current + 1
         }
     }
@@ -366,6 +374,9 @@ class PreferencesStore(private val context: Context) {
     suspend fun markActiveNow() {
         context.tinyStepsPrefs.edit { prefs ->
             if ((prefs[KEY_LAST_ACTIVE] ?: 0L) == 0L) {
+                if (prefs[KEY_SENSORY_SETUP_DONE] == null) {
+                    prefs[KEY_SENSORY_SETUP_DONE] = false
+                }
                 prefs[KEY_LAST_ACTIVE] = System.currentTimeMillis()
             }
         }

@@ -1,19 +1,63 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+# Built application files & Android artifacts
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+
+# Files for the ART/Dalvik VM & Java bytecode
+*.class
+*.hprof
+
+# Generated files & build outputs
+bin/
+gen/
+out/
+release/
+build/
 /build
 /captures
 .externalNativeBuild
 .cxx
+.navigation/
+output.json
+proguard/
+
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+*.uptodate
+*.lock
+
+# Local configuration & secrets
 local.properties
+keystore.properties
 .env
-debug.keystore
+.env.*
+!.env.example
+
+# Signing keys & certificates (never commit)
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem
+*.cer
+*.crt
+
+# IntelliJ / Android Studio IDE files
+*.iml
+.idea/
+!/.idea/codeStyles/
+!/.idea/runConfigurations/
+
+# OS, editor & temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+*.log
 .android-preview/

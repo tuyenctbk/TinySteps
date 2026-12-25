@@ -3,8 +3,10 @@ package com.example.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -29,11 +31,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LocalCafe
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Park
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material3.AlertDialog
@@ -50,11 +52,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
@@ -81,11 +84,9 @@ fun BodyDoubleCompanionStrip(
     onSelectBuddy: (BodyDoubleBuddy) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showBuddyPicker by remember { mutableStateOf(false) }
+    var showBuddyPicker by rememberSaveable { mutableStateOf(false) }
 
-    val effectiveScale = if (reducedMotionEnabled || selectedBuddy == BodyDoubleBuddy.OFF) {
-        0.92f
-    } else {
+    val effectiveScale = if (isTimerRunning && !reducedMotionEnabled && selectedBuddy != BodyDoubleBuddy.OFF) {
         val pulseTransition = rememberInfiniteTransition(label = "buddy_breath")
         val breathScale by pulseTransition.animateFloat(
             initialValue = 0.86f,
@@ -97,6 +98,8 @@ fun BodyDoubleCompanionStrip(
             label = "buddy_halo_scale"
         )
         breathScale
+    } else {
+        0.92f
     }
 
     val primaryColor = MaterialTheme.colorScheme.primary
@@ -110,9 +113,22 @@ fun BodyDoubleCompanionStrip(
         BodyDoubleBuddy.PIP -> tertiaryColor
     }
 
+    val badgeContainerColor = when (selectedBuddy) {
+        BodyDoubleBuddy.MILO -> MaterialTheme.colorScheme.primaryContainer
+        BodyDoubleBuddy.SAGE -> MaterialTheme.colorScheme.secondaryContainer
+        BodyDoubleBuddy.PIP -> MaterialTheme.colorScheme.tertiaryContainer
+        BodyDoubleBuddy.OFF -> MaterialTheme.colorScheme.surfaceContainerHigh
+    }
+    val badgeContentColor = when (selectedBuddy) {
+        BodyDoubleBuddy.MILO -> MaterialTheme.colorScheme.onPrimaryContainer
+        BodyDoubleBuddy.SAGE -> MaterialTheme.colorScheme.onSecondaryContainer
+        BodyDoubleBuddy.PIP -> MaterialTheme.colorScheme.onTertiaryContainer
+        BodyDoubleBuddy.OFF -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
     val buddyIcon = when (selectedBuddy) {
         BodyDoubleBuddy.OFF -> Icons.Filled.SelfImprovement
-        BodyDoubleBuddy.MILO -> Icons.Filled.MenuBook
+        BodyDoubleBuddy.MILO -> Icons.AutoMirrored.Filled.MenuBook
         BodyDoubleBuddy.SAGE -> Icons.Filled.LocalCafe
         BodyDoubleBuddy.PIP -> Icons.Filled.Park
     }
@@ -199,12 +215,12 @@ fun BodyDoubleCompanionStrip(
                             if (selectedBuddy != BodyDoubleBuddy.OFF && isTimerRunning) {
                                 Surface(
                                     shape = RoundedCornerShape(100.dp),
-                                    color = buddyColor.copy(alpha = 0.16f)
+                                    color = badgeContainerColor
                                 ) {
                                     Text(
                                         text = "With you",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = buddyColor,
+                                        color = badgeContentColor,
                                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                     )
                                 }
@@ -230,8 +246,8 @@ fun BodyDoubleCompanionStrip(
 
             AnimatedVisibility(
                 visible = showBuddyPicker,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut()
+                enter = if (reducedMotionEnabled) fadeIn(tween(1)) else expandVertically() + fadeIn(),
+                exit = if (reducedMotionEnabled) fadeOut(tween(1)) else shrinkVertically() + fadeOut()
             ) {
                 FlowRow(
                     modifier = Modifier
@@ -276,7 +292,7 @@ fun GentleRefocusDialog(
     onDismiss: () -> Unit,
     onResumeStep: () -> Unit
 ) {
-    var secondsLeft by remember { mutableIntStateOf(10) }
+    var secondsLeft by rememberSaveable { mutableIntStateOf(10) }
 
     LaunchedEffect(Unit) {
         while (secondsLeft > 0) {
@@ -291,7 +307,22 @@ fun GentleRefocusDialog(
         else -> "Grounded. Ready whenever you are."
     }
 
-    val progress = (10 - secondsLeft) / 10f
+    val targetProgress = (10 - secondsLeft) / 10f
+    val animatedProgress by animateFloatAsState(
+        targetValue = targetProgress,
+        animationSpec = if (reducedMotionEnabled) snap() else tween(durationMillis = 850),
+        label = "refocus_ring_progress"
+    )
+    val targetBreathScale = when {
+        reducedMotionEnabled -> 0.72f
+        secondsLeft > 6 -> 0.55f + (10 - secondsLeft) * 0.08f
+        else -> 0.87f - (6 - secondsLeft) * 0.045f
+    }.coerceIn(0.48f, 0.90f)
+    val animatedBreathScale by animateFloatAsState(
+        targetValue = targetBreathScale,
+        animationSpec = if (reducedMotionEnabled) snap() else tween(durationMillis = 900),
+        label = "refocus_breath_scale"
+    )
     val ringColor = MaterialTheme.colorScheme.primary
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
 
@@ -332,18 +363,13 @@ fun GentleRefocusDialog(
                 ) {
                     Canvas(modifier = Modifier.size(116.dp)) {
                         val strokePx = 8.dp.toPx()
+                        val inset = strokePx / 2f
                         val radius = (size.minDimension - strokePx) / 2f
                         val center = Offset(size.width / 2f, size.height / 2f)
-                        val breathScale = if (reducedMotionEnabled) {
-                            0.72f
-                        } else if (secondsLeft > 6) {
-                            0.55f + (10 - secondsLeft) * 0.08f
-                        } else {
-                            0.87f - (6 - secondsLeft) * 0.045f
-                        }
+                        val arcSize = Size(size.width - strokePx, size.height - strokePx)
                         drawCircle(
                             color = ringColor.copy(alpha = 0.14f),
-                            radius = radius * breathScale.coerceIn(0.45f, 0.92f),
+                            radius = radius * animatedBreathScale,
                             center = center
                         )
                         drawCircle(
@@ -355,8 +381,10 @@ fun GentleRefocusDialog(
                         drawArc(
                             color = ringColor,
                             startAngle = -90f,
-                            sweepAngle = 360f * progress,
+                            sweepAngle = 360f * animatedProgress,
                             useCenter = false,
+                            topLeft = Offset(inset, inset),
+                            size = arcSize,
                             style = Stroke(width = strokePx, cap = StrokeCap.Round)
                         )
                     }

@@ -5,6 +5,7 @@ import android.app.TimePickerDialog
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
@@ -30,9 +31,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bolt
@@ -45,7 +48,6 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.OfflineBolt
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Spa
@@ -73,12 +75,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -222,7 +227,7 @@ fun QuotaOptionsBottomSheet(
 
             // Recovery Suggestion 4: Chore Packs Library
             QuotaOptionRow(
-                icon = Icons.Filled.LibraryBooks,
+                icon = Icons.AutoMirrored.Filled.LibraryBooks,
                 title = "Browse 18 Chore Packs",
                 subtitle = "Ready-made step lists for dishes, showers, emails, laundry, and more.",
                 badge = "Instant",
@@ -243,58 +248,22 @@ fun QuotaOptionsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
             // Eco Lite Mode Toggle (Tier 2 high-efficiency routing)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Eco Lite Mode",
-                        style = MaterialTheme.typography.titleSmall
-                    )
-                    Text(
-                        text = "Use the lighter, faster model tier to stretch your free daily allowance further.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Switch(
-                    checked = quota.ecoLiteMode,
-                    onCheckedChange = onToggleEcoLiteMode,
-                    modifier = Modifier.testTag("eco_lite_switch")
-                )
-            }
+            SettingsToggleRow(
+                title = "Eco Lite Mode",
+                subtitle = "Use the lighter, faster model tier to stretch your free daily allowance further.",
+                checked = quota.ecoLiteMode,
+                onCheckedChange = onToggleEcoLiteMode,
+                testTag = "eco_lite_switch"
+            )
 
             // Prefer Instant Local Splits toggle (Tier 3 always-local)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Prefer Instant Local Splits",
-                        style = MaterialTheme.typography.titleSmall
-                    )
-                    Text(
-                        text = "Keep your daily Smart Splits saved until you want a custom breakdown.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Switch(
-                    checked = quota.preferOfflineFirst,
-                    onCheckedChange = onToggleOfflineFirst,
-                    modifier = Modifier.testTag("offline_first_switch")
-                )
-            }
+            SettingsToggleRow(
+                title = "Prefer Instant Local Splits",
+                subtitle = "Keep your daily Smart Splits saved until you want a custom breakdown.",
+                checked = quota.preferOfflineFirst,
+                onCheckedChange = onToggleOfflineFirst,
+                testTag = "offline_first_switch"
+            )
 
             Spacer(modifier = Modifier.height(12.dp))
         }
@@ -384,8 +353,8 @@ fun ManualChopBottomSheet(
     onStartManualPlan: (String, List<String>) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var title by remember(initialTitle) { mutableStateOf(initialTitle) }
-    var stepsText by remember { mutableStateOf("") }
+    var title by rememberSaveable(initialTitle) { mutableStateOf(initialTitle) }
+    var stepsText by rememberSaveable { mutableStateOf("") }
 
     val quickChips = listOf(
         "Stand up and take one slow breath",
@@ -518,18 +487,19 @@ fun SettingsBottomSheet(
     onExportBackup: (Uri) -> Unit,
     onImportBackup: (Uri) -> Unit,
     onOpenQuotaSheet: () -> Unit,
-    onClearLocalCache: () -> Unit
+    onClearLocalCache: () -> Unit,
+    onShowMessage: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var showMoreOptions by remember { mutableStateOf(false) }
+    var showMoreOptions by rememberSaveable { mutableStateOf(false) }
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
             onUpdateDailyReminder(true, settings.dailyReminderHour, settings.dailyReminderMinute)
         } else {
-            onUpdateDailyReminder(false, settings.dailyReminderHour, settings.dailyReminderMinute)
+            onShowMessage("Notifications are off for TinySteps — you can enable them in Android Settings anytime.")
         }
     }
     val openReminderTimePicker: () -> Unit = {
@@ -540,7 +510,7 @@ fun SettingsBottomSheet(
             },
             settings.dailyReminderHour,
             settings.dailyReminderMinute,
-            false
+            DateFormat.is24HourFormat(context)
         ).show()
     }
     val exportBackupLauncher = rememberLauncherForActivityResult(
@@ -801,7 +771,13 @@ fun SettingsBottomSheet(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Quiet time: ${DailyCheckInScheduler.formatTime(settings.dailyReminderHour, settings.dailyReminderMinute)}"
+                                text = "Quiet time: ${
+                                    DailyCheckInScheduler.formatTimeForContext(
+                                        context,
+                                        settings.dailyReminderHour,
+                                        settings.dailyReminderMinute
+                                    )
+                                }"
                             )
                         }
                     }
@@ -926,7 +902,13 @@ fun SettingsBottomSheet(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             OutlinedButton(
-                                onClick = { exportBackupLauncher.launch("tinysteps-backup.json") },
+                                onClick = {
+                                    runCatching {
+                                        exportBackupLauncher.launch("tinysteps-backup.json")
+                                    }.onFailure {
+                                        onShowMessage("No file picker is available to save a backup on this device.")
+                                    }
+                                },
                                 shape = MaterialTheme.shapes.medium,
                                 modifier = Modifier
                                     .weight(1f)
@@ -947,9 +929,13 @@ fun SettingsBottomSheet(
                             }
                             OutlinedButton(
                                 onClick = {
-                                    importBackupLauncher.launch(
-                                        arrayOf("application/json", "text/plain", "*/*")
-                                    )
+                                    runCatching {
+                                        importBackupLauncher.launch(
+                                            arrayOf("application/json", "text/plain", "*/*")
+                                        )
+                                    }.onFailure {
+                                        onShowMessage("No file picker is available to restore a backup on this device.")
+                                    }
                                 },
                                 shape = MaterialTheme.shapes.medium,
                                 modifier = Modifier
@@ -991,7 +977,7 @@ fun SettingsBottomSheet(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Smart Splits (${settings.quotaStatus.remaining}/${settings.quotaStatus.dailyLimit})",
+                                text = "Smart Splits (${settings.quotaStatus.remaining}/${settings.quotaStatus.effectiveLimit})",
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -1028,7 +1014,16 @@ private fun SettingsToggleRow(
     testTag: String
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            )
+            .padding(vertical = 4.dp)
+            .testTag(testTag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -1043,8 +1038,7 @@ private fun SettingsToggleRow(
         Spacer(modifier = Modifier.width(12.dp))
         Switch(
             checked = checked,
-            onCheckedChange = onCheckedChange,
-            modifier = Modifier.testTag(testTag)
+            onCheckedChange = null
         )
     }
 }
@@ -1057,8 +1051,8 @@ fun EditCustomPackBottomSheet(
     onSave: (Long, String, List<MicroStep>) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var title by remember(pack.id) { mutableStateOf(pack.title) }
-    val editableSteps = remember(pack.id) {
+    var title by remember(pack.id, pack.createdAtMillis) { mutableStateOf(pack.title) }
+    val editableSteps = remember(pack.id, pack.createdAtMillis) {
         mutableStateListOf<MicroStep>().apply { addAll(pack.steps) }
     }
     val durationPresets = listOf(30, 60, 90, 120, 180, 300)

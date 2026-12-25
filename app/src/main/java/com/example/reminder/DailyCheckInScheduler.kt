@@ -95,7 +95,17 @@ object DailyCheckInScheduler {
             safeHour > 12 -> safeHour - 12
             else -> safeHour
         }
-        return String.format(Locale.getDefault(), "%d:%02d %s", displayHour, safeMinute, amPm)
+        return String.format(Locale.US, "%d:%02d %s", displayHour, safeMinute, amPm)
+    }
+
+    fun formatTimeForContext(context: Context, hour: Int, minute: Int): String {
+        val safeHour = hour.coerceIn(0, 23)
+        val safeMinute = minute.coerceIn(0, 59)
+        return if (android.text.format.DateFormat.is24HourFormat(context)) {
+            String.format(Locale.getDefault(), "%02d:%02d", safeHour, safeMinute)
+        } else {
+            formatTime(safeHour, safeMinute)
+        }
     }
 
     fun showGentleNotification(context: Context) {

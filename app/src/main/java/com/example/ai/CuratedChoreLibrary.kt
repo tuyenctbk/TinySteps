@@ -297,11 +297,12 @@ object CuratedChoreLibrary {
     )
 
     fun findBestMatch(rawInput: String, energyLevel: EnergyLevel): Pair<ChorePack, List<MicroStep>>? {
-        val normalized = rawInput.lowercase(Locale.US).replace(Regex("[^a-z0-9\\s]"), " ").trim()
+        val normalized = rawInput.lowercase(Locale.US).replace(Regex("[^a-z0-9\\s]"), " ").replace(Regex("\\s+"), " ").trim()
         if (normalized.isBlank()) return null
 
-        val inputTokens = normalized.split(Regex("\\s+")).filter { it.length >= 2 }.toSet()
+        val inputTokens = normalized.split(" ").filter { it.length >= 2 }.toSet()
         if (inputTokens.isEmpty()) return null
+        val paddedInput = " $normalized "
 
         var bestPack: ChorePack? = null
         var bestScore = 0.0
@@ -310,19 +311,24 @@ object CuratedChoreLibrary {
         for (pack in allPacks) {
             var score = 0.0
             var matchCount = 0
-            val titleLower = pack.title.lowercase(Locale.US)
-            if (normalized == titleLower || (titleLower.contains(normalized) && normalized.length >= 5)) {
+            val titleLower = pack.title.lowercase(Locale.US).replace(Regex("[^a-z0-9\\s]"), " ").replace(Regex("\\s+"), " ").trim()
+            if (normalized == titleLower || (titleLower.contains(normalized) && normalized.length >= 5 && inputTokens.size >= 2)) {
                 score += 4.0
                 matchCount += 2
             }
             for (keyword in pack.keywords) {
+                val isPhrase = keyword.contains(" ")
                 when {
-                    normalized.contains(keyword) -> {
-                        score += if (keyword.contains(" ")) 2.5 else 1.8
+                    isPhrase && paddedInput.contains(" $keyword ") -> {
+                        score += 2.5
                         matchCount += 1
                     }
-                    inputTokens.any { token ->
-                        token == keyword || (token.length >= 4 && keyword.startsWith(token)) || (keyword.length >= 4 && token.startsWith(keyword))
+                    !isPhrase && keyword in inputTokens -> {
+                        score += 1.8
+                        matchCount += 1
+                    }
+                    !isPhrase && keyword.length >= 4 && inputTokens.any { token ->
+                        token.length >= 4 && (token.startsWith(keyword) || keyword.startsWith(token))
                     } -> {
                         score += 1.2
                         matchCount += 1

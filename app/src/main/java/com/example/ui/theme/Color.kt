@@ -14,11 +14,11 @@ val BotanicalSageDark = Color(0xFF1F4D43)
 val SoftEucalyptus = Color(0xFFD5ECE4)
 val OnSoftEucalyptus = Color(0xFF11382F)
 
-val TerracottaClay = Color(0xFFC46444)
+val TerracottaClay = Color(0xFFA84C30)
 val SoftPeachMist = Color(0xFFFBE1D6)
 val OnSoftPeach = Color(0xFF4A1D0E)
 
-val HoneyAmber = Color(0xFFD2921E)
+val HoneyAmber = Color(0xFF946109)
 val WarmButtercream = Color(0xFFFBF0D1)
 val OnButtercream = Color(0xFF442E05)
 

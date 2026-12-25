@@ -33,6 +33,11 @@ class LiveVoiceCapture(
             return
         }
         stop()
+        runCatching {
+            speechRecognizer?.cancel()
+            speechRecognizer?.destroy()
+        }
+        speechRecognizer = null
 
         val recognizer = runCatching {
             SpeechRecognizer.createSpeechRecognizer(context.applicationContext)
