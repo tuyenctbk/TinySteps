@@ -24,8 +24,8 @@ android {
     applicationId = "com.soloprono.tinysteps"
     minSdk = 24
     targetSdk = 37
-    versionCode = 3
-    versionName = "1.2"
+    versionCode = 4
+    versionName = "1.3"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -94,6 +94,7 @@ googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.W
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+    implementation(libs.android.billing.ktx)
     implementation(libs.play.review)
     implementation(libs.play.review.ktx)
     implementation(libs.play.app.update)
