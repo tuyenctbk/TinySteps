@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.review.InAppReviewAndShareManager
+
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +22,8 @@ import com.example.ui.TinyStepsApp
 import com.example.widget.TinyStepsWidgetProvider
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppReviewAndShareManager: InAppReviewAndShareManager
+
     private lateinit var inAppUpdateController: InAppUpdateController
 
     private val inAppUpdateLauncher = registerForActivityResult(
@@ -34,6 +38,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        inAppReviewAndShareManager = InAppReviewAndShareManager(this).also {
+            it.recordAppLaunch()
+        }
         inAppUpdateController = InAppUpdateController(this).also {
             it.attach(inAppUpdateLauncher)
         }
