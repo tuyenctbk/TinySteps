@@ -227,4 +227,16 @@
     <string name="suggestion_share_message">TinySteps helps break overwhelming tasks into calm 2-minute steps.</string>
     <string name="suggestion_later">Later</string>
     <string name="suggestion_dont_ask">Don\'t ask again</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Update Available</string>
+    <string name="in_app_update_available_desc">A newer version is ready on Google Play.</string>
+    <string name="in_app_update_btn_update">Update Now</string>
+    <string name="in_app_update_downloading">Downloading update…</string>
+    <string name="in_app_update_downloading_progress">Downloading update (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Update Ready to Install</string>
+    <string name="in_app_update_ready_desc">Restart the app to complete the update.</string>
+    <string name="in_app_update_btn_restart">Restart</string>
+    <string name="in_app_update_btn_dismiss">Dismiss</string>
+    <string name="in_app_update_installing">Installing update…</string>
 </resources>

@@ -195,4 +195,16 @@
     <string name="suggestion_share_message">TinySteps แบ่งงานหนักเป็นก้าวเล็กๆ 2 นาทีที่ทำได้สบายๆ</string>
     <string name="suggestion_later">ภายหลัง</string>
     <string name="suggestion_dont_ask">ไม่ต้องถามอีก</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">มีอัปเดตใหม่</string>
+    <string name="in_app_update_available_desc">เวอร์ชันใหม่พร้อมให้ดาวน์โหลดบน Google Play แล้ว</string>
+    <string name="in_app_update_btn_update">อัปเดตเลย</string>
+    <string name="in_app_update_downloading">กำลังดาวน์โหลดอัปเดต…</string>
+    <string name="in_app_update_downloading_progress">กำลังดาวน์โหลดอัปเดต (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">อัปเดตพร้อมติดตั้งแล้ว</string>
+    <string name="in_app_update_ready_desc">รีสตาร์ทแอปเพื่อติดตั้งการอัปเดตให้เสร็จสมบูรณ์</string>
+    <string name="in_app_update_btn_restart">รีสตาร์ท</string>
+    <string name="in_app_update_btn_dismiss">ปิด</string>
+    <string name="in_app_update_installing">กำลังติดตั้งอัปเดต…</string>
 </resources>

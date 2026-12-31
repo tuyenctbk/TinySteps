@@ -195,4 +195,16 @@
     <string name="suggestion_share_message">TinySteps membagi tugas berat menjadi langkah tenang 2 menit.</string>
     <string name="suggestion_later">Nanti</string>
     <string name="suggestion_dont_ask">Jangan tanya lagi</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Pembaruan Tersedia</string>
+    <string name="in_app_update_available_desc">Versi terbaru sudah tersedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Perbarui Sekarang</string>
+    <string name="in_app_update_downloading">Mengunduh pembaruan…</string>
+    <string name="in_app_update_downloading_progress">Mengunduh pembaruan (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Pembaruan Siap Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulai ulang aplikasi untuk menyelesaikan pembaruan.</string>
+    <string name="in_app_update_btn_restart">Mulai Ulang</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang pembaruan…</string>
 </resources>
